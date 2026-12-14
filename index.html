@@ -694,6 +694,48 @@ button:active:not(:disabled),[role="button"]:active,[role="switch"]:active,.scp:
 .nt-empty{font-size:13px;color:var(--muted);padding:18px 4px;line-height:1.6}
 /* plan */
 .plan-card{margin-bottom:22px}
+/* ── v55: LENA the cat on Home ─────────────────────────────── */
+.bl-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:end;margin:2px 0 10px}
+.bl-cat{width:88px;height:97px;padding:0;border:0;background:none;cursor:pointer;border-radius:16px;box-shadow:none!important}
+.bl-cat:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.bl-cat svg{width:100%;height:100%;overflow:visible;display:block}
+.bl-bub{position:relative;background:var(--card);border:1px solid var(--border);border-radius:16px 16px 16px 4px;padding:10px 13px;font-size:13.5px;line-height:1.5;color:var(--text);margin-bottom:12px}
+.bl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.bl-chips:empty{display:none}
+.bl-chips button{font:inherit;font-size:12.5px;font-weight:700;border-radius:999px;border:1.5px solid var(--primary);background:transparent;color:var(--primary-t);padding:8px 13px;min-height:36px;cursor:pointer}
+.bl-chips button:first-child{background:linear-gradient(135deg,var(--fill),var(--fill2));color:var(--on-fill);border-color:transparent}
+.bl-chips button:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.blcat *{transform-box:fill-box;transform-origin:center}
+.blcat .bl-hop{transform-origin:50% 100%}
+.blcat .bl-arm{transform-origin:12% 92%}
+.blcat .bl-body{transform-origin:50% 100%;animation:blBr 4.2s ease-in-out infinite}
+.blcat .bl-tail{transform-origin:5% 95%;animation:blTl 3.4s ease-in-out infinite}
+.blcat .bl-eo{animation:blBl 5s infinite}
+.blcat .bl-earl{transform-origin:70% 95%;animation:blTw 7s ease-in-out infinite}
+.blcat .bl-head{transition:transform .45s cubic-bezier(.34,1.4,.64,1)}
+.blcat .bl-pu{transition:transform .4s ease}
+.blcat .bl-eh,.blcat .bl-es,.blcat .bl-ez,.blcat .bl-mo,.blcat .bl-brow,.blcat .bl-arm,.blcat .bl-zz,.blcat .bl-spark{opacity:0;transition:opacity .25s}
+.blcat .bl-eo,.blcat .bl-mc,.blcat .bl-ck{transition:opacity .25s}
+.blcat .bl-ck{opacity:.35}
+.blcat[data-m=happy] .bl-eo,.blcat[data-m=cheer] .bl-eo{opacity:0}.blcat[data-m=happy] .bl-eh,.blcat[data-m=cheer] .bl-eh{opacity:1}
+.blcat[data-m=happy] .bl-mc,.blcat[data-m=cheer] .bl-mc,.blcat[data-m=wave] .bl-mc{opacity:0}.blcat[data-m=happy] .bl-mo,.blcat[data-m=cheer] .bl-mo,.blcat[data-m=wave] .bl-mo{opacity:1}
+.blcat[data-m=happy] .bl-ck,.blcat[data-m=cheer] .bl-ck,.blcat[data-m=caring] .bl-ck{opacity:.85}
+.blcat[data-m=caring] .bl-eo{opacity:0}.blcat[data-m=caring] .bl-es,.blcat[data-m=caring] .bl-brow{opacity:1}.blcat[data-m=caring] .bl-head{transform:rotate(-6deg)}
+.blcat[data-m=sleepy] .bl-eo{opacity:0}.blcat[data-m=sleepy] .bl-ez,.blcat[data-m=sleepy] .bl-zz{opacity:1}.blcat[data-m=sleepy] .bl-head{transform:rotate(5deg) translateY(3px)}
+.blcat[data-m=thinking] .bl-pu{transform:translate(1.5px,-2.5px)}.blcat[data-m=thinking] .bl-head{transform:rotate(7deg)}
+.blcat[data-m=wave] .bl-arm{opacity:1;animation:blWv 1s ease-in-out 3}.blcat[data-m=wave] .bl-pawr{opacity:0}
+.blcat[data-m=cheer] .bl-arm,.blcat[data-m=cheer] .bl-spark{opacity:1}.blcat[data-m=cheer] .bl-pawr{opacity:0}.blcat[data-m=cheer] .bl-arm{transform:rotate(-30deg)}
+.blcat.bop .bl-hop{animation:blBop .5s cubic-bezier(.34,1.6,.64,1)}
+.blcat .bl-zz{animation:blZz 2.6s ease-in-out infinite}
+@keyframes blBr{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,.985)}}
+@keyframes blTl{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}
+@keyframes blBl{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes blTw{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-9deg)}96%{transform:rotate(3deg)}}
+@keyframes blWv{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(14deg)}}
+@keyframes blBop{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-10px) scale(1.03,.97)}100%{transform:translateY(0)}}
+@keyframes blZz{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.blcat *,.blcat.bop .bl-hop{animation:none!important}}
+
 /* ── v54: today's checklist card ─────────────────────────────────── */
 .tp-bar{height:8px;border-radius:99px;background:var(--bg3);margin-top:12px;overflow:hidden}
 .tp-bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--fill),var(--primary));transition:width .35s}
@@ -2504,7 +2546,9 @@ return {
 <div class="grid2" style="margin-bottom:20px">
 <div class="fu fu1" style="background:linear-gradient(135deg,rgba(43,184,154,.12),rgba(244,164,56,.07));border:1px solid var(--border2);border-radius:var(--r2);padding:22px">
 <div id="greet-sub" style="font-size:12px;color:var(--muted);font-weight:600;margin-bottom:3px">Good morning</div>
-<div id="greet-name" style="font-family:var(--ff-d);font-size:26px;color:var(--text);margin-bottom:14px">🌿</div>
+<div id="greet-name" style="font-family:var(--ff-d);font-size:26px;color:var(--text);margin-bottom:10px"></div>
+<div class="bl-row"><button type="button" class="bl-cat" id="bl-cat" aria-label="LENA. Tap to say hello." onclick="bulanTap()"></button><div class="bl-bub" id="bl-say" aria-live="polite"></div></div>
+<div class="bl-chips" id="bl-chips"></div>
 <div style="font-size:11px;font-weight:700;color:var(--primary-t);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px">✦ Daily Check-In</div>
 <div class="mfrow" style="display:flex;gap:10px;align-items:center">
 <div class="mf" onclick="quickMood(event,this,'😞',1)">😞</div>
@@ -2950,7 +2994,7 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 <p style="font-size:12px;color:var(--muted)">The sunset loading scene uses photos by Pietro De Grandi and Margo Evardson on Unsplash.</p>
 <div class="about-acts"><button class="btn-g" onclick="go('team')" style="padding:10px 18px;font-size:13px">Meet the team</button></div>
 </div>
-<div class="about-ver">LENA v1.0 · build 54 · IIUM KICT</div>
+<div class="about-ver">LENA v1.0 · build 56 · IIUM KICT</div>
 </div>
 <div class="sp"></div>
 </div>
@@ -4506,25 +4550,29 @@ master.gain.value=volGain(soundVol);
 // goes through the same master volume as the soundscapes, and can be
 // switched off in Profile & Settings.
 function b0Pressed(b){return b&&b.getAttribute&&b.getAttribute('aria-pressed')==='true';}
-const TAP_NOTE={1:523.25,2:587.33,3:659.25,4:783.99,5:880.00};
+const TAP_NOTE={1:392.00,2:440.00,3:523.25,4:587.33,5:659.25};
 function tapSound(kind,v){
   try{
     if(!loadPrefs().sounds||soundVol<=0)return;
     if(Actx.state==='suspended')Actx.resume();
     const t=Actx.currentTime+0.005;
-    const note=(f,at,len,peak,type)=>{
-      const o=Actx.createOscillator(),g=Actx.createGain(),o2=Actx.createOscillator(),g2=Actx.createGain();
-      o.type=type||'sine';o.frequency.setValueAtTime(f*1.25,at);o.frequency.exponentialRampToValueAtTime(f,at+0.035);
-      o2.type='sine';o2.frequency.setValueAtTime(f*2,at);
-      g.gain.setValueAtTime(0.0001,at);g.gain.exponentialRampToValueAtTime(peak,at+0.008);g.gain.exponentialRampToValueAtTime(0.0001,at+len);
-      g2.gain.setValueAtTime(0.0001,at);g2.gain.exponentialRampToValueAtTime(peak*0.18,at+0.006);g2.gain.exponentialRampToValueAtTime(0.0001,at+len*0.5);
-      o.connect(g);g.connect(master);o2.connect(g2);g2.connect(master);
-      o.start(at);o2.start(at);o.stop(at+len+0.02);o2.stop(at+len+0.02);
+    const key=(f,at,len,peak)=>{
+      const out=Actx.createGain();out.gain.value=1;out.connect(master);
+      const o=Actx.createOscillator(),g=Actx.createGain();o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,at);g.gain.exponentialRampToValueAtTime(peak,at+0.004);g.gain.exponentialRampToValueAtTime(0.0001,at+len);
+      const o2=Actx.createOscillator(),g2=Actx.createGain();o2.type='sine';o2.frequency.value=f*3.93;
+      g2.gain.setValueAtTime(0.0001,at);g2.gain.exponentialRampToValueAtTime(peak*0.28,at+0.003);g2.gain.exponentialRampToValueAtTime(0.0001,at+0.06);
+      const n=Math.floor(Actx.sampleRate*0.012),nb=Actx.createBuffer(1,n,Actx.sampleRate),d=nb.getChannelData(0);
+      for(let k=0;k<n;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/n,3);
+      const ns=Actx.createBufferSource(),bp=Actx.createBiquadFilter(),gn=Actx.createGain();
+      ns.buffer=nb;bp.type='bandpass';bp.frequency.value=Math.min(f*2.5,3000);bp.Q.value=1.4;gn.gain.value=peak*0.35;
+      o.connect(g);g.connect(out);o2.connect(g2);g2.connect(out);ns.connect(bp);bp.connect(gn);gn.connect(out);
+      o.start(at);o2.start(at);ns.start(at);o.stop(at+len+0.03);o2.stop(at+0.1);
     };
-    if(kind==='mood')note(TAP_NOTE[v]||659.25,t,0.22,0.16);
-    else if(kind==='tag')note(1046.5,t,0.09,0.07,'triangle');
-    else if(kind==='off')note(392,t,0.14,0.08);
-    else if(kind==='save'){note(659.25,t,0.25,0.12);note(987.77,t+0.11,0.42,0.12);}
+    if(kind==='mood')key(TAP_NOTE[v]||523.25,t,0.32,0.22);
+    else if(kind==='tag')key(1046.5,t,0.08,0.06);
+    else if(kind==='off')key(329.63,t,0.16,0.09);
+    else if(kind==='save'){key(523.25,t,0.4,0.16);key(783.99,t+0.12,0.6,0.16);}
   }catch(e){}
 }
 function setSoundVolume(v){
@@ -5340,8 +5388,84 @@ function dismissCare(){
   try{localStorage.setItem(CARE_KEY,String(Date.now()));}catch(e){}
   renderCare();
 }
+// ── v55: LENA the cat ───────────────────────────────────────────
+// The same lavender cat as in LENA AI Chat, drawn head to tail. On Home,
+// LENA says one short thing that fits the moment, using only what the
+// app already knows (time of day, today's moods, the plan). Never
+// anything about screening scores, and never a guilt trip.
+const BULAN_NAME='LENA';
+function bulanSVG(){
+  const F='#A9B2DE',D='#8791C6',C='#EEF0FA',I='#2A2440',g='blg'+Math.floor(Math.random()*1e6);
+  return '<svg class="blcat" viewBox="0 0 200 220" aria-hidden="true" focusable="false" data-m="calm">'+
+  '<defs><radialGradient id="'+g+'" cx="50%" cy="60%" r="62%"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".55" stop-color="#F6C35A"/><stop offset="1" stop-color="#D98E2B"/></radialGradient></defs>'+
+  '<ellipse cx="100" cy="210" rx="62" ry="7" fill="#2A2440" opacity=".12"/>'+
+  '<g class="bl-hop"><path class="bl-tail" d="M138 196 C182 198 192 160 172 138 C166 131 156 135 161 143 C175 162 166 184 136 184Z" fill="'+D+'"/>'+
+  '<g class="bl-body"><path d="M58 202 C50 166 64 124 100 122 C136 124 150 166 142 202Z" fill="'+F+'"/>'+
+  '<path d="M72 200 C66 176 80 150 100 150 C120 150 134 176 128 200Z" fill="'+C+'"/>'+
+  '<ellipse cx="82" cy="202" rx="15" ry="8.5" fill="'+F+'"/><ellipse class="bl-pawr" cx="118" cy="202" rx="15" ry="8.5" fill="'+F+'"/>'+
+  '<path d="M78 198v5M85 198v5" stroke="'+D+'" stroke-width="1.6" stroke-linecap="round"/>'+
+  '<g class="bl-spark" fill="#E9B44C"><path d="M160 80l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M40 96l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>'+
+  '<path d="M66 128 Q100 146 134 128 L135 137 Q100 156 65 137Z" fill="#1F846F"/>'+
+  '<path d="M100 141 C95 147 95 155 100 160 C105 155 105 147 100 141Z" fill="#E9B44C"/><path d="M100 145 L100 157" stroke="#B9822A" stroke-width="1"/>'+
+  '<g class="bl-head"><g class="bl-earl"><path d="M50 72 L54 20 L88 48Z" fill="'+F+'" stroke="'+F+'" stroke-width="7" stroke-linejoin="round"/><path d="M60 62 L62 34 L79 49Z" fill="#E7B8C8"/></g>'+
+  '<g><path d="M150 72 L146 20 L112 48Z" fill="'+F+'" stroke="'+F+'" stroke-width="7" stroke-linejoin="round"/><path d="M140 62 L138 34 L121 49Z" fill="#E7B8C8"/></g>'+
+  '<path d="M42 88 C42 58 66 44 100 44 C134 44 158 58 158 88 C158 116 134 132 100 132 C66 132 42 116 42 88Z" fill="'+F+'"/>'+
+  '<path d="M80 108 C80 99 89 96 100 96 C111 96 120 99 120 108 C120 118 111 123 100 123 C89 123 80 118 80 108Z" fill="'+C+'"/>'+
+  '<g class="bl-eo"><ellipse cx="77" cy="86" rx="11.5" ry="12.5" fill="url(#'+g+')" stroke="'+I+'" stroke-width="1.6"/><ellipse cx="123" cy="86" rx="11.5" ry="12.5" fill="url(#'+g+')" stroke="'+I+'" stroke-width="1.6"/>'+
+  '<g class="bl-pu"><ellipse cx="77.5" cy="87" rx="6" ry="9" fill="'+I+'"/><circle cx="73.5" cy="81.5" r="3.4" fill="#fff"/><circle cx="81" cy="92" r="1.6" fill="#fff" opacity=".85"/><ellipse cx="122.5" cy="87" rx="6" ry="9" fill="'+I+'"/><circle cx="118.5" cy="81.5" r="3.4" fill="#fff"/><circle cx="126" cy="92" r="1.6" fill="#fff" opacity=".85"/></g></g>'+
+  '<g class="bl-eh" fill="none" stroke="'+I+'" stroke-width="4" stroke-linecap="round"><path d="M67 90 Q77 77 87 90"/><path d="M113 90 Q123 77 133 90"/></g>'+
+  '<g class="bl-es" fill="none" stroke="'+I+'" stroke-width="4" stroke-linecap="round"><path d="M67 86 Q77 94 87 86"/><path d="M113 86 Q123 94 133 86"/></g>'+
+  '<g class="bl-ez" fill="none" stroke="'+I+'" stroke-width="4" stroke-linecap="round"><path d="M67 89 Q77 93 87 89"/><path d="M113 89 Q123 93 133 89"/></g>'+
+  '<g class="bl-brow" fill="none" stroke="'+D+'" stroke-width="3.4" stroke-linecap="round"><path d="M66 70 L84 66"/><path d="M134 70 L116 66"/></g>'+
+  '<ellipse class="bl-ck" cx="62" cy="104" rx="8" ry="4.6" fill="#E7A6BE"/><ellipse class="bl-ck" cx="138" cy="104" rx="8" ry="4.6" fill="#E7A6BE"/>'+
+  '<path d="M95 101 L105 101 L100 106.5Z" fill="#D98AA6" stroke="#D98AA6" stroke-width="1.5" stroke-linejoin="round"/>'+
+  '<path class="bl-mc" d="M100 106.5 Q100 112 94.5 112.5 M100 106.5 Q100 112 105.5 112.5" fill="none" stroke="#5A5480" stroke-width="2.2" stroke-linecap="round"/>'+
+  '<path class="bl-mo" d="M92 108 Q100 120 108 108Z" fill="#B5607E" stroke="#5A5480" stroke-width="1.6" stroke-linejoin="round"/>'+
+  '<g stroke="'+C+'" stroke-width="1.8" stroke-linecap="round" opacity=".9"><path d="M78 106 L52 101 M78 111 L54 114"/><path d="M122 106 L148 101 M122 111 L146 114"/></g>'+
+  '<g class="bl-zz" fill="'+D+'" font-family="Lexend,sans-serif" font-weight="700"><text x="150" y="42" font-size="18">z</text><text x="164" y="26" font-size="13">z</text></g>'+
+  '</g>'+'<g class="bl-arm"><path d="M120 148 C140 142 156 128 158 112 C159 103 150 100 146 107 C142 117 133 128 116 136Z" fill="'+F+'" stroke="'+D+'" stroke-width="1.2"/><circle cx="153" cy="104" r="9.5" fill="'+F+'" stroke="'+D+'" stroke-width="1.2"/><path d="M149 98v4M153 97v4M157 98v4" stroke="'+D+'" stroke-width="1.4" stroke-linecap="round"/></g>'+'</g></g></svg>';
+}
+const BULAN_CALM=['Whatever today brings, you do not have to do it all at once.','I am here whenever you want to talk.','Small steps still count. Even 60 seconds is a step.'];
+const BULAN_HI=['Hi, I am LENA! I am glad you are here.','Purr. Take your time today.','You do not have to do everything. Just one thing is enough.'];
+let bulanHi=0;
+function bulanSay(){
+  const hr=new Date().getHours(), out={m:'calm',t:'',c:[]};
+  let moods=[];try{const t0=new Date();t0.setHours(0,0,0,0);moods=loadMoods().filter(x=>x.t>=t0.getTime());}catch(e){}
+  const last=moods.length?moods[moods.length-1].m:0;
+  const dk=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
+  let tp=null,yh=null;try{tp=window.planFor&&window.planFor(dk(0));yh=window.planHist&&window.planHist()[dk(-1)];}catch(e){}
+  const review=yh&&!yh.reviewed&&yh.items.some(x=>!x.done);
+  if(hr>=23||hr<5){out.m='sleepy';out.t='It is late. A soft sound might help you wind down. I will be here tomorrow.';out.c=[['Play sleep sounds',"go('discover')"],['Sleep tips',"go('sleep')"]];}
+  else if(last&&last<=2){out.m='caring';out.t='Today feels heavy, and that is okay. Let us pick just one small thing. Even 60 seconds counts.';out.c=[['Breathe for 60 seconds',"go('breathe')"],['Talk to LENA',"go('chat')"]];}
+  else if(review){out.m='thinking';out.t='Shall we look at yesterday\'s plan together? No pressure. A plan is a guide, not a test.';out.c=[['See yesterday\'s plan',"bulanToPlan()"]];}
+  else if(tp&&tp.items.length&&tp.items.every(x=>x.done)){out.m='cheer';out.t='You finished today\'s checklist. That took real effort, and it shows.';}
+  else if(last>=4){out.m='happy';out.t='Love that for you! What made today good? Writing it down helps you remember it.';out.c=[['Write it down',"go('journal')"]];}
+  else if(!moods.length){out.m='wave';out.t=hr<12?'Good morning! How are you feeling today? One tap below is enough.':'Hi! How are you feeling right now? One tap below is enough.';}
+  else{out.m='calm';out.t=BULAN_CALM[Math.floor(Date.now()/864e5)%BULAN_CALM.length];}
+  return out;
+}
+function renderBulan(){
+  const b=document.getElementById('bl-cat');if(!b)return;
+  if(!b.firstChild)b.innerHTML=bulanSVG();
+  const s=bulanSay(), svg=b.querySelector('svg'), say=document.getElementById('bl-say'), ch=document.getElementById('bl-chips');
+  if(svg&&svg.dataset.m!==s.m)svg.dataset.m=s.m;
+  if(say&&say.dataset.t!==s.t){say.dataset.t=s.t;say.textContent=s.t;}
+  if(ch)ch.innerHTML=s.c.map(x=>'<button type="button" onclick="'+x[1]+'">'+h0(x[0])+'</button>').join('');
+}
+function h0(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function bulanTap(){
+  const svg=document.querySelector('#bl-cat svg');if(!svg)return;
+  svg.classList.remove('bop');void svg.getBoundingClientRect();svg.classList.add('bop');
+  try{tapSound('mood',4);}catch(e){}
+  svg.dataset.m='happy';
+  const say=document.getElementById('bl-say');if(say){const t=BULAN_HI[bulanHi++%BULAN_HI.length];say.dataset.t=t;say.textContent=t;}
+  clearTimeout(bulanTap.t);bulanTap.t=setTimeout(()=>{svg.dataset.m=bulanSay().m;},1600);
+}
+function bulanToPlan(){const c=document.getElementById('today-plan-card');if(c&&!c.hidden){c.scrollIntoView({behavior:'smooth',block:'center'});const i=c.querySelector('input');if(i)setTimeout(()=>i.focus({preventScroll:true}),400);}}
+window.renderBulan=renderBulan;window.bulanTap=bulanTap;window.bulanToPlan=bulanToPlan;
 function renderHomeStats(){
   try{renderCare();}catch(e){}
+  try{renderBulan();}catch(e){}
   // v43: a tile for something not done yet today wears the "to do"
   // colours, and its label says what is missing, so colour is never the
   // only cue.
@@ -5426,7 +5550,7 @@ function renderProfile(){
   const u=loadUser();
   const nm=displayName();
   const gn=document.getElementById('greet-name');
-  if(gn)gn.textContent=(nm==='friend'?'':nm+' ')+'🌿';
+  if(gn)gn.textContent=(nm==='friend'?(window.LENA_LANG==='ms'?'Selamat datang':'Welcome'):nm);
   const tb=document.getElementById('tb-avatar');
   if(tb)tb.textContent=(nm&&nm!=='friend')?nm.charAt(0).toUpperCase():'🌿';
   try{paintAcct();}catch(e){}
@@ -9167,8 +9291,9 @@ function renderTodayPlan(){
   }
   if(wk.days&&(tp||review))x+='<div class="tp-week">Last 7 days: '+wk.done+' of '+wk.planned+' planned things done, over '+wk.days+(wk.days===1?' day':' days')+' with a plan.</div>';
   el.innerHTML=x;el.hidden=!x;
+  try{window.renderBulan&&window.renderBulan();}catch(e){}
 }
-window.renderTodayPlan=renderTodayPlan;
+window.renderTodayPlan=renderTodayPlan;window.planHist=planHist;
 window.planHistTick=function(i,on){
   const yk=dayKey(addDays(-1)),hist=planHist();if(!hist[yk]||!hist[yk].items[i])return;
   hist[yk].items[i].done=!!on;put(HKEY,hist);try{tapSound(on?'tag':'off');}catch(e){}
