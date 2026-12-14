@@ -147,6 +147,10 @@ body{background:var(--bg);color:var(--text);transition:background .4s,color .4s}
 .mf{width:40px;height:40px;border-radius:50%;background:var(--bg3);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;transition:all .2s}
 .mf:hover{transform:scale(1.15);border-color:var(--border2)}
 .mf.sel{background:var(--primary);border-color:var(--primary2);box-shadow:0 3px 12px var(--shadow)}
+/* ── v53: check-in logo, picked faces keep their face ─────────────── */
+#daily-checkin-screen .ci-logo{display:block;width:64px;height:64px;margin:0 auto 12px;border-radius:16px;object-fit:cover;box-shadow:0 6px 20px var(--shadow)}
+.mf.sel .emo,.mf.sel .emo-face{color:var(--on-fill)!important}
+
 
 /* ══ SOUNDSCAPE ═══════════════════════════════════════════════════════ */
 .scrow{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:4px}
@@ -690,6 +694,13 @@ button:active:not(:disabled),[role="button"]:active,[role="switch"]:active,.scp:
 .nt-empty{font-size:13px;color:var(--muted);padding:18px 4px;line-height:1.6}
 /* plan */
 .plan-card{margin-bottom:22px}
+/* ── v54: today's checklist card ─────────────────────────────────── */
+.tp-bar{height:8px;border-radius:99px;background:var(--bg3);margin-top:12px;overflow:hidden}
+.tp-bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--fill),var(--primary));transition:width .35s}
+.tp-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tp-sep{height:1px;background:var(--border);margin:18px 0 14px}
+.tp-week{font-size:12.5px;color:var(--text2);margin-top:12px}
+
 .pl-top{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
 .pl-k{font-size:15px;font-weight:700;color:var(--text)}
 .pl-sub{font-size:12.5px;color:var(--text2);margin-top:3px;line-height:1.5}
@@ -2182,30 +2193,30 @@ return {
 <div class="full-cover fc-hidden" id="daily-checkin-screen" style="background:linear-gradient(160deg,var(--bg) 0%,var(--bg3) 60%,var(--bg) 100%)">
 <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r3);padding:40px;width:500px;max-width:92vw;box-shadow:0 16px 50px var(--shadow2);backdrop-filter:blur(12px);position:relative">
 <div style="text-align:center;margin-bottom:24px">
-<div style="font-size:36px;margin-bottom:8px">🌿</div>
+<img class="ci-logo" src="assets/LENA-logo.webp" alt="" width="64" height="64"/>
 <div id="checkin-greeting" style="font-family:var(--ff-d);font-size:24px;color:var(--text);margin-bottom:6px"></div>
 <div style="font-size:13px;color:var(--muted)">How are you feeling today?</div>
 </div>
 <div id="checkin-faces" style="display:flex;justify-content:space-around;margin-bottom:22px">
 <div onclick="pickCheckinMood(this,'😞','Struggling')" style="display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer">
 <div class="mf" style="width:54px;height:54px;font-size:28px">😞</div>
-<span style="font-size:11px;color:var(--muted);font-weight:700">Struggling</span>
+<span class="mf-lbl" style="font-size:11px;color:var(--muted);font-weight:700">Struggling</span>
 </div>
 <div onclick="pickCheckinMood(this,'😔','Low')" style="display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer">
 <div class="mf" style="width:54px;height:54px;font-size:28px">😔</div>
-<span style="font-size:11px;color:var(--muted);font-weight:700">Low</span>
+<span class="mf-lbl" style="font-size:11px;color:var(--muted);font-weight:700">Low</span>
 </div>
 <div onclick="pickCheckinMood(this,'😐','Okay')" style="display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer">
 <div class="mf" style="width:54px;height:54px;font-size:28px">😐</div>
-<span style="font-size:11px;color:var(--muted);font-weight:700">Okay</span>
+<span class="mf-lbl" style="font-size:11px;color:var(--muted);font-weight:700">Okay</span>
 </div>
 <div onclick="pickCheckinMood(this,'🙂','Good')" style="display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer">
 <div class="mf" style="width:54px;height:54px;font-size:28px">🙂</div>
-<span style="font-size:11px;color:var(--muted);font-weight:700">Good</span>
+<span class="mf-lbl" style="font-size:11px;color:var(--muted);font-weight:700">Good</span>
 </div>
 <div onclick="pickCheckinMood(this,'😊','Great')" style="display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer">
 <div class="mf" style="width:54px;height:54px;font-size:28px">😊</div>
-<span style="font-size:11px;color:var(--muted);font-weight:700">Great</span>
+<span class="mf-lbl" style="font-size:11px;color:var(--muted);font-weight:700">Great</span>
 </div>
 </div>
 <div id="checkin-note-area" style="margin-bottom:18px">
@@ -2513,6 +2524,7 @@ return {
 <div class="scard" onclick="go('journal')" style="grid-column:1 / -1"><div style="display:flex;align-items:center;gap:12px"><div style="font-size:22px">📓</div><div><div id="st-journal" style="font-size:13px;font-weight:700;color:var(--text)">Journal</div><div id="st-journal-sub" style="font-size:11px;color:var(--muted)">Write today's entry</div></div><span style="margin-left:auto;color:var(--primary-t)">›</span></div></div>
 </div>
 </div>
+<div class="card plan-card tp-card fu fu2" id="today-plan-card" aria-live="polite" hidden></div>
 <div class="card plan-card fu fu2" id="plan-card" aria-live="polite"></div>
 <!-- Soundscapes -->
 <div class="shd fu fu2"><h2>Soundscapes 🎵</h2><a onclick="go('discover')">See all ›</a></div>
@@ -2938,7 +2950,7 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 <p style="font-size:12px;color:var(--muted)">The sunset loading scene uses photos by Pietro De Grandi and Margo Evardson on Unsplash.</p>
 <div class="about-acts"><button class="btn-g" onclick="go('team')" style="padding:10px 18px;font-size:13px">Meet the team</button></div>
 </div>
-<div class="about-ver">LENA v1.0 · build 52 · IIUM KICT</div>
+<div class="about-ver">LENA v1.0 · build 54 · IIUM KICT</div>
 </div>
 <div class="sp"></div>
 </div>
@@ -3216,6 +3228,7 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 </div>
 <div class="pi" onclick="togglePref('checkin')"><span class="pi-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-sun"/></svg></span><span class="pi-txt">Ask how I am once a day when I open LENA</span><div class="tsw" id="tsw-checkin" onclick="event.stopPropagation();togglePref('checkin')"><div class="tk"></div></div></div>
 <div class="pi" onclick="togglePref('quiz')"><span class="pi-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-brain"/></svg></span><span class="pi-txt">Daily thinking check when I open LENA</span><div class="tsw" id="tsw-quiz" onclick="event.stopPropagation();togglePref('quiz')"><div class="tk"></div></div></div>
+<div class="pi" onclick="togglePref('sounds')"><span class="pi-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-music-notes"/></svg></span><span class="pi-txt">Soft sounds when I tap a mood or tag</span><div class="tsw" id="tsw-sounds" onclick="event.stopPropagation();togglePref('sounds')"><div class="tk"></div></div></div>
 <div class="pi" onclick="go('about')"><span class="pi-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-info"/></svg></span><span class="pi-txt">About LENA</span><span class="pi-arr">›</span></div>
 <div class="pi" onclick="openPrivacy()"><span class="pi-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-lock-key"/></svg></span><span class="pi-txt">Privacy &amp; Data</span><span class="pi-arr">›</span></div>
 <div class="pi" id="pi-setpw" hidden onclick="openSetPw()"><span class="pi-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-lock-key"/></svg></span><span class="pi-txt">Add a password, to sign in with your email too</span><span class="pi-arr">›</span></div>
@@ -3966,9 +3979,11 @@ function toast(m){const t=document.getElementById('toast');t.textContent=m;t.cla
 function openMoodModal(){document.getElementById('mood-modal').classList.add('open');}
 function closeMoodModal(){document.getElementById('mood-modal').classList.remove('open');}
 function pickModalMood(el,v){
+  const nv=v||+el.dataset.v||null, off=mmMood===nv;
   document.querySelectorAll('#mood-modal .mf').forEach(f=>f.classList.remove('sel'));
+  if(off){mmMood=null;tapSound('off');return;}
   el.querySelector('.mf').classList.add('sel');
-  mmMood=v||+el.dataset.v||null;
+  mmMood=nv; tapSound('mood',nv);
 }
 // Clinical guidance (Dr Hamidah): users may track as often as they
 // like. Entries are therefore APPENDED. An earlier entry is never
@@ -3992,6 +4007,7 @@ function todayCount(){
 function nth(n){return n===1?'':n===2?' \u00b7 2nd today':n===3?' \u00b7 3rd today':' \u00b7 '+n+'th today';}
 function saveMoodModal(){
   if(!mmMood){toast('Pick how you\'re feeling first');return;}
+  tapSound('save');
   const nEl=document.getElementById('mm-note');
   const c=addMood(mmMood, nEl?nEl.value:'');
   mmMood=null;
@@ -4002,6 +4018,7 @@ function saveMoodModal(){
 }
 function quickMood(e,el,emoji,v){
   e.stopPropagation();
+  tapSound('mood',v);
   document.querySelectorAll('#sc-home .mf').forEach(f=>f.classList.remove('sel'));
   el.classList.add('sel');
   if(v){addMood(v,'');qmOpen(v,emoji);}
@@ -4023,6 +4040,7 @@ function qmOpen(v,emoji){
   document.getElementById('qm-modal').classList.add('open');
 }
 function qmTag(b){
+  try{tapSound(b0Pressed(arguments[0])?'off':'tag');}catch(e){}
   const k=b.dataset.t, on=b.getAttribute('aria-pressed')!=='true';
   b.setAttribute('aria-pressed',on?'true':'false');
   qmTags=on?qmTags.concat(k):qmTags.filter(x=>x!==k);
@@ -4044,10 +4062,10 @@ function qmSave(){
 function pickBigMood(el){ /* legacy: superseded by pickMood */
   el.closest('div').querySelectorAll('[onclick*="pickBigMood"]').forEach(c=>{
     c.querySelector('.mf')?.classList.remove('sel');
-    const sp=c.querySelector('span');if(sp){sp.style.color='var(--muted)';sp.style.fontWeight='600';}
+    const sp=c.querySelector(':scope > span');if(sp){sp.style.color='var(--muted)';sp.style.fontWeight='600';}
   });
   el.querySelector('.mf').classList.add('sel');
-  const sp=el.querySelector('span');if(sp){sp.style.color='var(--primary)';sp.style.fontWeight='700';}
+  const sp=el.querySelector(':scope > span');if(sp){sp.style.color='var(--primary-t)';sp.style.fontWeight='700';}
 }
 // ════════════════════════════════════════════════════
 // JOURNAL
@@ -4078,9 +4096,11 @@ function loadJournal(){try{return JSON.parse(localStorage.getItem(JKEY)||'[]');}
 function saveJournalAll(a){try{localStorage.setItem(JKEY,JSON.stringify(a));}catch(e){}}
 
 function pickJournalMood(el,e){
+  const off=jMood===e;
   el.parentElement.querySelectorAll('.mf').forEach(f=>f.classList.remove('sel'));
+  if(off){jMood=null;tapSound('off');return;}
   el.classList.add('sel');
-  jMood=e;
+  jMood=e; tapSound('mood',{'😞':1,'😔':2,'😐':3,'🙂':4,'😊':5}[e]);
 }
 function openJournalComposer(){
   const p=document.getElementById('j-prompt');
@@ -4479,6 +4499,34 @@ let soundVol=70;
 try{const v=localStorage.getItem(VOL_KEY);if(v!==null&&+v>=0&&+v<=100)soundVol=+v;}catch(e){}
 function volGain(v){return Math.pow(v/70,2);}
 master.gain.value=volGain(soundVol);
+// ── v53: tap sounds ─────────────────────────────────────────────────
+// A short, soft synthesised note, so nothing has to download. Mood faces
+// play a rising five-note scale (Struggling lowest, Great highest), a tag
+// ticks, unpicking drops softly, and saving plays a two-note chime. It
+// goes through the same master volume as the soundscapes, and can be
+// switched off in Profile & Settings.
+function b0Pressed(b){return b&&b.getAttribute&&b.getAttribute('aria-pressed')==='true';}
+const TAP_NOTE={1:523.25,2:587.33,3:659.25,4:783.99,5:880.00};
+function tapSound(kind,v){
+  try{
+    if(!loadPrefs().sounds||soundVol<=0)return;
+    if(Actx.state==='suspended')Actx.resume();
+    const t=Actx.currentTime+0.005;
+    const note=(f,at,len,peak,type)=>{
+      const o=Actx.createOscillator(),g=Actx.createGain(),o2=Actx.createOscillator(),g2=Actx.createGain();
+      o.type=type||'sine';o.frequency.setValueAtTime(f*1.25,at);o.frequency.exponentialRampToValueAtTime(f,at+0.035);
+      o2.type='sine';o2.frequency.setValueAtTime(f*2,at);
+      g.gain.setValueAtTime(0.0001,at);g.gain.exponentialRampToValueAtTime(peak,at+0.008);g.gain.exponentialRampToValueAtTime(0.0001,at+len);
+      g2.gain.setValueAtTime(0.0001,at);g2.gain.exponentialRampToValueAtTime(peak*0.18,at+0.006);g2.gain.exponentialRampToValueAtTime(0.0001,at+len*0.5);
+      o.connect(g);g.connect(master);o2.connect(g2);g2.connect(master);
+      o.start(at);o2.start(at);o.stop(at+len+0.02);o2.stop(at+len+0.02);
+    };
+    if(kind==='mood')note(TAP_NOTE[v]||659.25,t,0.22,0.16);
+    else if(kind==='tag')note(1046.5,t,0.09,0.07,'triangle');
+    else if(kind==='off')note(392,t,0.14,0.08);
+    else if(kind==='save'){note(659.25,t,0.25,0.12);note(987.77,t+0.11,0.42,0.12);}
+  }catch(e){}
+}
 function setSoundVolume(v){
   soundVol=Math.max(0,Math.min(100,+v||0));
   master.gain.setTargetAtTime(volGain(soundVol),Actx.currentTime,.05);
@@ -4959,13 +5007,14 @@ function runBreath(){
 // worse than no switch.
 // ════════════════════════════════════════════════════
 const PREFKEY='lena_prefs';
-const PREF_DEFAULTS={checkin:true,quotes:true,quiz:true,loadbg:'sunset'};
+const PREF_DEFAULTS={checkin:true,quotes:true,quiz:true,loadbg:'sunset',sounds:true};
 function loadPrefs(){
   const p=Object.assign({},PREF_DEFAULTS);
   try{const st=JSON.parse(localStorage.getItem(PREFKEY)||'null');
     if(st&&typeof st==='object'){if(typeof st.checkin==='boolean')p.checkin=st.checkin;
       if(typeof st.quotes==='boolean')p.quotes=st.quotes;
       if(typeof st.quiz==='boolean')p.quiz=st.quiz;
+      if(typeof st.sounds==='boolean')p.sounds=st.sounds;
       if(st.loadbg==='sunset'||st.loadbg==='classic')p.loadbg=st.loadbg;}}catch(e){}
   return p;
 }
@@ -4982,6 +5031,7 @@ function renderPrefs(){
   setSwitch('tsw-checkin',p.checkin);
   setSwitch('tsw-quotes',p.quotes);
   setSwitch('tsw-quiz',p.quiz);
+  setSwitch('tsw-sounds',p.sounds);
   setSwitch('tsw-islamic',isMuslimUser);
   ['classic','sunset'].forEach(function(k){const b=document.getElementById('lbg-'+k);if(b)b.setAttribute('aria-pressed',p.loadbg===k?'true':'false');});
   applyReligionPref();
@@ -5025,6 +5075,7 @@ function togglePref(which){
   renderPrefs();
   if(which==='checkin')toast(p.checkin?'LENA will ask how you are when you open it':'The opening check-in is off');
   if(which==='quotes')toast(p.quotes?'Quote will show while loading':'Loading screen will stay plain');
+  if(which==='sounds'){toast(p.sounds?'Tap sounds are on':'Tap sounds are off');if(p.sounds)tapSound('save');}
   if(which==='quiz')toast(p.quiz?'A thinking check will show once a day':'The daily thinking check is off. It is still in Guided Tools.');
 }
 
@@ -5063,6 +5114,7 @@ const DATA_ITEMS=[
   {k:'lena_court_case', label:'Game progress and scores', count:v=>1},
   {k:'lena_reframe_n', label:'Game progress and scores', count:v=>1},
   {k:'lena_plan', label:'Your plan for today and tomorrow', count:v=>1},
+  {k:'lena_plan_hist', label:'Your past plans (last 30 days)', count:v=>Object.keys(v||{}).length},
   {k:'lena_notes', label:'Notifications', count:v=>v.length},
   {k:'lena_notes_day', label:'Notifications', count:v=>1},
   {k:'lena_checkin_day', label:'Your settings', count:v=>1}
@@ -5538,17 +5590,20 @@ function showDailyCheckin(){
   const h=n.getHours();
   const el=document.getElementById('checkin-greeting');
   const nm=displayName();
-  if(el)el.textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm==='friend'?' 🌿':', '+nm+' 🌿');
+  if(el)el.textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm==='friend'?'':', '+nm);
   const screen=document.getElementById('daily-checkin-screen');
   screen.classList.remove('fc-hidden');
 }
 
 function pickCheckinMood(el,emoji,label){
+  const off=checkinMoodSelected===emoji;   // tapping the picked face again unpicks it
   document.querySelectorAll('#checkin-faces .mf').forEach(f=>f.classList.remove('sel'));
-  document.querySelectorAll('#checkin-faces span').forEach(s=>{s.style.color='var(--muted)';s.style.fontWeight='700';});
+  document.querySelectorAll('#checkin-faces .mf-lbl').forEach(s=>{s.style.color='var(--muted)';});
+  if(off){checkinMoodSelected=null;tapSound('off');return;}
   el.querySelector('.mf').classList.add('sel');
-  const lbl=el.querySelector('span');if(lbl){lbl.style.color='var(--primary)';}
+  const lbl=el.querySelector('.mf-lbl');if(lbl){lbl.style.color='var(--primary-t)';}
   checkinMoodSelected=emoji;
+  tapSound('mood',{'😞':1,'😔':2,'😐':3,'🙂':4,'😊':5}[emoji]);
 }
 
 function saveCheckin(){
@@ -5557,6 +5612,7 @@ function saveCheckin(){
   const note=((nEl&&nEl.value)||'').trim().slice(0,500);
   if(!checkinMoodSelected&&note){toast('Pick a face first so your note is saved');return;}
   if(!checkinMoodSelected){skipCheckin();return;}
+  tapSound('save');
   markCheckinDay();
   const screen=document.getElementById('daily-checkin-screen');
   screen.classList.add('gone');
@@ -6162,12 +6218,21 @@ function loadMoods(){
 }
 function saveMoods(a){try{localStorage.setItem(MKEY,JSON.stringify(a));}catch(e){}}
 
+let mlPromptHTML=null;
 function pickMood(el,v){
+  const p0=document.getElementById('ml-prompt'); if(p0&&mlPromptHTML===null)mlPromptHTML=p0.innerHTML;
+  if(mlMood===v){   // tapping the picked face again unpicks it
+    mlMood=null;
+    document.querySelectorAll('.ml-face').forEach(c=>{const f=c.querySelector('.mf');if(f)f.classList.remove('sel');const sp=c.querySelector(':scope > span');if(sp){sp.style.color='var(--muted)';sp.style.fontWeight='400';}});
+    if(p0&&mlPromptHTML!==null)p0.innerHTML=mlPromptHTML;
+    tapSound('off');return;
+  }
   mlMood=v;
+  tapSound('mood',v);
   document.querySelectorAll('.ml-face').forEach(c=>{
     const on=+c.dataset.v===v;
     const f=c.querySelector('.mf'); if(f)f.classList.toggle('sel',on);
-    const sp=c.querySelector('span'); if(sp){sp.style.color=on?'var(--primary)':'var(--muted)';sp.style.fontWeight=on?'700':'400';}
+    const sp=c.querySelector(':scope > span'); if(sp){sp.style.color=on?'var(--primary-t)':'var(--muted)';sp.style.fontWeight=on?'700':'400';}
   });
   const p=document.getElementById('ml-prompt');
   if(p)p.textContent = v<=2 ? 'What made today hard? (optional)'
@@ -6182,6 +6247,7 @@ function updCount(){
 function toggleTag(el){
   el.classList.toggle('act');
   const on=el.classList.contains('act');
+  tapSound(on?'tag':'off');
   el.style.borderColor=on?'var(--primary)':'var(--border)';
   el.style.background=on?'rgba(43,184,154,.1)':'var(--card)';
   el.setAttribute('aria-pressed',on?'true':'false');
@@ -6193,6 +6259,7 @@ function mlSelNote(){
 }
 function logMood(){
   if(!mlMood){toast('Pick how you\'re feeling first');return;}
+  tapSound('save');
   const note=(document.getElementById('ml-note')||{}).value||'';
   const iv=+((document.getElementById('ml-intensity')||{}).value||4);
   const tags=[...document.querySelectorAll('.ml-tag.act')].map(t=>t.dataset.t);
@@ -6200,7 +6267,8 @@ function logMood(){
   toast('Mood logged \u2713'+nth(c));
   // reset composer
   mlMood=null;
-  document.querySelectorAll('.ml-face').forEach(c=>{c.querySelector('.mf')?.classList.remove('sel');const sp=c.querySelector('span');if(sp){sp.style.color='var(--muted)';sp.style.fontWeight='400';}});
+  document.querySelectorAll('.ml-face').forEach(c=>{c.querySelector('.mf')?.classList.remove('sel');const sp=c.querySelector(':scope > span');if(sp){sp.style.color='var(--muted)';sp.style.fontWeight='400';}});
+  { const p0=document.getElementById('ml-prompt'); if(p0&&mlPromptHTML!==null)p0.innerHTML=mlPromptHTML; }
   document.querySelectorAll('.ml-tag.act').forEach(t=>{t.classList.remove('act');t.style.borderColor='var(--border)';t.style.background='var(--card)';t.setAttribute('aria-pressed','false');});
   mlSelNote();
   const n=document.getElementById('ml-note'); if(n)n.value='';
@@ -6276,6 +6344,7 @@ function renderMoodScreenCard(){
 let moodAsk=0, moodGone=null, moodGoneT=null;
 const MOOD_FIX_MS=30*60*1000;
 function moodFix(t,v){
+  tapSound('mood',v);
   const all=loadMoods(), e=all.find(m=>m.t===t);
   if(!e||Date.now()-t>=MOOD_FIX_MS){moodAsk=0;renderMood();toast('This entry can no longer be changed');return;}
   e.m=v; e.ed=Date.now(); saveMoods(all); moodAsk=0;
@@ -7352,7 +7421,7 @@ window.LENA_BACKEND = (function(){
   }
 
   var EXTRA={
-    plan:     ['lena_plan'],
+    plan:     ['lena_plan','lena_plan_hist'],
     activity: ['lena_thinkcheck','lena_care_dismissed','lena_notes','lena_notes_day'],
     feedback: ['lena_feedback'],
     games:    ['lena_pop_best','lena_pop_best_round','lena_pop_best_round_medium','lena_hunt_best','lena_court_case',
@@ -8237,22 +8306,19 @@ const CBT_Q=[
  q:'Which of these is real evidence against her thought?',o:['The reply is taking longer than usual','Mei Ling keeps imagining what her friend is thinking','Her friend said this morning that her phone is broken','Mei Ling feels anxious while she waits'],a:2,
  why:'A broken phone is a fact that explains the silence without anyone being angry.',
  tip:'Before deciding why someone has not replied, list two other reasons it could happen.'},
-{id:34,k:'evidence',s:'Harith thinks, "I am useless at everything."',
- q:'Which of these is real evidence against his thought?',o:['He feels useless today','He fixed his little sister\'s bicycle yesterday','He got a low mark in one subject','He compares himself to his cousin'],a:1,
- why:'Fixing the bicycle is a real skill he used. "Everything" stops being true the moment there is one exception.',
- tip:'Collect small proofs of what you can do, and keep them somewhere you will see them.'},
-{id:35,k:'evidence',s:'Priya thinks, "Everyone noticed my mistake in the presentation."',
- q:'Which of these is real evidence against her thought?',o:['Her face felt hot at the time','After class, her friends only talked about her slides\' pictures','She keeps replaying the moment','She thinks the teacher looked at her strangely'],a:1,
- why:'What her friends actually talked about suggests the mistake was not what people remembered.',
- tip:'Most people are busy thinking about their own part, not your mistake.'},
+{id:34,k:'evidence',s:'Harith got a low mark in one subject. He thinks, "I am useless at everything."',
+ q:'Which of these is real evidence against his thought?',o:['He feels useless today','He did well in his other four subjects this term','The low mark is the worst he has ever had','He compares himself to his cousin'],a:1,
+ why:'His other results are real evidence about the rest of his schoolwork. One low mark is about one subject, not everything.'},
+{id:35,k:'evidence',s:'Priya made a mistake in her presentation. She thinks, "Everyone noticed my mistake."',
+ q:'Which of these is real evidence against her thought?',o:['Her face felt hot at the time','When she asked two friends, neither of them had noticed it','She keeps replaying the moment','She thinks the teacher looked at her strangely'],a:1,
+ why:'Asking her friends gave her real information, and they had not noticed. A hot face and replaying the moment are feelings, not proof.'},
 {id:36,k:'evidence',s:'Amir thinks, "If I do not get an A, my parents will be disappointed in me forever."',
  q:'Which of these is real evidence against his thought?',o:['He imagines their faces when they see a B','Last year his mother said she was proud he kept trying after a B','He feels pressure before every exam','His older brother always got As'],a:1,
  why:'What his mother actually said last time shows how his parents react, and it was kinder than his prediction.',
  tip:'Check a prediction against what has really happened before.'},
-{id:37,k:'evidence',s:'Sofia thinks, "I always mess things up."',
- q:'Which of these is real evidence against her thought?',o:['She burnt the toast this morning','She feels clumsy today','She helped run the class event and it went smoothly','She worries she will mess up next week'],a:2,
- why:'"Always" breaks the moment there is one time things went well, and the event did.',
- tip:'Swap "always" for "sometimes" and see if the thought feels truer.'},
+{id:37,k:'evidence',s:'Sofia burnt the toast this morning. She thinks, "I always mess things up."',
+ q:'Which of these is real evidence against her thought?',o:['She feels clumsy today','Most mornings she makes breakfast without any problem','She worries she will mess up again tomorrow','Her brother laughed at the burnt toast'],a:1,
+ why:'"Always" means every time. Most mornings breakfast goes fine, so this one is the exception, not the rule.'},
 {id:38,k:'evidence',s:'Kumar thinks, "My coach thinks I am the worst player."',
  q:'Which of these is real evidence against his thought?',o:['Kumar missed a goal on Saturday','The coach picked him to start the next match','He feels nervous at training','He guesses the coach sighed because of him'],a:1,
  why:'Being picked to start is a real choice the coach made, and it does not fit "worst player".',
@@ -8270,9 +8336,8 @@ const CBT_Q=[
  why:'Saying sorry and making up is what a caring brother does. One bad moment does not define the whole relationship.',
  tip:'Judge yourself by the pattern, not by one moment.'},
 {id:42,k:'evidence',s:'Hana thinks, "I look awful in this photo, so I must look awful all the time."',
- q:'Which of these is real evidence against her thought?',o:['She does not like how she looks in it','Her friends asked her to be in more photos on the trip','She spent an hour choosing her clothes','She saw a filtered photo of someone else'],a:1,
- why:'Friends asking her to be in photos is real behaviour, not a guess. One unflattering angle is not her whole appearance.',
- tip:'A photo is one split second from one angle.'},
+ q:'Which of these is real evidence against her thought?',o:['She does not like how she looks in it','She liked how she looked in three other photos from the same day','She spent an hour choosing her clothes','She saw a filtered photo of someone else'],a:1,
+ why:'Other photos from the same day show this one is about one angle or moment, not how she looks all the time.'},
 {id:43,k:'evidence',s:'Faiz thinks, "I just can\'t do maths."',
  q:'Which of these is real evidence against his thought?',o:['Maths makes him anxious','He got 7 out of 10 right on yesterday\'s worksheet','He found today\'s topic confusing','His friend finished the test faster'],a:1,
  why:'Seven right answers shows he can do a good part of it. Finding a new topic confusing is normal while learning it.',
@@ -9041,8 +9106,20 @@ setTimeout(tick,1500);
 // {'2026-11-20':{items:[{t, why, done}], by:'ai'|'you', made}}. Only today's
 // and tomorrow's are kept, so making tomorrow's plan never wipes today's.
 const PKEY='lena_plan', PMIN=3, PMAX=6;
+const HKEY='lena_plan_hist';
+function keyTime(k){const p=String(k).split('-').map(Number);return new Date(p[0],p[1]-1,p[2]).getTime();}
+function planHist(){const o=get(HKEY,{});return (o&&typeof o==='object'&&!Array.isArray(o))?o:{};}
+function archivePlans(o){
+  const t=keyTime(dayKey()), hist=planHist();let ch=false;
+  Object.keys(o||{}).forEach(k=>{const p=o[k];
+    if(keyTime(k)<t&&p&&Array.isArray(p.items)&&p.items.length&&!hist[k]){hist[k]={items:p.items.map(x=>({t:String(x.t||''),done:!!x.done})),reviewed:false};ch=true;}});
+  if(!ch)return;
+  Object.keys(hist).sort((a,b)=>keyTime(b)-keyTime(a)).slice(30).forEach(k=>delete hist[k]);
+  put(HKEY,hist);
+}
 function plans(){
   const o=get(PKEY,{}), keep={};
+  try{if(o&&typeof o==='object'&&!Array.isArray(o))archivePlans(o);}catch(e){}
   if(o&&typeof o==='object'&&!Array.isArray(o))[dayKey(),dayKey(addDays(1))].forEach(k=>{if(o[k]&&Array.isArray(o[k].items))keep[k]=o[k];});
   return keep;
 }
@@ -9058,15 +9135,64 @@ window.planTick=function(i,on){
   const k=dayKey(),p=planFor(k);if(!p||!p.items[i])return;
   p.items[i].done=!!on;savePlanFor(k,p);renderPlanCard();
   document.querySelectorAll('.pl-check input[type=checkbox]').forEach(function(c){if(c.getAttribute('onchange')==='planTick('+i+',this.checked)')c.checked=!!on;});
+  try{tapSound(on?'tag':'off');if(on&&p.items.every(x=>x.done))tapSound('save');}catch(e){}
   if(p.items.every(x=>x.done))toast('Everything on today\'s plan is done. Well done.');
 };
+function weekFollow(){
+  // last 7 finished days that had a plan
+  const hist=planHist(), t=keyTime(dayKey());let planned=0,done=0,days=0;
+  Object.keys(hist).forEach(k=>{const d=(t-keyTime(k))/864e5;if(d>=1&&d<=7){days++;planned+=hist[k].items.length;done+=hist[k].items.filter(x=>x.done).length;}});
+  return {days,planned,done};
+}
+function renderTodayPlan(){
+  const el=document.getElementById('today-plan-card');if(!el)return;
+  const tp=planFor(dayKey()), yk=dayKey(addDays(-1)), yh=planHist()[yk];
+  const review=yh&&!yh.reviewed&&yh.items.some(x=>!x.done);
+  const wk=weekFollow();
+  let x='';
+  if(review){
+    const left=yh.items.filter(i=>!i.done).length;
+    x+='<div class="tp-review"><div class="pl-k">How did yesterday\'s plan go?</div>'+
+      '<div class="pl-sub">'+left+' of '+yh.items.length+' not ticked. If you did any of them, tick them now. If not, that is okay, plans are a guide, not a test.</div>'+
+      '<ol class="pl-check">'+yh.items.map((it,i)=>'<li><label><input type="checkbox" '+(it.done?'checked':'')+' onchange="planHistTick('+i+',this.checked)"> <span class="pl-t">'+h(it.t)+'</span></label></li>').join('')+'</ol>'+
+      '<div class="tp-acts"><button type="button" class="btn-p" onclick="planReviewDone(true)">Add what is left to today</button>'+
+      '<button type="button" class="btn-g" onclick="planReviewDone(false)">Done</button></div></div>';
+  }
+  if(tp){
+    const n=tp.items.filter(i=>i.done).length, pc=Math.round(n/tp.items.length*100);
+    x+=(review?'<div class="tp-sep"></div>':'')+'<div class="pl-top"><div><div class="pl-k">🗓️ Today\'s checklist</div>'+
+      '<div class="pl-sub">'+(n===tp.items.length?'All '+n+' done. Well done.':n+' of '+tp.items.length+' done'+(!tp.made||tp.made<keyTime(dayKey())?', from the plan you made yesterday.':'.'))+'</div></div></div>'+
+      '<div class="tp-bar" role="progressbar" aria-label="Today\'s plan done" aria-valuemin="0" aria-valuemax="'+tp.items.length+'" aria-valuenow="'+n+'"><span style="width:'+pc+'%"></span></div>'+
+      planChecklist(tp,'card');
+  }
+  if(wk.days&&(tp||review))x+='<div class="tp-week">Last 7 days: '+wk.done+' of '+wk.planned+' planned things done, over '+wk.days+(wk.days===1?' day':' days')+' with a plan.</div>';
+  el.innerHTML=x;el.hidden=!x;
+}
+window.renderTodayPlan=renderTodayPlan;
+window.planHistTick=function(i,on){
+  const yk=dayKey(addDays(-1)),hist=planHist();if(!hist[yk]||!hist[yk].items[i])return;
+  hist[yk].items[i].done=!!on;put(HKEY,hist);try{tapSound(on?'tag':'off');}catch(e){}
+};
+window.planReviewDone=function(carry){
+  const yk=dayKey(addDays(-1)),hist=planHist(),yh=hist[yk];if(!yh)return;
+  yh.reviewed=true;put(HKEY,hist);
+  if(carry){
+    const left=yh.items.filter(i=>!i.done).map(i=>i.t), k=dayKey();
+    const tp=planFor(k)||{items:[],by:'you',made:Date.now()};
+    let added=0;
+    left.forEach(t=>{if(tp.items.length<PMAX&&!tp.items.some(i=>i.t===t)){tp.items.push({t:t,why:'',done:false});added++;}});
+    savePlanFor(k,tp);
+    toast(added?'Added '+added+' to today\'s checklist':'Today\'s checklist is already full');
+  }else toast('Thanks for checking in on yesterday');
+  renderPlanCard();
+};
 function renderPlanCard(){
+  renderTodayPlan();
   const el=document.getElementById('plan-card');if(!el)return;
   const tp=planFor(dayKey()), p=planFor(dayKey(addDays(1)));
-  if(tp){
-    const n=tp.items.filter(x=>x.done).length;
-    el.innerHTML='<div class="pl-top"><div><div class="pl-k">🗓️ Today\'s plan</div><div class="pl-sub">'+n+' of '+tp.items.length+' done'+(p?'. Tomorrow is planned too.':'')+'</div></div>'+
-      '<button type="button" class="btn-g pl-btn" onclick="openPlan()">'+(p?'Edit tomorrow':'Plan tomorrow')+'</button></div>'+planChecklist(tp,'card');
+  if(tp&&!p){
+    el.innerHTML='<div class="pl-top"><div><div class="pl-k">🗓️ Plan for tomorrow</div><div class="pl-sub">Make tomorrow\'s list. Anything left on today\'s checklist can come along.</div></div>'+
+      '<button type="button" class="btn-p pl-btn" onclick="openPlan()">Plan tomorrow</button></div>';
     return;
   }
   if(p){
