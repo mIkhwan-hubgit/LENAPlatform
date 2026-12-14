@@ -139,6 +139,7 @@ const CSS = `
 .lp-label.good{background:var(--lp-good);color:#fff}
 .lp-over{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:20px;
   background:color-mix(in srgb,var(--lp-bg) 70%,transparent);backdrop-filter:blur(3px)}
+.lp-cat{width:92px;height:100px;margin:-8px auto 2px}.lp-cat svg{width:100%;height:100%}
 .lp-card{background:var(--lp-card);border-radius:20px;padding:24px 26px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.14);max-width:320px}
 .lp-card h3{font-family:var(--ff-d,Georgia,serif);font-size:24px;margin:0 0 6px;font-weight:600}
 .lp-card p{font-size:13.5px;color:var(--lp-text2);line-height:1.6;margin:0 0 6px}
@@ -758,6 +759,7 @@ function thoughts(stage, ui){
       '<p class="lp-best"></p><p>Every trap you notice here is easier to notice in your own head.</p><button type="button" class="lp-tab">Play again</button></div>';
     over.querySelector('.lp-big').textContent = score;
     over.querySelector('.lp-best').textContent = newBest && score > 0 ? 'A new best!' : 'Your best: ' + best;
+    if (score > 0) lenaClap(over.querySelector('.lp-card'));
     over.querySelector('button').onclick = () => { over.remove(); score = 0; streak = 0; lives = 3; playing = true; spawnAt = 0; paintHud(); ui.say('New game. Pop the thinking traps.'); field.focus(); };
     stage.appendChild(over);
     ui.say('Game over. You spotted ' + score + (score === 1 ? ' thinking trap.' : ' thinking traps.'));
@@ -854,11 +856,21 @@ const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;
 function mk(tag, cls, html){ const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, String(v)); } catch (e) { return null; } }
 // The end-of-round card, shared by all three games.
+// LENA claps on the end card. The cat is drawn by the app, so this adds no image files.
+function lenaClap(card){
+  if (typeof window.bulanSVG !== 'function' || !card) return;
+  const d = mk('div', 'lp-cat'); d.innerHTML = window.bulanSVG(); card.prepend(d);
+  const c = d.querySelector('.blcat'); if (!c) return;
+  let still = false; try { still = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  c.dataset.m = still ? 'happy' : 'clap'; if (still) return;
+  c.classList.add('clapx'); setTimeout(() => { c.classList.remove('clapx'); c.dataset.m = 'happy'; }, 2500);
+}
 function endCard(stage, title, big, lines, again){
   const over = mk('div', 'lp-over');
   over.innerHTML = '<div class="lp-card" role="dialog" aria-label="' + esc(title) + '"><h3>' + esc(title) + '</h3><div class="lp-big">' + esc(big) + '</div>' +
     lines.map(l => '<p>' + esc(l) + '</p>').join('') + '<button type="button" class="lp-tab">Play again</button></div>';
   over.querySelector('button').onclick = () => { over.remove(); again(); };
+  if (parseInt(big, 10) > 0) lenaClap(over.querySelector('.lp-card'));
   stage.appendChild(over);
   setTimeout(() => over.querySelector('button').focus(), 60);
 }

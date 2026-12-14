@@ -627,6 +627,8 @@ const dict={
 "Hi! I am glad you are here.":"Hai! Saya gembira awak ada di sini.",
 "Purr. Take your time today.":"Purr. Ambil masa awak hari ini.",
 "You do not have to do everything. Just one thing is enough.":"Awak tak perlu buat semua. Satu perkara pun sudah cukup.",
+"Edit today's check-in":"Ubah daftar masuk hari ini","Patient Health Questionnaire":"Soal Selidik Kesihatan Pesakit","Depression, anxiety and stress":"Kemurungan, kebimbangan dan tekanan","9 questions":"9 soalan","21 questions":"21 soalan","About 3 min":"Lebih kurang 3 min","About 7 min":"Lebih kurang 7 min","Sad":"Sedih","Lonely":"Sunyi","What was going on":"Apa yang berlaku","Studied late":"Belajar lewat malam","Bedtime different from usual":"Waktu tidur lain daripada biasa","Room too hot or cold":"Bilik terlalu panas atau sejuk","Unwell or in pain":"Kurang sihat atau sakit","Took medicine":"Ambil ubat","Smoking, vaping or alcohol":"Merokok, vape atau alkohol",
+"Or type it":"Atau taip","Hour":"Jam","Minutes":"Minit","AM or PM":"PG atau PTG",
 'Privacy policy':'Dasar privasi','Read the full privacy policy':'Baca dasar privasi penuh',
 'Protected by PDPA 2010 · As a guest, your entries stay on this device. With Google, they are backed up to your LENA account. Chat messages are sent to an AI service.':'Dilindungi PDPA 2010 · Sebagai tetamu, catatan awak kekal dalam peranti ini. Dengan Google, ia disandarkan ke akaun LENA awak. Mesej sembang dihantar kepada perkhidmatan AI.',
 'Google sign-in did not work. Please try again.':'Log masuk Google tidak berjaya. Sila cuba lagi.','Could not reach LENA. Check your connection and try again.':'Tak dapat menghubungi LENA. Semak sambungan awak dan cuba lagi.',
