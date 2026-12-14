@@ -654,11 +654,20 @@ const dict={
 'Which of these is real evidence against his thought?':'Yang mana satu bukti sebenar yang menentang fikirannya?',
 'Aina':'Aina',
   // v35 breathing chime
+  // v64: helpline fix, night greeting, journal prompts
+  "What is one thing that drained your energy today, and one thing that refilled it?":"Apa satu perkara yang menghabiskan tenaga awak hari ini, dan satu perkara yang mengembalikannya?",
+  "What has been sitting at the back of your mind all week?":"Apa yang asyik bermain di fikiran awak sepanjang minggu ini?",
+  "What are you avoiding right now, and what makes it hard to start?":"Apa yang awak sedang elak sekarang, dan apa yang buat awak susah nak mula?",
+  "Who did you feel closest to today, and what did they do?":"Dengan siapa awak rasa paling rapat hari ini, dan apa yang dia buat?",
+  "What would make tomorrow feel lighter than today?":"Apa yang boleh buat esok terasa lebih ringan daripada hari ini?",
+  "What is something you are grateful for that you almost did not notice?":"Apa satu perkara yang awak syukuri tapi hampir tak perasan?",
+  'Talian HEAL (Ministry of Health)':'Talian HEAL (KKM)','Talian HEAL (KKM)':'Talian HEAL (KKM)','Mental health crisis line':'Talian krisis kesihatan mental','8am–12am':'8 pagi–12 malam','Still up?':'Masih berjaga?',
   'Chime on':'Loceng hidup','Chime off':'Loceng mati','Soft chime at each breath':'Bunyi loceng lembut pada setiap nafas',
 };
 
 // patterns for text that has numbers or names in it
 const rules=[
+  [/^Good (morning|afternoon|evening), (.+)$/,(m)=>({morning:'Selamat pagi',afternoon:'Selamat tengah hari',evening:'Selamat petang'})[m[1]]+', '+m[2]],[/^Still up, (.+)\?$/,'Masih berjaga, $1?'],
   [/^Playing, stops in (\d+) min$/,'Sedang dimainkan, berhenti dalam $1 min'],[/^Paused, stops in (\d+) min$/,'Dijeda, berhenti dalam $1 min'],[/^Sounds will fade out in (\d+) minutes$/,'Bunyi akan perlahan dalam $1 minit'],[/^Saved as (.+)$/,'Disimpan sebagai $1'],[/^Deleted (.+)$/,'Dipadam: $1'],
   [/^(\d+) days ago$/,'$1 hari lepas'],[/^(\d+) min$/,'$1 min'],
   [/^(\d+) of (\d+) not ticked\. If you did any of them, tick them now\. If not, that is okay, plans are a guide, not a test\.$/,(m)=>m[1]+' daripada '+m[2]+' belum ditanda. Kalau awak dah buat mana-mana, tandakan sekarang. Kalau belum, tak apa, rancangan ialah panduan, bukan ujian.'],
