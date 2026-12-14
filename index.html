@@ -976,8 +976,47 @@ button:active:not(:disabled),[role="button"]:active,[role="switch"]:active,.scp:
 .as-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .as-chip{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;line-height:1.5}
 .as-chip.q{background:rgba(43,184,154,.14);color:var(--primary-t)}
-.as-chip.t{background:rgba(233,180,76,.22);color:#7A4E00}
-[data-theme=dark] .as-chip.t{background:rgba(233,180,76,.16);color:#F0C96E}
+/* v61: safety plan editor */
+.sp-sec{padding:12px 0 14px;border-top:1px solid var(--border)}
+.sp-sec:first-of-type{border-top:0;padding-top:0}
+.sp-h{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.sp-n{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(52,191,138,.15);color:var(--green-t);font-size:12px;font-weight:700;display:grid;place-items:center}
+.sp-t{font-size:13.5px;font-weight:700;color:var(--text)}
+.sp-d{font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px}
+.sp-ex{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.sp-chip{border:1.5px dashed var(--border2);background:none;border-radius:999px;padding:5px 11px;font:500 12px var(--ff-b);color:var(--text2);cursor:pointer;text-align:left}
+.sp-chip::before{content:"+ ";color:var(--primary-t);font-weight:700}
+.sp-chip[aria-pressed="true"]{border-style:solid;border-color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--primary-t)}
+.sp-chip[aria-pressed="true"]::before{content:"✓ "}
+.sp-chip:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.sp-ta{width:100%;min-height:64px;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:10px 11px;font-family:var(--ff-b);font-size:12.5px;color:var(--text);outline:none;resize:vertical;line-height:1.6}
+.sp-ta:focus{border-color:var(--primary)}
+.sp-ul{margin:4px 0 0;padding-left:17px;font-size:12px;color:var(--text2);line-height:1.6}
+.sp-call a{color:var(--primary-t);text-decoration:none;font-weight:600}
+.sp-call .sp-cn{font-weight:700}
+.sp-999 a{color:var(--red-t,#C8364A)}
+.sp-why{background:color-mix(in srgb,var(--primary) 10%,transparent);border-radius:14px;padding:11px 13px;margin-bottom:14px}
+.sp-whyl{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sp-whyv{font-family:var(--ff-d);font-size:17px;color:var(--text);margin-top:2px}
+/* v61: journal Write card */
+.jw-k{font-size:11px;font-weight:700;color:var(--accent-t);letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.jw-tile{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--bg3);border:1.5px solid transparent;border-radius:16px;padding:14px;margin-top:10px;cursor:pointer;color:var(--text);font:inherit;transition:border-color .15s}
+.jw-tile:hover{border-color:var(--border2)}
+.jw-tile:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.jw-tile.on{border-color:var(--primary);cursor:default}
+.jw-tile.on .jw-a{visibility:hidden}
+.jw-ico{flex:none;width:40px;height:40px;border-radius:12px;background:var(--card-b);display:grid;place-items:center;font-size:19px}
+.jw-t{flex:1;min-width:0;display:block}
+.jw-l{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.jw-p{display:block;font-family:var(--ff-d);font-size:16px;line-height:1.4;margin-top:3px}
+.jw-d{display:block;font-size:13px;color:var(--text2);margin-top:3px;line-height:1.5}
+.jw-a{font-size:22px;color:var(--primary-t);flex:none}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mchip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;line-height:1.5;white-space:nowrap}
+.mchip .ic{width:13px;height:13px}
+.mchip.q,.as-chip.q{background:rgba(43,184,154,.14);background:color-mix(in srgb,var(--primary) 15%,transparent);color:var(--primary-t)}
+.mchip.t,.as-chip.t{background:rgba(229,164,53,.2);background:color-mix(in srgb,var(--amber) 22%,transparent);color:var(--amber-t)}
+.mchip.g{background:rgba(52,191,138,.16);background:color-mix(in srgb,var(--green-t) 15%,transparent);color:var(--green-t)}
 @media (max-width:1000px){.ml-tags{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media (max-width:560px){.ml-tags{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .ml-log{width:100%;padding:14px;font-size:15px}
@@ -2192,10 +2231,10 @@ return {
 <button class="mcls" aria-label="Close" onclick="closeSOS()">✕</button>
 <div style="font-family:var(--ff-d);font-size:22px;color:#E05C6E;margin-bottom:4px">🆘 Crisis Support</div>
 <div style="font-size:13px;color:var(--muted);margin-bottom:20px">You are not alone. Help is available right now.</div>
-<div class="sline"><div class="slico">📞</div><div style="flex:1"><div class="slname">Befrienders Malaysia</div><div class="slnum">03-7627 2929</div><div class="slhrs">Emotional support · 24/7</div></div><a class="scall" href="tel:+60376272929">Call</a></div>
+<div class="sline"><div class="slico">📞</div><div style="flex:1"><div class="slname">Befrienders Malaysia</div><div class="slnum">03-7627 2929</div><div class="slhrs mchips"><span class="mchip q">Emotional support</span><span class="mchip g">24/7</span></div></div><a class="scall" href="tel:+60376272929">Call</a></div>
 <div class="sline"><div class="slico">🏥</div><div style="flex:1"><div class="slname">Emergency Services</div><div class="slnum">999</div></div><a class="scall" href="tel:999">Call</a></div>
-<div class="sline"><div class="slico">💙</div><div style="flex:1"><div class="slname">MOH Mental Health Helpline</div><div class="slnum">1800-82-0066</div><div class="slhrs">Toll-free · 24/7</div></div><a class="scall" href="tel:1800820066">Call</a></div>
-<div class="sline"><div class="slico">🌙</div><div style="flex:1"><div class="slname">Talian Kasih</div><div class="slnum">15999</div><div class="slhrs">Ministry of Women · 24/7</div></div><a class="scall" href="tel:15999">Call</a></div>
+<div class="sline"><div class="slico">💙</div><div style="flex:1"><div class="slname">MOH Mental Health Helpline</div><div class="slnum">1800-82-0066</div><div class="slhrs mchips"><span class="mchip q">Toll-free</span><span class="mchip g">24/7</span></div></div><a class="scall" href="tel:1800820066">Call</a></div>
+<div class="sline"><div class="slico">🌙</div><div style="flex:1"><div class="slname">Talian Kasih</div><div class="slnum">15999</div><div class="slhrs mchips"><span class="mchip q">Ministry of Women</span><span class="mchip g">24/7</span></div></div><a class="scall" href="tel:15999">Call</a></div>
 <div class="sline" id="sos-chat-row"><div class="slico">💬</div><div style="flex:1"><div class="slname">Talk to LENA AI</div><div class="slnum">Available now</div></div><button class="scall" onclick="closeSOS();go('chat')">Open</button></div>
 <div style="margin-top:16px;padding-top:13px;border-top:1px solid var(--border)"><div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:2px">Partner clinic</div><div style="font-size:11px;color:var(--muted);margin-bottom:10px">NH Edu-Health Centre. Appointment-based care, not a 24-hour line.</div><div class="sline"><div class="slico">🩺</div><div style="flex:1"><div class="slname">NH Edu-Health Centre</div><div class="slnum">03-4266 6806</div><div class="slhrs">Setiawangsa · psychiatrist &amp; clinical psychologist</div></div><a class="scall" href="tel:+60342666806">Call</a></div></div><div style="margin-top:14px;padding:12px 14px;background:rgba(224,92,110,.08);border-radius:var(--r);font-size:12px;color:#c62828;line-height:1.7">If you are in immediate danger, call 999 or go to your nearest hospital emergency department immediately.</div>
 </div>
@@ -2666,12 +2705,12 @@ return {
 <div class="shd" style="margin-top:0"><h2>Daily Discovery</h2></div>
 <div class="res-card" onclick="openResModal('Breathing Controls Emotions','How breath regulates your nervous system · 4 min','🫁','Psychoeducation')" style="margin-bottom:12px">
 <div class="res-ico" style="background:rgba(43,184,154,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-wind"/></svg></div>
-<div style="flex:1;min-width:0"><div class="res-title">Breathing controls your emotions</div><div class="res-sub">Evidence-based · 4 min read</div></div>
+<div style="flex:1;min-width:0"><div class="res-title">Breathing controls your emotions</div><div class="res-sub mchips"><span class="mchip q">Evidence-based</span><span class="mchip t">4 min read</span></div></div>
 <span class="res-go" aria-hidden="true"><svg class="ic" focusable="false"><use href="#ph-book-open-text"/></svg></span>
 </div>
 <div class="res-card" onclick="go('chat')">
 <div class="res-ico" style="background:rgba(244,164,56,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-chat-circle-dots"/></svg></div>
-<div style="flex:1;min-width:0"><div class="res-title">Talk to LENA AI</div><div class="res-sub">Supportive listening · 24/7</div></div>
+<div style="flex:1;min-width:0"><div class="res-title">Talk to LENA AI</div><div class="res-sub mchips"><span class="mchip q">Supportive listening</span><span class="mchip g">24/7</span></div></div>
 <span class="res-go" aria-hidden="true"><svg class="ic" focusable="false"><use href="#ph-chat-circle-dots"/></svg></span>
 </div>
 </div>
@@ -2953,14 +2992,14 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 <div class="grid2">
 <div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><div class="cbt-cat act" data-cat="all" onclick="setCbtCat(this)">All</div><div class="cbt-cat" data-cat="grounding" onclick="setCbtCat(this)">Grounding</div><div class="cbt-cat" data-cat="movement" onclick="setCbtCat(this)">Movement</div><div class="cbt-cat" data-cat="relaxation" onclick="setCbtCat(this)">Relaxation</div><div class="cbt-cat" data-cat="islamic" onclick="setCbtCat(this)">Islamic</div></div>
-<div class="card gt-card" data-cat="all" onclick="openThinkCheck(true)" style="margin-bottom:12px;cursor:pointer"><div style="display:flex;align-items:center;gap:13px;margin-bottom:10px"><div style="width:44px;height:44px;border-radius:12px;background:rgba(139,157,195,.16);display:flex;align-items:center;justify-content:center;font-size:22px">🧠</div><div style="flex:1"><div style="font-size:15px;font-weight:700;color:var(--text)">Thinking check</div><div style="font-size:11px;color:var(--muted)">Thinking traps · 1 min</div></div><button class="btn-p" onclick="event.stopPropagation();openThinkCheck(true)" style="padding:8px 16px;font-size:12px">Start</button></div><div style="font-size:12px;color:var(--text2);line-height:1.6">One short question a day about the thinking traps everyone falls into, like turning one bad result into "I always fail". Spotting them is the first step to seeing things more fairly.</div></div>
-<div class="card gt-card" data-cat="all" onclick="openGames('think')" style="margin-bottom:12px;cursor:pointer"><div style="display:flex;align-items:center;gap:13px;margin-bottom:10px"><div style="width:44px;height:44px;border-radius:12px;background:rgba(155,133,214,.16);display:flex;align-items:center;justify-content:center;font-size:22px">🎮</div><div style="flex:1"><div style="font-size:15px;font-weight:700;color:var(--text)">Thinking games</div><div style="font-size:11px;color:var(--muted)">Thought Pop · Word Hunt · Evidence Court · Reframe</div></div><button class="btn-p" onclick="event.stopPropagation();openGames('think')" style="padding:8px 16px;font-size:12px">Play</button></div><div style="font-size:12px;color:var(--text2);line-height:1.6">Short games for the same skills. Spot thinking traps, check the facts behind a thought, and find a fairer way to say it.</div></div>
-<div class="card gt-card" data-cat="grounding" onclick="startGT('ground')" style="margin-bottom:12px;cursor:pointer"><div style="display:flex;align-items:center;gap:13px;margin-bottom:10px"><div style="width:44px;height:44px;border-radius:12px;background:rgba(52,191,138,.12);display:flex;align-items:center;justify-content:center;font-size:22px">🌱</div><div style="flex:1"><div style="font-size:15px;font-weight:700;color:var(--text)">Grounding 5-4-3-2-1</div><div style="font-size:11px;color:var(--muted)">Grounding · 3 min</div></div><button class="btn-p" onclick="event.stopPropagation();startGT('ground')" style="padding:8px 16px;font-size:12px">Start</button></div><div style="font-size:12px;color:var(--text2);line-height:1.6">Come back to the present by moving through your five senses, one at a time. Useful when anxiety spikes or things start to feel unreal.</div></div>
-<div class="card gt-card" data-cat="movement" onclick="startGT('move')" style="margin-bottom:12px;cursor:pointer"><div style="display:flex;align-items:center;gap:13px;margin-bottom:10px"><div style="width:44px;height:44px;border-radius:12px;background:rgba(244,164,56,.12);display:flex;align-items:center;justify-content:center;font-size:22px">🚶</div><div style="flex:1"><div style="font-size:15px;font-weight:700;color:var(--text)">Movement Break</div><div style="font-size:11px;color:var(--muted)">Movement · 4 min</div></div><button class="btn-p" onclick="event.stopPropagation();startGT('move')" style="padding:8px 16px;font-size:12px">Start</button></div><div style="font-size:12px;color:var(--text2);line-height:1.6">A short guided sequence of stretches and gentle movement. Physical activity shifts mood faster than thinking about mood does.</div></div>
-<div class="card gt-card" data-cat="relaxation" onclick="startGT('breathe')" style="margin-bottom:12px;cursor:pointer"><div style="display:flex;align-items:center;gap:13px;margin-bottom:10px"><div style="width:44px;height:44px;border-radius:12px;background:rgba(139,157,195,.12);display:flex;align-items:center;justify-content:center;font-size:22px">🌬</div><div style="flex:1"><div style="font-size:15px;font-weight:700;color:var(--text)">Deep Breathing</div><div style="font-size:11px;color:var(--muted)">Relaxation · 5 min</div></div><button class="btn-p" onclick="event.stopPropagation();startGT('breathe')" style="padding:8px 16px;font-size:12px">Start</button></div><div style="font-size:12px;color:var(--text2);line-height:1.6">4-7-8 breathing activates the parasympathetic nervous system for immediate anxiety relief.</div></div>
-<div class="card gt-card" data-cat="relaxation" onclick="startGT('muscle')" style="margin-bottom:12px;cursor:pointer"><div style="display:flex;align-items:center;gap:13px;margin-bottom:10px"><div style="width:44px;height:44px;border-radius:12px;background:rgba(43,184,154,.12);display:flex;align-items:center;justify-content:center;font-size:22px">💪</div><div style="flex:1"><div style="font-size:15px;font-weight:700;color:var(--text)">Muscle Relaxation</div><div style="font-size:11px;color:var(--muted)">Relaxation · 3 min</div></div><button class="btn-p" onclick="event.stopPropagation();startGT('muscle')" style="padding:8px 16px;font-size:12px">Start</button></div><div style="font-size:12px;color:var(--text2);line-height:1.6">Tense and release each muscle group in turn. Teaches your body the difference between held tension and rest.</div></div>
-<div class="card gt-card" data-cat="movement" onclick="startGT('step')" style="margin-bottom:12px;cursor:pointer"><div style="display:flex;align-items:center;gap:13px;margin-bottom:10px"><div style="width:44px;height:44px;border-radius:12px;background:rgba(224,92,110,.12);display:flex;align-items:center;justify-content:center;font-size:22px">🎯</div><div style="flex:1"><div style="font-size:15px;font-weight:700;color:var(--text)">One Small Step</div><div style="font-size:11px;color:var(--muted)">Movement · 3 min</div></div><button class="btn-p" onclick="event.stopPropagation();startGT('step')" style="padding:8px 16px;font-size:12px">Start</button></div><div style="font-size:12px;color:var(--text2);line-height:1.6">When everything feels heavy, waiting to feel motivated keeps you stuck. This walks you down to one action you can take now.</div></div>
-<div class="card gt-card" data-cat="islamic" onclick="startGT('shukr')" style="cursor:pointer"><div style="display:flex;align-items:center;gap:13px;margin-bottom:10px"><div style="width:44px;height:44px;border-radius:12px;background:rgba(52,191,138,.12);display:flex;align-items:center;justify-content:center;font-size:22px">🤲</div><div style="flex:1"><div style="font-size:15px;font-weight:700;color:var(--text)">Alhamdulillah</div><div style="font-size:11px;color:var(--muted)">Islamic · 3 min</div></div><button class="btn-p" onclick="event.stopPropagation();startGT('shukr')" style="padding:8px 16px;font-size:12px">Start</button></div><div style="font-size:12px;color:var(--text2);line-height:1.6">A guided shukr practice. Noticing what went right today, however small, and naming it.</div></div>
+<div class="card gt-card" data-cat="all" onclick="openThinkCheck(true)" style="margin-bottom:12px;cursor:pointer"><div style="display:flex;align-items:center;gap:13px;margin-bottom:10px"><div style="width:44px;height:44px;border-radius:12px;background:rgba(139,157,195,.16);display:flex;align-items:center;justify-content:center;font-size:22px">🧠</div><div style="flex:1"><div style="font-size:15px;font-weight:700;color:var(--text)">Thinking check</div><div class="mchips"><span class="mchip q">Thinking traps</span><span class="mchip t">1 min</span></div></div><button class="btn-p" onclick="event.stopPropagation();openThinkCheck(true)" style="padding:8px 16px;font-size:12px">Start</button></div><div style="font-size:12px;color:var(--text2);line-height:1.6">One short question a day about the thinking traps everyone falls into, like turning one bad result into "I always fail". Spotting them is the first step to seeing things more fairly.</div></div>
+<div class="card gt-card" data-cat="all" onclick="openGames('think')" style="margin-bottom:12px;cursor:pointer"><div style="display:flex;align-items:center;gap:13px;margin-bottom:10px"><div style="width:44px;height:44px;border-radius:12px;background:rgba(155,133,214,.16);display:flex;align-items:center;justify-content:center;font-size:22px">🎮</div><div style="flex:1"><div style="font-size:15px;font-weight:700;color:var(--text)">Thinking games</div><div class="mchips"><span class="mchip q">Thought Pop</span><span class="mchip q">Word Hunt</span><span class="mchip q">Evidence Court</span><span class="mchip q">Reframe</span></div></div><button class="btn-p" onclick="event.stopPropagation();openGames('think')" style="padding:8px 16px;font-size:12px">Play</button></div><div style="font-size:12px;color:var(--text2);line-height:1.6">Short games for the same skills. Spot thinking traps, check the facts behind a thought, and find a fairer way to say it.</div></div>
+<div class="card gt-card" data-cat="grounding" onclick="startGT('ground')" style="margin-bottom:12px;cursor:pointer"><div style="display:flex;align-items:center;gap:13px;margin-bottom:10px"><div style="width:44px;height:44px;border-radius:12px;background:rgba(52,191,138,.12);display:flex;align-items:center;justify-content:center;font-size:22px">🌱</div><div style="flex:1"><div style="font-size:15px;font-weight:700;color:var(--text)">Grounding 5-4-3-2-1</div><div class="mchips"><span class="mchip q">Grounding</span><span class="mchip t">3 min</span></div></div><button class="btn-p" onclick="event.stopPropagation();startGT('ground')" style="padding:8px 16px;font-size:12px">Start</button></div><div style="font-size:12px;color:var(--text2);line-height:1.6">Come back to the present by moving through your five senses, one at a time. Useful when anxiety spikes or things start to feel unreal.</div></div>
+<div class="card gt-card" data-cat="movement" onclick="startGT('move')" style="margin-bottom:12px;cursor:pointer"><div style="display:flex;align-items:center;gap:13px;margin-bottom:10px"><div style="width:44px;height:44px;border-radius:12px;background:rgba(244,164,56,.12);display:flex;align-items:center;justify-content:center;font-size:22px">🚶</div><div style="flex:1"><div style="font-size:15px;font-weight:700;color:var(--text)">Movement Break</div><div class="mchips"><span class="mchip q">Movement</span><span class="mchip t">4 min</span></div></div><button class="btn-p" onclick="event.stopPropagation();startGT('move')" style="padding:8px 16px;font-size:12px">Start</button></div><div style="font-size:12px;color:var(--text2);line-height:1.6">A short guided sequence of stretches and gentle movement. Physical activity shifts mood faster than thinking about mood does.</div></div>
+<div class="card gt-card" data-cat="relaxation" onclick="startGT('breathe')" style="margin-bottom:12px;cursor:pointer"><div style="display:flex;align-items:center;gap:13px;margin-bottom:10px"><div style="width:44px;height:44px;border-radius:12px;background:rgba(139,157,195,.12);display:flex;align-items:center;justify-content:center;font-size:22px">🌬</div><div style="flex:1"><div style="font-size:15px;font-weight:700;color:var(--text)">Deep Breathing</div><div class="mchips"><span class="mchip q">Relaxation</span><span class="mchip t">5 min</span></div></div><button class="btn-p" onclick="event.stopPropagation();startGT('breathe')" style="padding:8px 16px;font-size:12px">Start</button></div><div style="font-size:12px;color:var(--text2);line-height:1.6">4-7-8 breathing activates the parasympathetic nervous system for immediate anxiety relief.</div></div>
+<div class="card gt-card" data-cat="relaxation" onclick="startGT('muscle')" style="margin-bottom:12px;cursor:pointer"><div style="display:flex;align-items:center;gap:13px;margin-bottom:10px"><div style="width:44px;height:44px;border-radius:12px;background:rgba(43,184,154,.12);display:flex;align-items:center;justify-content:center;font-size:22px">💪</div><div style="flex:1"><div style="font-size:15px;font-weight:700;color:var(--text)">Muscle Relaxation</div><div class="mchips"><span class="mchip q">Relaxation</span><span class="mchip t">3 min</span></div></div><button class="btn-p" onclick="event.stopPropagation();startGT('muscle')" style="padding:8px 16px;font-size:12px">Start</button></div><div style="font-size:12px;color:var(--text2);line-height:1.6">Tense and release each muscle group in turn. Teaches your body the difference between held tension and rest.</div></div>
+<div class="card gt-card" data-cat="movement" onclick="startGT('step')" style="margin-bottom:12px;cursor:pointer"><div style="display:flex;align-items:center;gap:13px;margin-bottom:10px"><div style="width:44px;height:44px;border-radius:12px;background:rgba(224,92,110,.12);display:flex;align-items:center;justify-content:center;font-size:22px">🎯</div><div style="flex:1"><div style="font-size:15px;font-weight:700;color:var(--text)">One Small Step</div><div class="mchips"><span class="mchip q">Movement</span><span class="mchip t">3 min</span></div></div><button class="btn-p" onclick="event.stopPropagation();startGT('step')" style="padding:8px 16px;font-size:12px">Start</button></div><div style="font-size:12px;color:var(--text2);line-height:1.6">When everything feels heavy, waiting to feel motivated keeps you stuck. This walks you down to one action you can take now.</div></div>
+<div class="card gt-card" data-cat="islamic" onclick="startGT('shukr')" style="cursor:pointer"><div style="display:flex;align-items:center;gap:13px;margin-bottom:10px"><div style="width:44px;height:44px;border-radius:12px;background:rgba(52,191,138,.12);display:flex;align-items:center;justify-content:center;font-size:22px">🤲</div><div style="flex:1"><div style="font-size:15px;font-weight:700;color:var(--text)">Alhamdulillah</div><div class="mchips"><span class="mchip q">Islamic</span><span class="mchip t">3 min</span></div></div><button class="btn-p" onclick="event.stopPropagation();startGT('shukr')" style="padding:8px 16px;font-size:12px">Start</button></div><div style="font-size:12px;color:var(--text2);line-height:1.6">A guided shukr practice. Noticing what went right today, however small, and naming it.</div></div>
 </div>
 <!-- CBT info panel -->
 <div class="card" style="align-self:start">
@@ -3053,7 +3092,7 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 <p style="font-size:12px;color:var(--muted)">The sunset loading scene uses photos by Pietro De Grandi and Margo Evardson on Unsplash.</p>
 <div class="about-acts"><button class="btn-g" onclick="go('team')" style="padding:10px 18px;font-size:13px">Meet the team</button></div>
 </div>
-<div class="about-ver">LENA v1.0 · build 59 · IIUM KICT</div>
+<div class="about-ver">LENA v1.0 · build 61 · IIUM KICT</div>
 </div>
 <div class="sp"></div>
 </div>
@@ -3147,13 +3186,13 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 <div class="card">
 <div style="font-family:var(--ff-d);font-size:17px;color:var(--text);margin-bottom:14px">Islamic Psychoeducation 📚</div>
 <div class="res-card" onclick="openResModal('Islam &amp; Mental Health','Mental illness is not a spiritual failing, an Islamic perspective','🕌','Islamic Psychoeducation')" style="margin-bottom:10px">
-<div class="res-ico" style="background:rgba(43,184,154,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-mosque"/></svg></div><div><div class="res-title">Islam &amp; Mental Health</div><div class="res-sub">Mental illness is not a spiritual failing</div><div class="res-meta">📖 Read · 7 min</div></div>
+<div class="res-ico" style="background:rgba(43,184,154,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-mosque"/></svg></div><div><div class="res-title">Islam &amp; Mental Health</div><div class="res-sub">Mental illness is not a spiritual failing</div><div class="res-meta mchips"><span class="mchip q">📖 Read</span><span class="mchip t">7 min</span></div></div>
 </div>
 <div class="res-card" onclick="openResModal('Mindfulness in Islam','Muraqabah, tafakkur, and presence of heart','🌿','Islamic Psychoeducation')" style="margin-bottom:10px">
-<div class="res-ico" style="background:rgba(52,191,138,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-leaf"/></svg></div><div><div class="res-title">Mindfulness in Islam</div><div class="res-sub">Muraqabah, tafakkur, and presence of heart</div><div class="res-meta">📖 Read · 5 min</div></div>
+<div class="res-ico" style="background:rgba(52,191,138,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-leaf"/></svg></div><div><div class="res-title">Mindfulness in Islam</div><div class="res-sub">Muraqabah, tafakkur, and presence of heart</div><div class="res-meta mchips"><span class="mchip q">📖 Read</span><span class="mchip t">5 min</span></div></div>
 </div>
 <div class="res-card" onclick="openResModal('Sabr &amp; Resilience','The Islamic framework for coping with hardship','💪','Islamic Psychoeducation')">
-<div class="res-ico" style="background:rgba(244,164,56,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-mountains"/></svg></div><div><div class="res-title">Sabr &amp; Resilience</div><div class="res-sub">Islamic framework for coping with hardship</div><div class="res-meta">📖 Read · 6 min</div></div>
+<div class="res-ico" style="background:rgba(244,164,56,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-mountains"/></svg></div><div><div class="res-title">Sabr &amp; Resilience</div><div class="res-sub">Islamic framework for coping with hardship</div><div class="res-meta mchips"><span class="mchip q">📖 Read</span><span class="mchip t">6 min</span></div></div>
 </div>
 </div>
 </div>
@@ -3188,15 +3227,15 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 </div>
 <div class="grid2">
 <div>
-<div class="res-card" onclick="openResModal('Understanding Depression','What it is, what it isn\'t, and how CBT helps','🧠','Depression')" style="margin-bottom:12px"><div class="res-ico" style="background:rgba(43,184,154,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-brain"/></svg></div><div><div class="res-title">Understanding Depression</div><div class="res-sub">What it is, what it isn't, and how CBT helps</div><div class="res-meta">📖 Read · 5 min</div></div></div>
-<div class="res-card" onclick="openResModal('Types of Anxiety','Generalised, panic, social, phobias, separation and exam anxiety','🧩','Anxiety')" style="margin-bottom:12px"><div class="res-ico" style="background:rgba(139,157,195,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-puzzle-piece"/></svg></div><div><div class="res-title">Types of Anxiety</div><div class="res-sub">What each one looks like, with pictures and sources</div><div class="res-meta">📖 Read · 8 min</div></div></div>
-<div class="res-card" onclick="openResModal('Managing Anxiety','Evidence-based strategies for daily anxiety','😰','Anxiety')" style="margin-bottom:12px"><div class="res-ico" style="background:rgba(139,157,195,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-heartbeat"/></svg></div><div><div class="res-title">Managing Anxiety</div><div class="res-sub">Evidence-based strategies for daily anxiety</div><div class="res-meta">📖 Read · 6 min</div></div></div>
-<div class="res-card" onclick="openResModal('Sleep Hygiene Guide','Science-backed tips for better sleep quality','🌙','Sleep')" style="margin-bottom:12px"><div class="res-ico" style="background:rgba(244,164,56,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-moon-stars"/></svg></div><div><div class="res-title">Sleep Hygiene Guide</div><div class="res-sub">Science-backed tips for better sleep quality</div><div class="res-meta">📖 Read · 4 min</div></div></div>
+<div class="res-card" onclick="openResModal('Understanding Depression','What it is, what it isn\'t, and how CBT helps','🧠','Depression')" style="margin-bottom:12px"><div class="res-ico" style="background:rgba(43,184,154,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-brain"/></svg></div><div><div class="res-title">Understanding Depression</div><div class="res-sub">What it is, what it isn't, and how CBT helps</div><div class="res-meta mchips"><span class="mchip q">📖 Read</span><span class="mchip t">5 min</span></div></div></div>
+<div class="res-card" onclick="openResModal('Types of Anxiety','Generalised, panic, social, phobias, separation and exam anxiety','🧩','Anxiety')" style="margin-bottom:12px"><div class="res-ico" style="background:rgba(139,157,195,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-puzzle-piece"/></svg></div><div><div class="res-title">Types of Anxiety</div><div class="res-sub">What each one looks like, with pictures and sources</div><div class="res-meta mchips"><span class="mchip q">📖 Read</span><span class="mchip t">8 min</span></div></div></div>
+<div class="res-card" onclick="openResModal('Managing Anxiety','Evidence-based strategies for daily anxiety','😰','Anxiety')" style="margin-bottom:12px"><div class="res-ico" style="background:rgba(139,157,195,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-heartbeat"/></svg></div><div><div class="res-title">Managing Anxiety</div><div class="res-sub">Evidence-based strategies for daily anxiety</div><div class="res-meta mchips"><span class="mchip q">📖 Read</span><span class="mchip t">6 min</span></div></div></div>
+<div class="res-card" onclick="openResModal('Sleep Hygiene Guide','Science-backed tips for better sleep quality','🌙','Sleep')" style="margin-bottom:12px"><div class="res-ico" style="background:rgba(244,164,56,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-moon-stars"/></svg></div><div><div class="res-title">Sleep Hygiene Guide</div><div class="res-sub">Science-backed tips for better sleep quality</div><div class="res-meta mchips"><span class="mchip q">📖 Read</span><span class="mchip t">4 min</span></div></div></div>
 </div>
 <div>
-<div class="res-card isl-only" onclick="openResModal('Islam &amp; Mental Health','Mental illness is not a spiritual failing','🕌','Islamic')" style="margin-bottom:12px"><div class="res-ico" style="background:rgba(43,184,154,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-mosque"/></svg></div><div><div class="res-title">Islam &amp; Mental Health</div><div class="res-sub">Mental illness is not a spiritual failing</div><div class="res-meta">📖 Read · 7 min</div></div></div>
-<div class="res-card" onclick="openResModal('Building Resilience','How to bounce back from adversity','💪','Resilience')" style="margin-bottom:12px"><div class="res-ico" style="background:rgba(224,92,110,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-mountains"/></svg></div><div><div class="res-title">Building Resilience</div><div class="res-sub">How to bounce back from adversity</div><div class="res-meta">📖 Read · 4 min</div></div></div>
-<div class="res-card" onclick="openResModal('Breathing Controls Emotions','How breath regulates your nervous system','🫁','Psychoeducation')"><div class="res-ico" style="background:rgba(43,184,154,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-wind"/></svg></div><div><div class="res-title">Breathing Controls Emotions</div><div class="res-sub">How breath regulates your nervous system</div><div class="res-meta">📖 Read · 4 min</div></div></div>
+<div class="res-card isl-only" onclick="openResModal('Islam &amp; Mental Health','Mental illness is not a spiritual failing','🕌','Islamic')" style="margin-bottom:12px"><div class="res-ico" style="background:rgba(43,184,154,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-mosque"/></svg></div><div><div class="res-title">Islam &amp; Mental Health</div><div class="res-sub">Mental illness is not a spiritual failing</div><div class="res-meta mchips"><span class="mchip q">📖 Read</span><span class="mchip t">7 min</span></div></div></div>
+<div class="res-card" onclick="openResModal('Building Resilience','How to bounce back from adversity','💪','Resilience')" style="margin-bottom:12px"><div class="res-ico" style="background:rgba(224,92,110,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-mountains"/></svg></div><div><div class="res-title">Building Resilience</div><div class="res-sub">How to bounce back from adversity</div><div class="res-meta mchips"><span class="mchip q">📖 Read</span><span class="mchip t">4 min</span></div></div></div>
+<div class="res-card" onclick="openResModal('Breathing Controls Emotions','How breath regulates your nervous system','🫁','Psychoeducation')"><div class="res-ico" style="background:rgba(43,184,154,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-wind"/></svg></div><div><div class="res-title">Breathing Controls Emotions</div><div class="res-sub">How breath regulates your nervous system</div><div class="res-meta mchips"><span class="mchip q">📖 Read</span><span class="mchip t">4 min</span></div></div></div>
 </div>
 </div>
 <div class="sp"></div>
@@ -3210,25 +3249,26 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 <div style="font-family:var(--ff-d);font-size:20px;color:var(--text);margin-bottom:8px">You are not alone</div>
 <div style="font-size:13px;color:var(--muted);line-height:1.6">Help is available 24/7. The helplines below are completely confidential.</div>
 </div>
-<div class="hlcard" onclick="dial('+60376272929')" style="margin-bottom:12px"><div class="hl-ico">📞</div><div style="flex:1"><div class="hl-name">Befrienders KL</div><div class="hl-num">03-7627 2929</div><div class="hl-hrs">Emotional support · 24/7</div></div><a class="btn-p" href="tel:+60376272929" onclick="event.stopPropagation()" style="padding:10px 18px">Call</a></div>
-<div class="hlcard" onclick="dial('1800820066')" style="margin-bottom:12px"><div class="hl-ico">💙</div><div style="flex:1"><div class="hl-name">MOH Mental Health</div><div class="hl-num">1800-82-0066</div><div class="hl-hrs">Toll-free · 24/7</div></div><a class="btn-p" href="tel:1800820066" onclick="event.stopPropagation()" style="padding:10px 18px">Call</a></div>
-<div class="hlcard" onclick="dial('15999')" style="margin-bottom:12px"><div class="hl-ico">🌙</div><div style="flex:1"><div class="hl-name">Talian Kasih</div><div class="hl-num">15999</div><div class="hl-hrs">Ministry of Women · 24/7</div></div><a class="btn-p" href="tel:15999" onclick="event.stopPropagation()" style="padding:10px 18px">Call</a></div>
+<div class="hlcard" onclick="dial('+60376272929')" style="margin-bottom:12px"><div class="hl-ico">📞</div><div style="flex:1"><div class="hl-name">Befrienders KL</div><div class="hl-num">03-7627 2929</div><div class="hl-hrs mchips"><span class="mchip q">Emotional support</span><span class="mchip g">24/7</span></div></div><a class="btn-p" href="tel:+60376272929" onclick="event.stopPropagation()" style="padding:10px 18px">Call</a></div>
+<div class="hlcard" onclick="dial('1800820066')" style="margin-bottom:12px"><div class="hl-ico">💙</div><div style="flex:1"><div class="hl-name">MOH Mental Health</div><div class="hl-num">1800-82-0066</div><div class="hl-hrs mchips"><span class="mchip q">Toll-free</span><span class="mchip g">24/7</span></div></div><a class="btn-p" href="tel:1800820066" onclick="event.stopPropagation()" style="padding:10px 18px">Call</a></div>
+<div class="hlcard" onclick="dial('15999')" style="margin-bottom:12px"><div class="hl-ico">🌙</div><div style="flex:1"><div class="hl-name">Talian Kasih</div><div class="hl-num">15999</div><div class="hl-hrs mchips"><span class="mchip q">Ministry of Women</span><span class="mchip g">24/7</span></div></div><a class="btn-p" href="tel:15999" onclick="event.stopPropagation()" style="padding:10px 18px">Call</a></div>
 <div class="hlcard" onclick="dial('999')"><div class="hl-ico">🏥</div><div style="flex:1"><div class="hl-name">Emergency</div><div class="hl-num">999</div></div><a class="btn-p" href="tel:999" onclick="event.stopPropagation()" style="padding:10px 18px;background:var(--red-fill);color:#fff">Call</a></div>
-<div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)"><div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px">Partner clinic: professional care</div><div style="font-size:11px;color:var(--muted);margin-bottom:12px">LENA's clinical partner. Appointment-based, not a 24-hour crisis line. If you need help right now, use the 24-hour helplines on this page.</div><div class="hlcard" onclick="dial('+60342666806')"><div class="hl-ico">🩺</div><div style="flex:1"><div class="hl-name">NH Edu-Health Centre · Setiawangsa</div><div class="hl-num">03-4266 6806</div><div class="hl-hrs">Psychiatrist · Clinical psychologist: 03-4251 1588 · WhatsApp 018-299 1227</div></div><a class="btn-g" href="tel:+60342666806" onclick="event.stopPropagation()" style="padding:10px 18px">Call</a></div></div>
+<div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)"><div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px">Partner clinic: professional care</div><div style="font-size:11px;color:var(--muted);margin-bottom:12px">LENA's clinical partner. Appointment-based, not a 24-hour crisis line. If you need help right now, use the 24-hour helplines on this page.</div><div class="hlcard" onclick="dial('+60342666806')"><div class="hl-ico">🩺</div><div style="flex:1"><div class="hl-name">NH Edu-Health Centre, Setiawangsa</div><div class="hl-num">03-4266 6806</div><div class="hl-hrs mchips"><span class="mchip q">Psychiatrist</span><span class="mchip q">Clinical psychologist</span><span class="mchip t">By appointment</span></div><div class="hl-hrs" style="margin-top:5px">Also 03-4251 1588 and WhatsApp 018-299 1227</div></div><a class="btn-g" href="tel:+60342666806" onclick="event.stopPropagation()" style="padding:10px 18px">Call</a></div></div>
 </div>
 <div class="card">
 <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:14px">📋 My Safety Plan</div>
 <div id="sp-view"></div>
 <div id="sp-edit" style="display:none">
 <div style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:14px">This stays on your device, and in your LENA account if you are signed in to one. Write it in your own words, for yourself.</div>
-<div class="time-lbl" style="margin-bottom:6px">1. My warning signs</div>
-<textarea aria-label="My warning signs, one per line" id="sp-warn" placeholder="What does it look like when things are starting to slip? One per line." style="width:100%;min-height:70px;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:11px;font-family:var(--ff-b);font-size:12.5px;color:var(--text);outline:none;resize:none;line-height:1.6;margin-bottom:14px"></textarea>
-<div class="time-lbl" style="margin-bottom:6px">2. What helps me</div>
-<textarea aria-label="Things that help me cope, one per line" id="sp-cope" placeholder="Things that have helped before, even a little. One per line." style="width:100%;min-height:70px;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:11px;font-family:var(--ff-b);font-size:12.5px;color:var(--text);outline:none;resize:none;line-height:1.6;margin-bottom:14px"></textarea>
-<div class="time-lbl" style="margin-bottom:6px">3. People I can contact</div>
-<div style="display:flex;gap:7px;margin-bottom:7px"><input aria-label="Contact 1 name" id="sp-n1" placeholder="Name" style="flex:1;min-width:0;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:10px;font-family:var(--ff-b);font-size:12.5px;color:var(--text);outline:none"/><input aria-label="Contact 1 phone" id="sp-p1" placeholder="Phone" inputmode="tel" style="flex:1;min-width:0;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:10px;font-family:var(--ff-b);font-size:12.5px;color:var(--text);outline:none"/></div>
-<div style="display:flex;gap:7px;margin-bottom:7px"><input aria-label="Contact 2 name" id="sp-n2" placeholder="Name" style="flex:1;min-width:0;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:10px;font-family:var(--ff-b);font-size:12.5px;color:var(--text);outline:none"/><input aria-label="Contact 2 phone" id="sp-p2" placeholder="Phone" inputmode="tel" style="flex:1;min-width:0;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:10px;font-family:var(--ff-b);font-size:12.5px;color:var(--text);outline:none"/></div>
-<div style="display:flex;gap:7px;margin-bottom:4px"><input aria-label="Contact 3 name" id="sp-n3" placeholder="Name" style="flex:1;min-width:0;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:10px;font-family:var(--ff-b);font-size:12.5px;color:var(--text);outline:none"/><input aria-label="Contact 3 phone" id="sp-p3" placeholder="Phone" inputmode="tel" style="flex:1;min-width:0;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:10px;font-family:var(--ff-b);font-size:12.5px;color:var(--text);outline:none"/></div>
+<div class="sp-sec"><div class="sp-h"><span class="sp-n" aria-hidden="true">♥</span><div><div class="sp-t" id="sp-reason-t">My reason to keep going</div><div class="sp-d">One thing that matters to me.</div></div></div><div class="sp-ex" data-for="sp-reason" role="group" aria-label="Examples you can add"></div><textarea class="sp-ta" id="sp-reason" aria-label="My reason to keep going" placeholder="Or write your own, one per line."></textarea></div>
+<div class="sp-sec"><div class="sp-h"><span class="sp-n" aria-hidden="true">1</span><div><div class="sp-t" id="sp-warn-t">My warning signs</div><div class="sp-d">How I can tell things are starting to slip.</div></div></div><div class="sp-ex" data-for="sp-warn" role="group" aria-label="Examples you can add"></div><textarea class="sp-ta" id="sp-warn" aria-label="My warning signs, one per line" placeholder="Or write your own, one per line."></textarea></div>
+<div class="sp-sec"><div class="sp-h"><span class="sp-n" aria-hidden="true">2</span><div><div class="sp-t" id="sp-cope-t">Things I can do on my own</div><div class="sp-d">Small things that have helped before, even a little.</div></div></div><div class="sp-ex" data-for="sp-cope" role="group" aria-label="Examples you can add"></div><textarea class="sp-ta" id="sp-cope" aria-label="Things I can do on my own, one per line" placeholder="Or write your own, one per line."></textarea></div>
+<div class="sp-sec"><div class="sp-h"><span class="sp-n" aria-hidden="true">3</span><div><div class="sp-t" id="sp-place-t">People and places that take my mind off things</div><div class="sp-d">Being around others, even without talking about it.</div></div></div><div class="sp-ex" data-for="sp-place" role="group" aria-label="Examples you can add"></div><textarea class="sp-ta" id="sp-place" aria-label="People and places that take my mind off things, one per line" placeholder="Or write your own, one per line."></textarea></div>
+<div class="sp-sec"><div class="sp-h"><span class="sp-n" aria-hidden="true">4</span><div><div class="sp-t">People I can ask for help</div><div class="sp-d">People I would actually message or call.</div></div></div>
+<div style="display:flex;gap:7px;margin-bottom:7px"><input aria-label="Contact 1 name" id="sp-n1" placeholder="Name, for example Mak" style="flex:1;min-width:0;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:10px;font-family:var(--ff-b);font-size:12.5px;color:var(--text);outline:none"/><input aria-label="Contact 1 phone" id="sp-p1" placeholder="Phone" inputmode="tel" style="flex:1;min-width:0;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:10px;font-family:var(--ff-b);font-size:12.5px;color:var(--text);outline:none"/></div><div style="display:flex;gap:7px;margin-bottom:7px"><input aria-label="Contact 2 name" id="sp-n2" placeholder="Name, for example Mak" style="flex:1;min-width:0;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:10px;font-family:var(--ff-b);font-size:12.5px;color:var(--text);outline:none"/><input aria-label="Contact 2 phone" id="sp-p2" placeholder="Phone" inputmode="tel" style="flex:1;min-width:0;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:10px;font-family:var(--ff-b);font-size:12.5px;color:var(--text);outline:none"/></div><div style="display:flex;gap:7px;margin-bottom:7px"><input aria-label="Contact 3 name" id="sp-n3" placeholder="Name, for example Mak" style="flex:1;min-width:0;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:10px;font-family:var(--ff-b);font-size:12.5px;color:var(--text);outline:none"/><input aria-label="Contact 3 phone" id="sp-p3" placeholder="Phone" inputmode="tel" style="flex:1;min-width:0;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:10px;font-family:var(--ff-b);font-size:12.5px;color:var(--text);outline:none"/></div></div>
+<div class="sp-sec"><div class="sp-h"><span class="sp-n" aria-hidden="true">5</span><div><div class="sp-t">Professionals and helplines</div><div class="sp-d">The helplines are already in your plan. Add your own counsellor or clinic if you have one.</div></div></div>
+<div style="display:flex;gap:7px"><input aria-label="My counsellor or clinic name" id="sp-pron" placeholder="Counsellor or clinic" style="flex:1;min-width:0;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:10px;font-family:var(--ff-b);font-size:12.5px;color:var(--text);outline:none"/><input aria-label="My counsellor or clinic phone" id="sp-prop" placeholder="Phone" inputmode="tel" style="flex:1;min-width:0;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:10px;font-family:var(--ff-b);font-size:12.5px;color:var(--text);outline:none"/></div></div>
+<div class="sp-sec"><div class="sp-h"><span class="sp-n" aria-hidden="true">6</span><div><div class="sp-t" id="sp-safe-t">Keeping harmful things away from me</div><div class="sp-d">On a bad day, some things can hurt me, in my body or in my mind. Ahead of time, I plan how to keep them away for a while.</div></div></div><div class="sp-ex" data-for="sp-safe" role="group" aria-label="Examples you can add"></div><textarea class="sp-ta" id="sp-safe" aria-label="Keeping harmful things away from me, one per line" placeholder="Or write your own, one per line."></textarea></div>
 <div style="display:flex;gap:9px;margin-top:14px">
 <button class="btn-p" onclick="saveSafety()" style="flex:1;padding:12px">Save my plan</button>
 <button class="btn-g" onclick="closeSafetyEdit()" style="flex:none;padding:12px 18px">Cancel</button>
@@ -3265,15 +3305,9 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 <div class="grid2">
 <!-- Write -->
 <div>
-<div class="card" style="margin-bottom:14px">
-<div style="font-size:11px;font-weight:700;color:var(--accent-t);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">✨ Today's Prompt</div>
-<div id="j-prompt" style="font-family:var(--ff-d);font-size:16px;color:var(--text);margin-bottom:12px;line-height:1.5"></div>
-<button id="j-open-btn" onclick="openJournalComposer()" style="padding:9px 18px;border-radius:20px;background:var(--fill);color:var(--on-fill);border:none;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--ff-b)">✏️ Write to this prompt</button>
-</div>
 <div class="card" style="margin-bottom:14px" id="tc-card">
-<div style="font-size:11px;font-weight:700;color:var(--accent-t);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">🧠 Thought check</div>
-<div id="tc-start"><div style="font-size:13.5px;color:var(--text2);line-height:1.6;margin-bottom:12px">Stuck on a thought that keeps coming back? Look at it again in three short steps, then keep it in your journal.</div>
-<button type="button" onclick="openThoughtCheck()" style="padding:9px 18px;border-radius:20px;background:var(--fill);color:var(--on-fill);border:none;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--ff-b)">Start a thought check</button></div>
+<div class="jw-k">✏️ Write</div>
+<div id="tc-start"><button type="button" class="jw-tile" id="j-open-btn" onclick="openJournalComposer()" aria-expanded="false"><span class="jw-ico" aria-hidden="true">✨</span><span class="jw-t"><span class="jw-l">Today's prompt</span><span id="j-prompt" class="jw-p"></span></span><span class="jw-a" aria-hidden="true">›</span></button><button type="button" class="jw-tile" id="jw-tc" onclick="openThoughtCheck()"><span class="jw-ico" aria-hidden="true">🧠</span><span class="jw-t"><span class="jw-l">Check a thought</span><span class="jw-d">A thought that keeps coming back? Look at it again in three short steps.</span></span><span class="jw-a" aria-hidden="true">›</span></button></div>
 <div id="tc-area" style="display:none"><div id="tc-body"></div></div>
 </div>
 <div id="j-area" style="display:none">
@@ -3980,51 +4014,93 @@ function dial(num){ try{ window.location.href='tel:'+num; }catch(e){} }
 // what helps and who to call, which is what a safety plan is for.
 // ════════════════════════════════════════════════════
 const SPKEY='lena_safety_plan';
+// The plan follows the six parts of the Stanley and Brown safety plan, with one line for a reason to keep going.
+// Text parts are stored one item per line, so plans saved before this change still load.
+const SP_TXT=['reason','warn','cope','place','safe'];
+const SP_EX={
+  'sp-reason':['My family','My cat','Finishing my degree','My faith','My little sister','Seeing my friends again'],
+  'sp-warn':['I stop replying to messages','I cannot sleep, or I sleep all day','I keep thinking "nothing will change"','I skip meals','I want to be alone all the time','I feel numb'],
+  'sp-cope':['Deep breathing in LENA','Walk around the block','Pray or zikir','Take a warm shower','Listen to my playlist','Write in my journal','Play a LENA game'],
+  'sp-place':['Mamak with friends','The library','The surau or mosque','Futsal or the gym','Video call my cousin','Sit with family in the living room'],
+  'sp-safe':['Ask someone I trust to keep my medicines','Ask Mak or Ayah to keep anything I could hurt myself with','Keep only a few days of medicine with me','Log out of apps that make me feel worse','Mute or block chats that upset me','Put my phone away from bed at night']
+};
+const SP_HL=[['Befrienders KL','03-7627 2929'],['MOH Mental Health','1800-82-0066'],['Talian Kasih','15999']];
 function loadSafety(){
+  const e={warn:'',cope:'',place:'',safe:'',reason:'',contacts:[],pro:{n:'',p:''}};
   try{const p=JSON.parse(localStorage.getItem(SPKEY)||'null');
-    if(p)return {warn:p.warn||'',cope:p.cope||'',contacts:Array.isArray(p.contacts)?p.contacts:[]};}catch(e){}
-  return {warn:'',cope:'',contacts:[]};
+    if(p){SP_TXT.forEach(k=>{e[k]=typeof p[k]==='string'?p[k]:'';});
+      e.contacts=Array.isArray(p.contacts)?p.contacts:[];
+      if(p.pro&&typeof p.pro==='object')e.pro={n:p.pro.n||'',p:p.pro.p||''};}}catch(x){}
+  return e;
 }
 function telHref(p){return 'tel:'+String(p).replace(/[^+0-9]/g,'');}
 function spStep(n,title,body){
   return '<div class="pstep"><div class="pdot" style="background:rgba(52,191,138,.15);color:var(--green-t);font-size:12px;font-weight:700">'+n+
-    '</div><div style="min-width:0"><div class="pdesc">'+title+'</div>'+body+'</div></div>';
+    '</div><div style="min-width:0;flex:1"><div class="pdesc">'+title+'</div>'+body+'</div></div>';
 }
 function spLines(txt,fallback){
   const lines=String(txt||'').split('\n').map(l=>l.trim()).filter(Boolean);
   if(!lines.length)return '<div class="psub2" style="font-style:italic">'+fallback+'</div>';
-  return lines.map(l=>'<div class="psub2" data-noico>'+esc(l)+'</div>').join('');
+  return '<ul class="sp-ul">'+lines.map(l=>'<li data-noico>'+esc(l)+'</li>').join('')+'</ul>';
+}
+function spCall(name,num){
+  return '<div class="psub2 sp-call" data-noico><a href="'+telHref(num)+'"><span class="sp-cn">'+esc(name)+'</span> '+esc(num)+'</a></div>';
 }
 function renderSafety(){
   const v=document.getElementById('sp-view');
   if(!v)return;
   const p=loadSafety();
+  const empty='Not written yet. Tap Edit to add yours.';
   let contacts;
   if(!p.contacts.length){
-    contacts='<div class="psub2" style="font-style:italic">Nobody added yet. Use Edit below to add someone you would actually call.</div>';
+    contacts='<div class="psub2" style="font-style:italic">Nobody added yet. Tap Edit to add someone you would actually call.</div>';
   }else{
-    contacts=p.contacts.map(c=>{
-      if(!c.p)return '<div class="psub2" data-noico>'+esc(c.n)+'</div>';
-      const label=(c.n&&c.n!==c.p)?esc(c.n)+' · '+esc(c.p):esc(c.p);
-      return '<div class="psub2" data-noico><a href="'+telHref(c.p)+'" style="color:var(--primary-t);font-weight:700;text-decoration:none">'+label+'</a></div>';
-    }).join('');
+    contacts=p.contacts.map(c=>c.p?spCall(c.n&&c.n!==c.p?c.n:'Call',c.p):'<div class="psub2" data-noico>'+esc(c.n)+'</div>').join('');
   }
+  let pros=(p.pro.n||p.pro.p)?(p.pro.p?spCall(p.pro.n||'My counsellor',p.pro.p):'<div class="psub2" data-noico>'+esc(p.pro.n)+'</div>'):'';
+  pros+=SP_HL.map(h=>spCall(h[0],h[1])).join('')+
+    '<div class="psub2 sp-call sp-999"><a href="tel:999"><span class="sp-cn">In danger right now</span> 999</a></div>';
+  const reason=String(p.reason||'').split('\n').map(l=>l.trim()).filter(Boolean);
   v.innerHTML=
-    spStep(1,'Recognise warning signs',spLines(p.warn,'Not written yet. Example: feeling hopeless, withdrawing, cannot get out of bed.'))+
-    spStep(2,'What helps me',spLines(p.cope,'Not written yet. Example: deep breathing, go for a walk, make tea.'))+
-    spStep(3,'People I can contact',contacts)+
-    spStep(4,'Call a helpline','<div class="psub2">See the numbers on the left. They answer 24 hours.</div>')+
-    '<div class="pstep" style="padding-bottom:0"><div class="pdot" style="background:rgba(52,191,138,.15);color:var(--green-t);font-size:12px;font-weight:700">5</div><div><div class="pdesc">Go to hospital emergency</div><div class="psub2">If in immediate danger, call 999.</div></div></div>';
+    (reason.length?'<div class="sp-why"><div class="sp-whyl">My reason to keep going</div><div class="sp-whyv" data-noico>'+esc(reason.join(', '))+'</div></div>':'')+
+    spStep(1,'My warning signs',spLines(p.warn,empty))+
+    spStep(2,'Things I can do on my own',spLines(p.cope,empty))+
+    spStep(3,'People and places that take my mind off things',spLines(p.place,empty))+
+    spStep(4,'People I can ask for help',contacts)+
+    spStep(5,'Professionals and helplines',pros)+
+    spStep(6,'Keeping harmful things away from me',spLines(p.safe,empty));
 }
+// Tapping an example adds it as a line in the box under it; tapping again takes it out.
+function spLinesOf(id){return (document.getElementById(id).value||'').split('\n').map(l=>l.trim()).filter(Boolean);}
+function spChips(){
+  document.querySelectorAll('.sp-ex').forEach(box=>{
+    const id=box.dataset.for,have=spLinesOf(id);
+    box.innerHTML=SP_EX[id].map(x=>'<button type="button" class="sp-chip" aria-pressed="'+have.includes(x)+'" data-x="'+esc(x)+'">'+esc(x)+'</button>').join('');
+  });
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.sp-chip');if(!b)return;
+  const id=b.closest('.sp-ex').dataset.for,ta=document.getElementById(id),x=b.dataset.x;
+  let lines=spLinesOf(id);
+  if(lines.includes(x))lines=lines.filter(l=>l!==x);else lines.push(x);
+  ta.value=lines.join('\n');b.setAttribute('aria-pressed',lines.includes(x));
+});
+document.addEventListener('input',e=>{
+  if(!e.target.classList||!e.target.classList.contains('sp-ta'))return;
+  const have=spLinesOf(e.target.id);
+  document.querySelectorAll('.sp-ex[data-for="'+e.target.id+'"] .sp-chip').forEach(b=>b.setAttribute('aria-pressed',have.includes(b.dataset.x)));
+});
 function openSafetyEdit(){
   const p=loadSafety();
-  document.getElementById('sp-warn').value=p.warn;
-  document.getElementById('sp-cope').value=p.cope;
+  SP_TXT.forEach(k=>{document.getElementById('sp-'+k).value=p[k];});
   for(let i=1;i<=3;i++){
     const c=p.contacts[i-1]||{};
     document.getElementById('sp-n'+i).value=c.n||'';
     document.getElementById('sp-p'+i).value=c.p||'';
   }
+  document.getElementById('sp-pron').value=p.pro.n;
+  document.getElementById('sp-prop').value=p.pro.p;
+  spChips();
   document.getElementById('sp-view').style.display='none';
   document.getElementById('sp-edit').style.display='block';
   document.getElementById('sp-editbtn').style.display='none';
@@ -4041,10 +4117,9 @@ function saveSafety(){
     const ph=(document.getElementById('sp-p'+i).value||'').trim();
     if(n||ph)contacts.push({n:n||ph,p:ph});
   }
-  const p={warn:(document.getElementById('sp-warn').value||'').trim(),
-           cope:(document.getElementById('sp-cope').value||'').trim(),
-           contacts:contacts};
-  if(!p.warn&&!p.cope&&!contacts.length){toast('Fill in at least one part before saving');return;}
+  const p={contacts:contacts,pro:{n:(document.getElementById('sp-pron').value||'').trim(),p:(document.getElementById('sp-prop').value||'').trim()}};
+  SP_TXT.forEach(k=>{p[k]=spLinesOf('sp-'+k).join('\n');});
+  if(!SP_TXT.some(k=>p[k])&&!contacts.length&&!p.pro.n&&!p.pro.p){toast('Fill in at least one part before saving');return;}
   let stored=true;
   try{localStorage.setItem(SPKEY,JSON.stringify(p));}catch(e){stored=false;}
   renderSafety();
@@ -4209,13 +4284,19 @@ function openJournalComposer(){
   const p=document.getElementById('j-prompt');
   if(p&&!p.textContent.trim())p.textContent=journalPrompt();
   document.getElementById('j-area').style.display='block';
-  document.getElementById('j-open-btn').style.display='none';
+  jwMode(true);
   const ta=document.getElementById('journal-textarea');
   if(ta)ta.focus();
 }
+// While writing, the prompt tile stays in view as the question, and the thought check tile steps aside.
+function jwMode(on){
+  const b=document.getElementById('j-open-btn'),t=document.getElementById('jw-tc');
+  if(b){b.classList.toggle('on',on);b.setAttribute('aria-expanded',on?'true':'false');}
+  if(t)t.style.display=on?'none':'';
+}
 function closeJournalComposer(){
   document.getElementById('j-area').style.display='none';
-  document.getElementById('j-open-btn').style.display='inline-block';
+  jwMode(false);
 }
 function saveJournalEntry(){
   const ta=document.getElementById('journal-textarea');
@@ -4252,7 +4333,7 @@ function jWhen(ts){
   const days=Math.round((b-a)/86400000);
   const time=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
   const when=days===0?'Today':days===1?'Yesterday':days+' days ago';
-  return when+' · '+time;
+  return '<span class="mchip q">'+when+'</span><span class="mchip t">'+time+'</span>';
 }
 function jTitle(x){
   const first=x.split('\n')[0].trim();
@@ -4288,7 +4369,7 @@ function renderJournal(){
       : (rest?'<div data-noico class="j-prev">'+esc(rest.replace(/\s+/g,' '))+'</div>':'');
     return '<div class="card" onclick="'+(open?'':'toggleJournalEntry('+e.id+')')+'" style="margin-bottom:10px;cursor:pointer">'+
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">'+
-      '<div style="font-size:11px;color:var(--muted);font-weight:600">'+jWhen(e.t)+'</div>'+
+      '<div class="mchips" style="margin-top:0">'+jWhen(e.t)+'</div>'+
       '<div style="display:flex;gap:6px;align-items:center">'+(e.m?'<span style="font-size:16px">'+e.m+'</span>':'')+tags+'</div></div>'+
       '<div data-noico class="j-title'+(open?' open':'')+'">'+esc(open?first:jTitle(e.x))+'</div>'+
       body+'</div>';
@@ -8703,7 +8784,7 @@ setInterval(function(){
   const SAVE={
     'journal-textarea':function(){saveJournalEntry();},'mm-note':function(){saveMoodModal();},
     'checkin-note':function(){saveCheckin();},'fb-text':function(){submitFeedback();},
-    'ml-note':function(){logMood();},'sp-warn':function(){saveSafety();},'sp-cope':function(){saveSafety();}
+    'ml-note':function(){logMood();},'sp-warn':function(){saveSafety();},'sp-cope':function(){saveSafety();},'sp-place':function(){saveSafety();},'sp-safe':function(){saveSafety();},'sp-reason':function(){saveSafety();}
   };
   const FOCUSABLE='button:not([disabled]),a[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
   function topModal(){const m=document.querySelectorAll('.mover.open');return m.length?m[m.length-1]:null;}
@@ -8853,7 +8934,7 @@ function renderReflections(){
       const txt=reflEl('div');txt.style.minWidth='0';
       txt.appendChild(reflEl('div','res-title','Surah '+(e.surah_en||'')));
       txt.appendChild(reflEl('div','res-sub',e.en||''));
-      const meta=reflEl('div','res-meta',e.status==='reviewed'?'📖 Read':'📖 Read · Draft');
+      const meta=reflEl('div','res-meta mchips');meta.innerHTML='<span class="mchip q">📖 Read</span>'+(e.status==='reviewed'?'':'<span class="mchip t">Draft</span>');
       txt.appendChild(meta);
       card.appendChild(txt);
       list.appendChild(card);
@@ -9704,6 +9785,7 @@ window.tcGo=function(d){
 };
 window.openThoughtCheck=function(){
   tcStep=0;tcData={};
+  try{if(document.getElementById('j-area').style.display==='block')closeJournalComposer();}catch(e){}
   document.getElementById('tc-area').style.display='block';
   document.getElementById('tc-start').style.display='none';
   renderTC();const t=document.getElementById('tc-in');if(t)t.focus();
