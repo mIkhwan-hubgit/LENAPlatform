@@ -1892,6 +1892,64 @@ button.tb-avatar:focus-visible{outline:3px solid var(--primary);outline-offset:3
 .g-btn{display:flex;justify-content:center;min-height:44px}
 .g-or{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:12px;color:var(--muted)}
 .g-or::before,.g-or::after{content:'';flex:1;height:1px;background:var(--border)}
+/* v65: "What do you need today?" picker shown when LENA opens */
+#needs-screen{background:radial-gradient(1200px 600px at 50% -10%,color-mix(in srgb,var(--primary) 14%,transparent),transparent 60%),linear-gradient(160deg,var(--bg) 0%,var(--bg3) 60%,var(--bg) 100%);overflow-y:auto;padding:28px 0;justify-content:flex-start}
+#needs-screen .nd-box{width:800px;max-width:92vw;margin:auto}
+#needs-screen .nd-head{text-align:center;margin-bottom:24px;animation:ndIn .6s cubic-bezier(.2,.8,.2,1) both}
+#needs-screen .nd-logo{display:block;width:56px;height:56px;margin:0 auto 12px;border-radius:16px;object-fit:cover;box-shadow:0 6px 20px var(--shadow);animation:ndFloat 4s ease-in-out infinite}
+#needs-screen .nd-hi{font-size:13px;font-weight:700;color:var(--primary-t);letter-spacing:.02em;margin-bottom:4px}
+#needs-screen h1{font-family:var(--ff-d);font-size:30px;color:var(--text);margin:0 0 6px;font-weight:600}
+#needs-screen .nd-sub{font-size:13.5px;color:var(--muted)}
+#needs-screen .nd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#needs-screen .nd-card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;text-align:left;font:inherit;cursor:pointer;min-height:176px;padding:20px 18px 16px;border-radius:var(--r2);border:1.5px solid color-mix(in srgb,var(--tone) 28%,transparent);box-shadow:0 2px 10px var(--shadow);animation:ndIn .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms + 120ms);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s,opacity .3s,filter .3s}
+#needs-screen .nd-card::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s ease;pointer-events:none}
+#needs-screen .nd-card:hover,#needs-screen .nd-card:focus-visible{transform:translateY(-6px) scale(1.015);border-color:var(--tone);box-shadow:0 16px 36px color-mix(in srgb,var(--tone) 32%,transparent);outline:none}
+#needs-screen .nd-card:hover::after{transform:translateX(120%)}
+#needs-screen .nd-card:focus-visible{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--tone)}
+#needs-screen .nd-card:active{transform:translateY(-2px) scale(.985)}
+#needs-screen .nd-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px;background:linear-gradient(145deg,var(--tone),color-mix(in srgb,var(--tone) 72%,#000));box-shadow:0 6px 16px color-mix(in srgb,var(--tone) 40%,transparent);transition:transform .4s cubic-bezier(.3,1.7,.5,1)}
+#needs-screen .nd-ic .ic{width:26px;height:26px;color:#fff}
+[data-theme=dark] #needs-screen .nd-ic .ic,[data-theme=dark] #needs-screen .nd-badge,[data-theme=dark] #needs-screen .nd-badge .ic,[data-theme=dark] #needs-screen .nd-card:hover .nd-arrow{color:#10201c}
+#needs-screen .nd-card:hover .nd-ic{transform:rotate(-8deg) scale(1.12)}
+#needs-screen .fc-title{font-size:16.5px;font-weight:800;color:var(--text)}
+#needs-screen .fc-sub{font-size:12.5px;line-height:1.45;color:var(--text2);margin-top:3px}
+#needs-screen .nd-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:12px}
+#needs-screen .nd-chips span{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;color:var(--tone);background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid color-mix(in srgb,var(--tone) 22%,transparent)}
+#needs-screen .nd-arrow{position:absolute;right:14px;bottom:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--tone);background:color-mix(in srgb,var(--card) 75%,transparent);transition:transform .28s,background .28s,color .28s}
+#needs-screen .nd-arrow .ic{width:15px;height:15px}
+#needs-screen .nd-card:hover .nd-arrow{transform:translateX(3px);background:var(--tone);color:#fff}
+#needs-screen .nd-card.has-chips .nd-arrow{top:16px;bottom:auto}
+#needs-screen .nd-badge{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:4px 9px;border-radius:999px;color:#fff;background:var(--tone);box-shadow:0 4px 12px color-mix(in srgb,var(--tone) 40%,transparent)}
+#needs-screen .nd-badge .ic{width:12px;height:12px;color:#fff}
+#needs-screen .nd-sug{border-color:var(--tone);animation:ndIn .55s cubic-bezier(.2,.8,.2,1) both,ndGlow 2.6s ease-in-out 1s infinite;animation-delay:calc(var(--i)*70ms + 120ms),1s}
+#needs-screen .nd-sug .nd-arrow{display:none}
+#needs-screen .nd-why{font-size:11.5px;font-weight:700;color:var(--tone);margin-top:6px}
+#needs-screen .nd-help{animation:ndIn .55s cubic-bezier(.2,.8,.2,1) both,ndPulse 2.4s ease-out 1.2s infinite;animation-delay:calc(var(--i)*70ms + 120ms),1.2s}
+#needs-screen .nd-dim{opacity:.18;transform:scale(.95);filter:saturate(.4);pointer-events:none}
+#needs-screen .nd-chosen{transform:scale(1.05)!important;border-color:var(--tone);box-shadow:0 20px 44px color-mix(in srgb,var(--tone) 40%,transparent)}
+#needs-screen .nd-foot{text-align:center;margin-top:20px;font-size:12px;color:var(--muted);animation:ndIn .6s .7s both}
+#needs-screen .nd-foot a{color:var(--red-t,#B23A48);font-weight:800;text-decoration:none}
+#needs-screen .nd-back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--primary-t);font:inherit;font-weight:700;font-size:13px;cursor:pointer;padding:6px 0;margin-bottom:6px}
+#needs-screen .nd-back .ic{width:16px;height:16px;transition:transform .2s}#needs-screen .nd-back:hover .ic{transform:translateX(-3px)}
+#needs-screen .nd-subhead{display:flex;align-items:center;gap:14px;margin-bottom:18px;animation:ndSlide .45s cubic-bezier(.2,.8,.2,1) both}
+#needs-screen .nd-subhead h1{font-size:26px;margin:0}
+#needs-screen .nd-list{display:flex;flex-direction:column;gap:10px}
+#needs-screen .nd-row{display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--border);border-radius:var(--r2);padding:14px 16px;cursor:pointer;text-align:left;font:inherit;width:100%;animation:ndSlide .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*60ms + 80ms);transition:transform .22s,border-color .22s,box-shadow .22s}
+#needs-screen .nd-row:hover,#needs-screen .nd-row:focus-visible{transform:translateX(6px);border-color:var(--tone);box-shadow:0 8px 24px color-mix(in srgb,var(--tone) 22%,transparent);outline:none}
+#needs-screen .nd-row .nd-ic{width:44px;height:44px;border-radius:13px;margin:0;flex:none}
+#needs-screen .nd-row .nd-ic .ic{width:22px;height:22px}
+#needs-screen .nd-row:hover .nd-ic{transform:rotate(-8deg) scale(1.1)}
+#needs-screen .nd-row b{display:block;font-size:15px;color:var(--text)}
+#needs-screen .nd-row span{font-size:12.5px;color:var(--text2)}
+#needs-screen .nd-row .go{margin-left:auto;color:var(--tone);width:18px;height:18px;flex:none;transition:transform .22s}
+#needs-screen .nd-row:hover .go{transform:translateX(4px)}
+@keyframes ndIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes ndSlide{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes ndFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes ndGlow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--tone) 0%,transparent),0 8px 24px color-mix(in srgb,var(--tone) 22%,transparent)}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--tone) 22%,transparent),0 12px 30px color-mix(in srgb,var(--tone) 30%,transparent)}}
+@keyframes ndPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--tone) 45%,transparent)}70%{box-shadow:0 0 0 12px color-mix(in srgb,var(--tone) 0%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@media (max-width:640px){#needs-screen .nd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#needs-screen .nd-card{min-height:168px;padding:16px 13px 13px}#needs-screen h1{font-size:24px}#needs-screen .fc-sub{display:none}#needs-screen .nd-ic{width:44px;height:44px;border-radius:13px;margin-bottom:10px}#needs-screen .nd-ic .ic{width:22px;height:22px}#needs-screen .fc-title{font-size:15px}#needs-screen .nd-badge{top:10px;right:10px;font-size:9.5px;padding:3px 7px}#needs-screen .nd-arrow{width:26px;height:26px;right:10px}}
+@media (prefers-reduced-motion:reduce){#needs-screen *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -2403,6 +2461,7 @@ return {
 </div>
 </div>
 </div>
+<div class="full-cover fc-hidden" id="needs-screen" role="dialog" aria-modal="true" aria-label="What do you need today?"><div class="nd-box" id="nd-box"></div></div>
 <!-- ══ PRIVACY & DATA MODAL ══════════════════════════════════════ -->
 <div class="mover" id="qm-modal" onclick="if(event.target===this)qmClose()">
 <div class="msheet" style="width:500px" role="dialog" aria-modal="true" aria-labelledby="qm-title">
@@ -3411,6 +3470,7 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 <button id="pf-editbtn" class="btn-p" onclick="openProfileEdit()" style="margin-top:14px;width:100%;padding:11px">Edit Profile</button>
 </div>
 <div class="pi" onclick="togglePref('checkin')"><span class="pi-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-sun"/></svg></span><span class="pi-txt">Ask how I am once a day when I open LENA</span><div class="tsw" id="tsw-checkin" onclick="event.stopPropagation();togglePref('checkin')"><div class="tk"></div></div></div>
+<div class="pi" onclick="togglePref('needs')"><span class="pi-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-compass"/></svg></span><span class="pi-txt">Ask what I need when I open LENA</span><div class="tsw" id="tsw-needs" onclick="event.stopPropagation();togglePref('needs')"><div class="tk"></div></div></div>
 <div class="pi" onclick="togglePref('quiz')"><span class="pi-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-brain"/></svg></span><span class="pi-txt">Daily thinking check when I open LENA</span><div class="tsw" id="tsw-quiz" onclick="event.stopPropagation();togglePref('quiz')"><div class="tk"></div></div></div>
 <div class="pi" onclick="togglePref('sounds')"><span class="pi-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-music-notes"/></svg></span><span class="pi-txt">Soft sounds when I tap a mood or tag</span><div class="tsw" id="tsw-sounds" onclick="event.stopPropagation();togglePref('sounds')"><div class="tk"></div></div></div>
 <div class="pi" onclick="go('about')"><span class="pi-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-info"/></svg></span><span class="pi-txt">About LENA</span><span class="pi-arr">›</span></div>
@@ -5392,7 +5452,7 @@ function runBreath(){
 // worse than no switch.
 // ════════════════════════════════════════════════════
 const PREFKEY='lena_prefs';
-const PREF_DEFAULTS={checkin:true,quotes:true,quiz:true,loadbg:'sunset',sounds:true};
+const PREF_DEFAULTS={checkin:true,needs:true,quotes:true,quiz:true,loadbg:'sunset',sounds:true};
 function loadPrefs(){
   const p=Object.assign({},PREF_DEFAULTS);
   try{const st=JSON.parse(localStorage.getItem(PREFKEY)||'null');
@@ -5400,6 +5460,7 @@ function loadPrefs(){
       if(typeof st.quotes==='boolean')p.quotes=st.quotes;
       if(typeof st.quiz==='boolean')p.quiz=st.quiz;
       if(typeof st.sounds==='boolean')p.sounds=st.sounds;
+      if(typeof st.needs==='boolean')p.needs=st.needs;
       if(st.loadbg==='sunset'||st.loadbg==='classic')p.loadbg=st.loadbg;}}catch(e){}
   return p;
 }
@@ -5414,6 +5475,7 @@ function setSwitch(id,on){
 function renderPrefs(){
   const p=loadPrefs();
   setSwitch('tsw-checkin',p.checkin);
+  setSwitch('tsw-needs',p.needs);
   setSwitch('tsw-quotes',p.quotes);
   setSwitch('tsw-quiz',p.quiz);
   setSwitch('tsw-sounds',p.sounds);
@@ -5459,6 +5521,7 @@ function togglePref(which){
   savePrefs(p);
   renderPrefs();
   if(which==='checkin')toast(p.checkin?'LENA will ask how you are when you open it':'The opening check-in is off');
+  if(which==='needs')toast(p.needs?'LENA will ask what you need when you open it':'The opening question is off');
   if(which==='quotes')toast(p.quotes?'Quote will show while loading':'Loading screen will stay plain');
   if(which==='sounds'){toast(p.sounds?'Tap sounds are on':'Tap sounds are off');if(p.sounds)tapSound('save');}
   if(which==='quiz')toast(p.quiz?'A thinking check will show once a day':'The daily thinking check is off. It is still in Guided Tools.');
@@ -6063,6 +6126,7 @@ function showDailyCheckin(){
   if(!loadPrefs().checkin||checkinDoneToday()){
     const al=document.getElementById('app-layout');
     if(al)al.style.display='grid';
+    maybeShowNeeds();
     return;
   }
   const n=new Date();
@@ -6112,20 +6176,107 @@ function saveCheckin(){
       try{renderProfile();}catch(e){}
     }
     toast('Check-in saved 🌿');
+    maybeShowNeeds();
   },400);
 }
 
-function skipCheckin(){
+function skipCheckin(noNeeds){
   markCheckinDay();
   const screen=document.getElementById('daily-checkin-screen');
   screen.classList.add('gone');
-  setTimeout(()=>{screen.classList.add('fc-hidden');screen.classList.remove('gone');document.getElementById('app-layout').style.display='grid';},400);
+  setTimeout(()=>{screen.classList.add('fc-hidden');screen.classList.remove('gone');document.getElementById('app-layout').style.display='grid';if(noNeeds!==true)maybeShowNeeds();},400);
 }
 
 function openEditCheckin(){
-  skipCheckin();
+  skipCheckin(true);
   setTimeout(()=>{go('mood');},500);
 }
+
+// ════════════════════════════════════════════════════
+// v65: "WHAT DO YOU NEED TODAY?"
+//
+// Shown once per visit, right after the daily check-in (or straight away
+// when there is no check-in), so people land where they meant to go
+// instead of scanning Home. Six groups; the ones with several tools open
+// a short list, the rest go straight to their screen. One card is
+// suggested from today's mood and the time. Can be turned off in
+// Profile & Settings. Not shown when LENA was opened from a home-screen
+// shortcut (?go=), since that person already said where they want to go.
+// ════════════════════════════════════════════════════
+function needsGroups(){
+  const muslim=!!isMuslimUser;
+  return {
+    track:{t:'Track & reflect',c:'fc-lav',i:'chart-line-up',s:'See how you have been doing',ch:['Mood','Sleep','Journal','Screening'],items:[['mood','chart-line-up','fc-lav','Mood Tracker','Log how you feel and see your week'],['sleep','moon-stars','fc-blue','Sleep Tracker','Log last night and see your pattern'],['journal','notebook','fc-gold','Journal','Write it out with a prompt'],['assess','clipboard-text','fc-teal','Screening Test','PHQ-9 or DASS-21, about 3 minutes']]},
+    care:{t:'Self-care',c:'fc-teal',i:'heart',s:'Calm your mind and body',ch:['Guided Tools','Breathe','Sounds','Games'],items:[['cbt','brain','fc-gold','Guided Tools','Grounding, thought check, muscle relaxation'],['breathe','wind','fc-red','Breathe','A calm breathing exercise with a guide'],['discover','music-notes','fc-blue','Soundscapes','Rain, waves and sleep mixes'],['games','game-controller','fc-grn','Games','Short calming games']]},
+    help:{t:'Get help now',c:'fc-red',i:'lifebuoy',s:'Talk to a real person',ch:['Helplines','Safety plan'],go:'crisis'},
+    learn:muslim?{t:'Learn',c:'fc-grn',i:'books',s:'Understand what you feel',ch:['Articles','Kerohanian'],items:[['edu','books','fc-grn','Resources','Short articles on stress, sleep and mood'],['islamic','mosque','fc-teal','Kerohanian','Reflections, duas and dhikr']]}
+                :{t:'Learn',c:'fc-grn',i:'books',s:'Understand what you feel',ch:['Articles'],go:'edu'},
+    talk:{t:'Talk it out',c:'fc-blue',i:'chat-circle-dots',s:'Chat with LENA, any time',ch:['LENA AI'],go:'chat'},
+    explore:{t:'Just explore',c:'fc-gold',i:'house',s:'See everything on Home',ch:['All tools'],go:'home'}
+  };
+}
+const NEEDS_ORDER=['track','care','help','learn','talk','explore'];
+function needsIc(n){return '<svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-'+n+'"/></svg>';}
+function needsSuggest(){
+  const h=new Date().getHours();let low=false;
+  try{const t0=new Date();t0.setHours(0,0,0,0);low=loadMoods().some(function(e){return e.t>=t0.getTime()&&e.m<=2;});}catch(e){}
+  if(low)return['talk','Today feels heavy'];
+  if(h>=21||h<5)return['care','Wind down for the night'];
+  try{if(todayCount()===0)return['track','No check-in yet today'];}catch(e){}
+  return['care','A quick reset'];
+}
+function needsGreet(){
+  const h=new Date().getHours();let nm='friend';try{nm=displayName();}catch(e){}
+  if(h>=23||h<5)return 'Still up'+(nm==='friend'?'':', '+nm)+'?';
+  return (h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm==='friend'?'':', '+nm);
+}
+function maybeShowNeeds(){
+  try{if(!loadPrefs().needs)return;}catch(e){return;}
+  try{if(new URLSearchParams(location.search).get('go'))return;}catch(e){}
+  try{if(sessionStorage.getItem('lena_needs_seen')==='1')return;sessionStorage.setItem('lena_needs_seen','1');}catch(e){}
+  const sc=document.getElementById('needs-screen');if(!sc)return;
+  needsGrid(true);
+  sc.classList.remove('fc-hidden','gone');sc.scrollTop=0;
+}
+function needsGrid(quiet){
+  const box=document.getElementById('nd-box');if(!box)return;
+  const G=needsGroups(),sg=needsSuggest(),sk=sg[0],why=sg[1];
+  box.innerHTML='<div class="nd-head"><img class="nd-logo" src="assets/LENA-logo.webp" alt="" width="56" height="56"/><div class="nd-hi">'+esc(needsGreet())+'</div><h1>What do you need today?</h1><div class="nd-sub">Pick one. Everything is still in the menu any time.</div></div>'+
+   '<div class="nd-grid">'+NEEDS_ORDER.map(function(k,n){const g=G[k],sug=k===sk;
+     return '<button type="button" class="nd-card feat-card '+g.c+(sug?' nd-sug':'')+(k==='help'?' nd-help':'')+' has-chips" style="--i:'+n+'" onclick="needsPick(\''+k+'\',this)">'+
+       (sug?'<span class="nd-badge">'+needsIc('sparkle')+'<span>Suggested</span></span>':'')+'<span class="nd-arrow">'+needsIc('arrow-right')+'</span>'+
+       '<span class="nd-ic">'+needsIc(g.i)+'</span><span class="fc-title">'+g.t+'</span><span class="fc-sub">'+g.s+'</span>'+(sug?'<span class="nd-why">'+why+'</span>':'')+
+       '<span class="nd-chips">'+g.ch.map(function(c){return '<span>'+c+'</span>';}).join('')+'</span></button>';}).join('')+'</div>'+
+   '<div class="nd-foot">In danger right now? <a href="tel:999">Call 999</a></div>';
+  if(!quiet){try{tapSound('off');}catch(e){}}
+  const sc=document.getElementById('needs-screen');if(sc)sc.scrollTop=0;
+}
+function needsList(k){
+  const g=needsGroups()[k],box=document.getElementById('nd-box');if(!g||!box)return;
+  box.innerHTML='<button type="button" class="nd-back" onclick="needsGrid()">'+needsIc('arrow-left')+'<span>All options</span></button>'+
+   '<div class="nd-subhead"><div class="'+g.c+'" style="display:contents"><span class="nd-ic">'+needsIc(g.i)+'</span></div><div><h1>'+g.t+'</h1><div class="nd-sub">Where would you like to start?</div></div></div>'+
+   '<div class="nd-list">'+g.items.map(function(it,n){
+     return '<button type="button" class="nd-row '+it[2]+'" style="--i:'+n+'" onclick="needsGo(\''+it[0]+'\')"><span class="nd-ic">'+needsIc(it[1])+'</span><span><b>'+it[3]+'</b><span>'+it[4]+'</span></span>'+needsIc('caret-right').replace('class="ic"','class="ic go"')+'</button>';}).join('')+'</div>';
+  const sc=document.getElementById('needs-screen');if(sc)sc.scrollTop=0;
+  setTimeout(function(){const b=box.querySelector('.nd-row');if(b&&document.activeElement&&document.activeElement!==document.body)b.focus({preventScroll:true});},80);
+}
+function needsPick(k,card){
+  const g=needsGroups()[k];if(!g)return;
+  try{tapSound('mood',4);}catch(e){}
+  document.querySelectorAll('#needs-screen .nd-card').forEach(function(c){c.classList.add(c===card?'nd-chosen':'nd-dim');});
+  setTimeout(function(){if(g.go)needsGo(g.go);else needsList(k);},340);
+}
+function needsGo(id){
+  const sc=document.getElementById('needs-screen');if(!sc)return;
+  sc.classList.add('gone');
+  setTimeout(function(){sc.classList.add('fc-hidden');sc.classList.remove('gone');try{go(id);}catch(e){}},350);
+}
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  const sc=document.getElementById('needs-screen');
+  if(!sc||sc.classList.contains('fc-hidden'))return;
+  if(sc.querySelector('.nd-back'))needsGrid();else needsGo('home');
+});
 
 // ════════════════════════════════════════════════════
 // FEEDBACK
