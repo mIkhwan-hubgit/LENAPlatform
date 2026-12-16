@@ -3971,7 +3971,7 @@ const TITLES={
   chat:'LENA AI Chat',journal:'Journal',profile:'Profile & Settings',games:'Games',about:'About LENA'
 };
 
-function go(id){
+function go(id,fromHistory){
   try{finishTyping();}catch(e){}
   const sid=SM[id];
   if(id==='home')setTimeout(()=>{try{renderHomeStats();}catch(e){}},30);
@@ -3998,6 +3998,7 @@ function go(id){
   if(id==='profile')setTimeout(()=>{try{renderProfile();renderPrefs();renderPresets();}catch(e){}},30);
   const el=document.getElementById(sid);
   if(el){el.classList.add('active');}
+  if(fromHistory!==true){try{lenaNavPush(id);}catch(e){}}
   // If navigating to assessments, always show the selection screen
   if(id==='assess'){
     const sel=document.getElementById('assess-sel');
@@ -6277,6 +6278,105 @@ document.addEventListener('keydown',function(e){
   if(!sc||sc.classList.contains('fc-hidden'))return;
   if(sc.querySelector('.nd-back'))needsGrid();else needsGo('home');
 });
+
+// ════════════════════════════════════════════════════
+// v66: THE BACK BUTTON STAYS INSIDE LENA
+//
+// LENA is one page that swaps screens, so the browser had no history and
+// the phone's Back button (or a swipe back) left LENA altogether. Now each
+// screen change is recorded, and Back:
+//   1. closes whatever is open on top first (a window, the account menu,
+//      the "What do you need today?" list, the check-in, a step of the
+//      thought check or of a screening test), staying on the same screen
+//   2. otherwise returns to the screen before
+//   3. on the first screen, asks for a second press before leaving LENA
+// An in-app button that goes back to the previous screen (for example
+// from a guided tool to the list) steps back in history too, so the
+// phone's Back does not bounce between the two.
+// Each entry stores its depth, so the browser's Forward button works too.
+// ════════════════════════════════════════════════════
+const lenaNav={ready:false,stack:[],skip:0,exitAt:0};
+function lenaNavCur(){
+  const a=document.querySelector('.screen.active');if(!a)return 'home';
+  for(const k in SM){if(SM[k]===a.id)return k;}
+  return 'home';
+}
+function lenaNavInit(){
+  if(lenaNav.ready)return;
+  lenaNav.ready=true;
+  const cur=lenaNavCur();
+  lenaNav.stack=[cur];
+  try{history.replaceState({lena:'base'},'');history.pushState({lena:'sc',id:cur,d:0},'');}catch(e){}
+}
+function lenaNavPush(id){
+  const app=document.getElementById('app-layout');
+  if(!lenaNav.ready){if(!app||getComputedStyle(app).display==='none')return;lenaNavInit();return;}
+  const s=lenaNav.stack;
+  if(s[s.length-1]===id)return;
+  if(s.length>=2&&s[s.length-2]===id){lenaNav.skip++;s.pop();try{history.back();}catch(e){}return;}
+  s.push(id);
+  try{history.pushState({lena:'sc',id:id,d:s.length-1},'');}catch(e){}
+}
+// Closes the top layer, if any. Returns true when something was closed.
+function lenaNavCloseTop(){
+  const vis=function(id){const el=document.getElementById(id);return !!el&&!el.classList.contains('fc-hidden')&&getComputedStyle(el).display!=='none';};
+  const ms=document.querySelectorAll('.mover.open');
+  if(ms.length){const m=ms[ms.length-1];
+    if(m.id==='call-modal'){try{closeCall();}catch(e){m.classList.remove('open');}return true;}
+    const c=m.querySelector('.mcls');if(c)c.click();else m.classList.remove('open');return true;}
+  const am=document.getElementById('acct-menu');
+  if(am&&!am.hidden){try{toggleAcct(false);}catch(e){am.hidden=true;}return true;}
+  if(vis('needs-screen')){
+    const sc=document.getElementById('needs-screen');
+    if(sc.querySelector('.nd-back'))needsGrid();else needsGo(lenaNavCur());
+    return true;
+  }
+  if(vis('daily-checkin-screen')){try{skipCheckin();}catch(e){}return true;}
+  const cur=lenaNavCur();
+  if(cur==='assess'){
+    const q=document.getElementById('assess-quiz'),r=document.getElementById('assess-res'),c=document.getElementById('assess-cool');
+    const on=function(el){return el&&el.style.display!=='none'&&el.offsetParent!==null;};
+    if(on(q)){if(typeof curQ==='number'&&curQ>0)aPrev();else showAssessSel();return true;}
+    if(on(r)||on(c)){showAssessSel();return true;}
+  }
+  if(cur==='journal'){
+    const tc=document.getElementById('tc-area');
+    if(tc&&tc.style.display==='block'){if(typeof tcStep==='number'&&tcStep>0)tcGo(-1);else closeThoughtCheck();return true;}
+  }
+  return false;
+}
+window.addEventListener('popstate',function(e){
+  if(!lenaNav.ready)return;
+  if(lenaNav.skip>0){lenaNav.skip--;return;}
+  const st=e.state||{};
+  const top=lenaNav.stack[lenaNav.stack.length-1]||lenaNavCur();
+  // Something open on top: close it and stay on this screen.
+  if(lenaNavCloseTop()){
+    try{history.pushState({lena:'sc',id:top,d:lenaNav.stack.length-1},'');}catch(x){}
+    return;
+  }
+  if(st.lena==='sc'&&SM[st.id]){
+    const d=typeof st.d==='number'?st.d:0;
+    lenaNav.stack.length=Math.min(lenaNav.stack.length,d+1);
+    lenaNav.stack[d]=st.id;
+    go(st.id,true);
+    return;
+  }
+  // Reached the start: one more press leaves LENA.
+  if(Date.now()-lenaNav.exitAt<2500){lenaNav.ready=false;try{history.back();}catch(x){}return;}
+  lenaNav.exitAt=Date.now();
+  try{toast('Press back again to leave LENA');}catch(x){}
+  try{history.pushState({lena:'sc',id:top,d:lenaNav.stack.length-1},'');}catch(x){}
+});
+// Start recording once the person is past sign-in: either the check-in or
+// the main screen is up.
+setInterval(function(){
+  if(lenaNav.ready)return;
+  const app=document.getElementById('app-layout'),ci=document.getElementById('daily-checkin-screen');
+  const appUp=app&&getComputedStyle(app).display!=='none';
+  const ciUp=ci&&!ci.classList.contains('fc-hidden');
+  if(appUp||ciUp)lenaNavInit();
+},400);
 
 // ════════════════════════════════════════════════════
 // FEEDBACK
