@@ -2122,8 +2122,9 @@ function preMark(name){
     if(b.getAttribute('data-pre')===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
 }
-function prePage(name,focus){
+function prePage(name,focus,fromHistory){
   if(['home','about','team','login'].indexOf(name)<0)name='home';
+  if(fromHistory!==true){try{if(typeof lenaNavPush==='function'&&lenaNav.ready)lenaNavPush(name==='login'?'pre:login':'pre:home');}catch(e){}}
   var login=name==='login';
   var ph=document.getElementById('pre-home'),pl=document.getElementById('pre-login');
   var wasLogin=ph&&ph.hidden;
@@ -3726,8 +3727,9 @@ function togglePw(btn){
 function panelError(id,msg){const el=document.getElementById(id);if(!el)return;el.textContent=msg||'';el.hidden=!msg;}
 function authNote(msg,id){const el=document.getElementById(id||'auth-note');if(!el)return;el.textContent=msg||'';el.hidden=!msg;}
 let authPanelNow='main';
-function authPanel(name){
+function authPanel(name,fromHistory){
   authPanelNow=name;
+  if(fromHistory!==true){try{if(lenaNav.ready&&lenaAuthUp())lenaNavPush(name==='main'?'pre:login':'pre:login:'+name);}catch(e){}}
   ['main','code','forgot','reset'].forEach(k=>{const el=document.getElementById('auth-'+k);if(el)el.hidden=(k!==name);});
   const scr=document.getElementById('auth-screen');if(scr)scr.classList.toggle('ap-on',name!=='main');
   const sub=document.getElementById('auth-sub');if(sub)sub.hidden=(name!=='main');
@@ -3833,6 +3835,7 @@ function showBusy(t,s,done){
 }
 function hideBusy(){const c=document.getElementById('busy-cover');if(c)c.hidden=true;}
 function proceedAfterAuth(email){
+  try{sessionStorage.removeItem('lena_needs_seen');}catch(e){}
   // Through the door: only now does an earlier sign-out stop applying.
   try{localStorage.removeItem('lena_signed_out');}catch(e){}
   const nameEl=document.getElementById('auth-name');
@@ -3998,7 +4001,7 @@ function go(id,fromHistory){
   if(id==='profile')setTimeout(()=>{try{renderProfile();renderPrefs();renderPresets();}catch(e){}},30);
   const el=document.getElementById(sid);
   if(el){el.classList.add('active');}
-  if(fromHistory!==true){try{lenaNavPush(id);}catch(e){}}
+  if(fromHistory!==true){try{lenaNavScreen(id);}catch(e){}}
   // If navigating to assessments, always show the selection screen
   if(id==='assess'){
     const sel=document.getElementById('assess-sel');
@@ -6085,7 +6088,7 @@ function signOut(){
   // The saved profile is kept, so mood, journal and screening history
   // survive, but the resume is suppressed until the next sign-in.
   try{localStorage.setItem('lena_signed_out','1');}catch(e){}
-  try{sessionStorage.removeItem('lena_welcomed');}catch(e){}
+  try{sessionStorage.removeItem('lena_welcomed');sessionStorage.removeItem('lena_needs_seen');}catch(e){}
   const t0=Date.now();
   let cleared=false;
   // Long enough to read, short enough not to feel slow.
@@ -6124,6 +6127,7 @@ function checkinDoneToday(){
 }
 function markCheckinDay(){try{localStorage.setItem('lena_checkin_day',checkinDayKey());}catch(e){}}
 function showDailyCheckin(){
+  try{if(lenaNav.ready)lenaNavPush('app:'+lenaNavCur());}catch(e){}
   if(!loadPrefs().checkin||checkinDoneToday()){
     const al=document.getElementById('app-layout');
     if(al)al.style.display='grid';
@@ -6280,42 +6284,78 @@ document.addEventListener('keydown',function(e){
 });
 
 // ════════════════════════════════════════════════════
-// v66: THE BACK BUTTON STAYS INSIDE LENA
+// v66/v67: THE BACK BUTTON STAYS INSIDE LENA
 //
 // LENA is one page that swaps screens, so the browser had no history and
-// the phone's Back button (or a swipe back) left LENA altogether. Now each
-// screen change is recorded, and Back:
+// the phone's Back button (or a swipe back) left LENA altogether. Every
+// step is now recorded, from the welcome page to the app:
+//   welcome page  →  Sign in  →  Forgot password / code / new password
+//   app screens   →  Home, Mood, Journal, …
+// Back then:
 //   1. closes whatever is open on top first (a window, the account menu,
 //      the "What do you need today?" list, the check-in, a step of the
-//      thought check or of a screening test), staying on the same screen
-//   2. otherwise returns to the screen before
-//   3. on the first screen, asks for a second press before leaving LENA
-// An in-app button that goes back to the previous screen (for example
-// from a guided tool to the list) steps back in history too, so the
-// phone's Back does not bounce between the two.
-// Each entry stores its depth, so the browser's Forward button works too.
+//      thought check or of a screening test) and stays where it is; on the
+//      welcome page, a long scroll goes back to the top first
+//   2. otherwise returns to the step before (Sign in → welcome page,
+//      Forgot password → Sign in, Journal → Mood, …)
+//   3. at the start, asks for a second press before leaving LENA. Inside
+//      the app the start is the first screen after signing in, so Back
+//      never drops a signed-in person onto the sign-in form.
+// An in-app button that returns to the step before (a guided tool's Back,
+// "Back to sign in") steps back in history too, so the phone's Back does
+// not bounce between the two. Each entry stores its depth, so the
+// browser's Forward button works as well.
 // ════════════════════════════════════════════════════
-const lenaNav={ready:false,stack:[],skip:0,exitAt:0};
+const lenaNav={ready:false,stack:[],skip:0,exitAt:0,leaving:false};
 function lenaNavCur(){
   const a=document.querySelector('.screen.active');if(!a)return 'home';
   for(const k in SM){if(SM[k]===a.id)return k;}
   return 'home';
 }
+function lenaAuthUp(){const a=document.getElementById('auth-screen');return !!a&&!a.classList.contains('fc-hidden');}
+function lenaPreKey(){
+  const a=document.getElementById('auth-screen');
+  if(!a||a.getAttribute('data-page')!=='login')return 'pre:home';
+  const p=(typeof authPanelNow==='string'&&authPanelNow!=='main')?authPanelNow:'';
+  return p?'pre:login:'+p:'pre:login';
+}
 function lenaNavInit(){
   if(lenaNav.ready)return;
   lenaNav.ready=true;
-  const cur=lenaNavCur();
-  lenaNav.stack=[cur];
-  try{history.replaceState({lena:'base'},'');history.pushState({lena:'sc',id:cur,d:0},'');}catch(e){}
+  const k=lenaAuthUp()?lenaPreKey():'app:'+lenaNavCur();
+  lenaNav.stack=[k];
+  try{history.replaceState({lena:'base'},'');history.pushState({lena:'k',k:k,d:0},'');}catch(e){}
 }
-function lenaNavPush(id){
-  const app=document.getElementById('app-layout');
-  if(!lenaNav.ready){if(!app||getComputedStyle(app).display==='none')return;lenaNavInit();return;}
+function lenaNavPush(k){
+  if(!lenaNav.ready){lenaNavInit();return;}
   const s=lenaNav.stack;
-  if(s[s.length-1]===id)return;
-  if(s.length>=2&&s[s.length-2]===id){lenaNav.skip++;s.pop();try{history.back();}catch(e){}return;}
-  s.push(id);
-  try{history.pushState({lena:'sc',id:id,d:s.length-1},'');}catch(e){}
+  if(s[s.length-1]===k)return;
+  if(s.length>=2&&s[s.length-2]===k){lenaNav.skip++;s.pop();try{history.back();}catch(e){}return;}
+  s.push(k);
+  try{history.pushState({lena:'k',k:k,d:s.length-1},'');}catch(e){}
+}
+// Called by go(): app screens only, and only once the app is showing.
+function lenaNavScreen(id){
+  if(lenaAuthUp())return;
+  const app=document.getElementById('app-layout'),ci=document.getElementById('daily-checkin-screen');
+  const up=(app&&getComputedStyle(app).display!=='none')||(ci&&!ci.classList.contains('fc-hidden'));
+  if(!up)return;
+  lenaNavPush('app:'+id);
+}
+// Show a recorded step without recording it again.
+function lenaNavShow(k){
+  const pre=k.indexOf('pre:')===0;
+  if(pre!==lenaAuthUp())return false;          // a step from before/after signing in
+  if(pre){
+    const parts=k.split(':');                  // pre:home | pre:login | pre:login:forgot
+    if(parts[1]==='home'){prePage('home',false,true);return true;}
+    prePage('login',false,true);
+    authPanel(parts[2]||'main',true);
+    return true;
+  }
+  const id=k.slice(4);
+  if(!SM[id])return false;
+  go(id,true);return true;
 }
 // Closes the top layer, if any. Returns true when something was closed.
 function lenaNavCloseTop(){
@@ -6324,6 +6364,11 @@ function lenaNavCloseTop(){
   if(ms.length){const m=ms[ms.length-1];
     if(m.id==='call-modal'){try{closeCall();}catch(e){m.classList.remove('open');}return true;}
     const c=m.querySelector('.mcls');if(c)c.click();else m.classList.remove('open');return true;}
+  if(lenaAuthUp()){
+    const a=document.getElementById('auth-screen');
+    if(a.getAttribute('data-page')!=='login'&&a.scrollTop>80){prePage('home',false,true);return true;}
+    return false;
+  }
   const am=document.getElementById('acct-menu');
   if(am&&!am.hidden){try{toggleAcct(false);}catch(e){am.hidden=true;}return true;}
   if(vis('needs-screen')){
@@ -6345,38 +6390,36 @@ function lenaNavCloseTop(){
   }
   return false;
 }
+function lenaNavStay(){
+  const s=lenaNav.stack,k=s[s.length-1];
+  try{history.pushState({lena:'k',k:k,d:s.length-1},'');}catch(x){}
+}
 window.addEventListener('popstate',function(e){
+  if(lenaNav.leaving){try{history.back();}catch(x){}return;}
   if(!lenaNav.ready)return;
   if(lenaNav.skip>0){lenaNav.skip--;return;}
   const st=e.state||{};
-  const top=lenaNav.stack[lenaNav.stack.length-1]||lenaNavCur();
-  // Something open on top: close it and stay on this screen.
-  if(lenaNavCloseTop()){
-    try{history.pushState({lena:'sc',id:top,d:lenaNav.stack.length-1},'');}catch(x){}
-    return;
-  }
-  if(st.lena==='sc'&&SM[st.id]){
+  // Something open on top: close it and stay where we are.
+  if(lenaNavCloseTop()){lenaNavStay();return;}
+  if(st.lena==='k'&&typeof st.k==='string'&&lenaNavShow(st.k)){
     const d=typeof st.d==='number'?st.d:0;
     lenaNav.stack.length=Math.min(lenaNav.stack.length,d+1);
-    lenaNav.stack[d]=st.id;
-    go(st.id,true);
+    lenaNav.stack[d]=st.k;
     return;
   }
-  // Reached the start: one more press leaves LENA.
-  if(Date.now()-lenaNav.exitAt<2500){lenaNav.ready=false;try{history.back();}catch(x){}return;}
+  // The start (or a step from before signing in): one more press leaves.
+  if(Date.now()-lenaNav.exitAt<2500){lenaNav.leaving=true;try{history.back();}catch(x){}return;}
   lenaNav.exitAt=Date.now();
   try{toast('Press back again to leave LENA');}catch(x){}
-  try{history.pushState({lena:'sc',id:top,d:lenaNav.stack.length-1},'');}catch(x){}
+  lenaNavStay();
 });
-// Start recording once the person is past sign-in: either the check-in or
-// the main screen is up.
+// Start recording as soon as the welcome page, the sign-in form, the
+// check-in or the app is on screen.
 setInterval(function(){
   if(lenaNav.ready)return;
   const app=document.getElementById('app-layout'),ci=document.getElementById('daily-checkin-screen');
-  const appUp=app&&getComputedStyle(app).display!=='none';
-  const ciUp=ci&&!ci.classList.contains('fc-hidden');
-  if(appUp||ciUp)lenaNavInit();
-},400);
+  if(lenaAuthUp()||(app&&getComputedStyle(app).display!=='none')||(ci&&!ci.classList.contains('fc-hidden')))lenaNavInit();
+},300);
 
 // ════════════════════════════════════════════════════
 // FEEDBACK
