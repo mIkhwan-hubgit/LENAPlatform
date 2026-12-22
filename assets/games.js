@@ -845,6 +845,17 @@ const MIND_CSS = `
 .pr-sky{position:relative;height:330px;border-radius:18px;overflow:hidden}
 .pr-sky .lp-t{transition:transform 4.6s linear}
 .pr-end{display:flex;flex-direction:column;gap:12px}
+.pr-in{display:flex;flex-direction:column;gap:12px}
+.pr-in h5{margin:0;font-family:var(--ff-d,Georgia,serif);font-size:20px;font-weight:600;line-height:1.3;color:var(--lp-text)}
+.pr-in p{margin:0;font-size:15px;line-height:1.6;color:var(--lp-text)}
+.pr-eg{display:flex;flex-direction:column;gap:8px}
+.pr-eg div{display:flex;gap:11px;align-items:flex-start;background:var(--lp-card);border-radius:14px;padding:11px 13px;font-size:14px;line-height:1.5;color:var(--lp-text);box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.pr-eg i{flex:none;font-style:normal;font-size:20px;line-height:1.1;width:24px;text-align:center}
+.pr-eg b{display:block;font-weight:700}
+.pr-ex{display:flex;flex-direction:column;gap:12px}
+.pr-ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.pr-ul li{display:flex;gap:9px;font-size:14px;line-height:1.5;color:var(--lp-text)}
+.pr-ul li::before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:var(--lp-good);margin-top:7px}
 @media (prefers-reduced-motion:reduce){.pr-f,.pr-f svg{transition:opacity .2s}.pr-glow{animation:none!important;outline:3px solid var(--lp-good);outline-offset:3px}}
 .lm{padding:18px 16px 20px;display:flex;flex-direction:column;gap:14px;min-height:420px;box-sizing:border-box}
 .lm-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--lp-text2);font-weight:600}
@@ -1345,11 +1356,37 @@ const HOWTO = {
    Nothing is scored, nothing can be lost, Skip is always there and
    "? How to play" brings it back. English and Malay. */
 const FINGER = '<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M15 6.5a3.6 3.6 0 0 1 7.2 0V19l9.4 2.3c3 .8 4.700 3 4.500 6l-.6 7.200c-.3 4-3.200 6.500-7.200 6.500h-6.500c-2.600 0-4.800-1-6.300-3.100L7.300 27.600c-1.300-1.900-.9-4 .8-5.100 1.600-1 3.500-.7 4.800.8l2.100 2.400z" fill="#FFD9B0" stroke="#7A4A2B" stroke-width="2" stroke-linejoin="round"/></svg>';
+const INTRO = {
+  free: { h: ['A rest for your mind', 'Rehat untuk minda'],
+    p: ['When you feel tense, doing something small with your hands can help you calm down. Here you just pop bubbles. No thinking needed.', 'Bila rasa tegang, buat sesuatu yang kecil dengan tangan boleh membantu awak bertenang. Di sini, awak cuma pecahkan buih. Tak perlu berfikir.'],
+    end: [['Pick Pop-it, Bubble wrap or Soap bubbles at the top.', 'Pop-it has three levels. On Medium and Hard, the bubbles fill back up.', 'There is no score. Stop any time.'], ['Pilih Pop-it, Bubble wrap atau Soap bubbles di bahagian atas.', 'Pop-it ada tiga tahap. Pada Medium dan Hard, buih akan terisi semula.', 'Tiada skor. Berhenti bila-bila masa.']],
+    why: ['Still tense afterwards? Try Breathe or a Guided Tool.', 'Masih tegang selepas itu? Cuba Bernafas atau Latihan Berpandu.'] },
+  thought: { h: ['What is a thinking trap?', 'Apa itu perangkap fikiran?'],
+    p: ['Sometimes our mind says things that are much harsher than what really happened. That is a <b>thinking trap</b>. Everyone has them.', 'Kadang-kadang fikiran kita berkata sesuatu yang jauh lebih teruk daripada apa yang sebenarnya berlaku. Itulah <b>perangkap fikiran</b>. Semua orang mengalaminya.'],
+    eg: [['⚠️', ['Trap', 'Perangkap'], ['“I always mess everything up.” Too big, too harsh.', '“Saya selalu rosakkan semua benda.” Terlalu besar, terlalu keras.']], ['🌿', ['Fair', 'Adil'], ['“I made a mistake. I can fix it.” Honest, and still kind.', '“Saya buat silap. Saya boleh betulkannya.” Jujur, dan masih baik.']]],
+    end: [['Pop the traps. Let the fair thoughts float away.', 'You have three hearts. You lose one if you pop a fair thought or miss a trap.', 'It gets a little faster as you score.'], ['Pecahkan perangkap. Biar fikiran yang adil terapung pergi.', 'Awak ada tiga hati. Satu hilang kalau awak pecahkan fikiran yang adil atau terlepas perangkap.', 'Ia jadi sedikit laju bila markah naik.']],
+    why: ['Each trap has a name. Knowing the name makes it easier to notice in your own head.', 'Setiap perangkap ada nama. Bila tahu namanya, lebih mudah perasan dalam fikiran sendiri.'] },
+  words: { h: ['Small words, big traps', 'Perkataan kecil, perangkap besar'],
+    p: ['One small word can turn a single bad moment into a rule about your whole life. Your job is to find that word.', 'Satu perkataan kecil boleh jadikan satu saat teruk sebagai peraturan untuk seluruh hidup. Tugas awak ialah cari perkataan itu.'],
+    eg: [['🔎', ['Look for words like', 'Cari perkataan seperti'], ['always, never, everyone, nobody, must, should', 'selalu, tak pernah, semua orang, tiada siapa, mesti, patut']]],
+    end: [['There are 8 sentences. Some have more than one word to find.', 'After each one you see the name of the trap and a fairer way to say it.', 'Stuck? After three misses, the words get a dashed outline.'], ['Ada 8 ayat. Ada ayat yang mempunyai lebih daripada satu perkataan.', 'Selepas setiap ayat, awak nampak nama perangkap dan cara lebih adil untuk menyebutnya.', 'Buntu? Selepas tiga kali salah, perkataan itu dapat garisan putus-putus.']],
+    why: ['Next time you hear yourself say “always”, you can stop and ask: is it really always?', 'Lain kali bila awak dengar diri sendiri sebut “selalu”, berhenti dan tanya: betulkah selalu?'] },
+  court: { h: ['You are the judge', 'Awak ialah hakim'],
+    p: ['A thought can feel true and still be wrong. Someone has a worried thought. You look at the facts, one by one, and decide what each fact tells us.', 'Satu fikiran boleh rasa benar tapi masih salah. Seseorang ada fikiran yang risau. Awak lihat fakta satu demi satu, dan tentukan apa yang ditunjukkan oleh setiap fakta.'],
+    eg: [['👍', ['Backs it up', 'Menyokong'], ['It happened, and it makes the thought more likely.', 'Ia berlaku, dan buat fikiran itu lebih mungkin benar.']], ['👎', ['Goes against it', 'Menentang'], ['It happened, and it makes the thought less likely.', 'Ia berlaku, dan buat fikiran itu kurang mungkin benar.']], ['💭', ['Just a feeling', 'Cuma perasaan'], ['It is inside the person. Nobody else could see it happen.', 'Ia dalam diri orang itu. Orang lain tak nampak ia berlaku.']]],
+    end: [['Each case is one person’s thought, with four cards to sort.', 'A scale tips as you go, so you can see which side has more facts.', 'If you get one wrong, you get a hint first. Then you pick the fairer thought.'], ['Setiap kes ialah fikiran seorang, dengan empat kad untuk disusun.', 'Penimbang akan condong, jadi awak nampak belah mana ada lebih banyak fakta.', 'Kalau salah, awak dapat petunjuk dahulu. Kemudian awak pilih fikiran yang lebih adil.']],
+    why: ['You can do the same with your own worries: what happened, and what is just how I feel?', 'Awak boleh buat perkara sama dengan kerisauan sendiri: apa yang berlaku, dan apa yang cuma perasaan?'] },
+  reframe: { h: ['Say it in a fairer way', 'Sebut dengan cara lebih adil'],
+    p: ['Reframing means changing a harsh thought into one that is true and kinder. It is not pretending that everything is fine.', 'Membingkai semula bermaksud menukar fikiran yang keras kepada yang benar dan lebih baik. Ia bukan berpura-pura semuanya okey.'],
+    eg: [['1️⃣', ['Find the trap word', 'Cari perkataan perangkap'], ['The word that makes it bigger than it is.', 'Perkataan yang jadikan ia lebih besar daripada sebenar.']], ['2️⃣', ['Say what is true', 'Sebut apa yang benar'], ['Only what really happened.', 'Hanya apa yang benar-benar berlaku.']], ['3️⃣', ['Add what you can do', 'Tambah apa yang boleh dibuat'], ['One small step.', 'Satu langkah kecil.']]],
+    end: [['There are 10 thoughts to rebuild. You can stop after any of them.', 'You choose between two sentences. If you pick the harsher one, the game tells you why.'], ['Ada 10 fikiran untuk dibina semula. Awak boleh berhenti bila-bila masa.', 'Awak pilih antara dua ayat. Kalau pilih yang lebih keras, permainan beritahu sebabnya.']],
+    why: ['It gets easier with practice, and then you can do it with your own thoughts.', 'Ia jadi lebih mudah dengan latihan, dan kemudian awak boleh buat dengan fikiran sendiri.'] }
+};
 function practice(stage, ui, mode, free, done){
   const ms = window.LENA_LANG === 'ms', T = (en, my) => ms ? my : en;
   stage.classList.add('lm-stage');
   const root = mk('div', 'pr'); root.setAttribute('data-i18n-skip', '');
-  root.innerHTML = '<div class="pr-c"><div><small>' + T('Practice round, no score', 'Pusingan latihan, tiada skor') + '</small><span class="pr-t"></span></div><button type="button" class="pr-skip">' + T('Skip', 'Langkau') + '</button></div><div class="pr-area"></div><div class="pr-f">' + FINGER + '</div>';
+  root.innerHTML = '<div class="pr-c"><div><small>' + T('Practice, no score', 'Latihan, tiada skor') + '<span class="pr-n"></span></small><span class="pr-t"></span></div><button type="button" class="pr-skip">' + T('Skip', 'Langkau') + '</button></div><div class="pr-area"></div><div class="pr-f">' + FINGER + '</div>';
   stage.appendChild(root);
   const area = root.querySelector('.pr-area'), txt = root.querySelector('.pr-t'), fin = root.querySelector('.pr-f'), timers = new Set(); let alive = true, idle = 0;
   const later = (f, ms2) => { const t = setTimeout(() => { timers.delete(t); if (alive) f(); }, ms2); timers.add(t); return t; };
@@ -1371,36 +1408,52 @@ function practice(stage, ui, mode, free, done){
   }
   const clear = (el) => { hide(); (el ? [el] : area.querySelectorAll('.pr-glow')).forEach(x => x.classList.remove('pr-glow')); };
   const wrong = (b) => { SND.nope(); b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); };
-  function finish(t, keep){
-    clear(); SND.right(); buzz(8); root.querySelector('.pr-skip').hidden = true;
-    say(T('That is how it works.', 'Begitulah caranya.'));
-    if (!keep) area.innerHTML = '';
-    const e = mk('div', 'pr-end lm-in');
-    e.innerHTML = '<div class="lm-fb good"><b>' + T('Nice, that’s it.', 'Bagus, macam tu.') + '</b> ' + t + '</div>';
+  const seen = (el) => later(() => { const q = el.getBoundingClientRect(); if (q.bottom > innerHeight - 90) el.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }); }, 90);
+  const part = (n, of) => { root.querySelector('.pr-n').textContent = ' · ' + T(n + ' of ' + of, n + '/' + of); };
+  // Explain what just happened, and wait. Reading speed is up to the player.
+  function explain(t, next, label){
+    clear(); const e = mk('div', 'pr-ex lm-in', '<div class="lm-fb good">' + t + '</div>');
+    const go = mk('button', 'lm-go', label || T('Next', 'Seterusnya')); go.type = 'button'; go.onclick = () => { audio(); next(); };
+    e.appendChild(go); area.appendChild(e); txt.textContent = T('Here is why.', 'Ini sebabnya.'); ui.say(e.firstChild.textContent); later(() => go.focus({ preventScroll: true }), 80); seen(go);
+  }
+  // The opening page: what the game is about, in plain words, before any move.
+  function intro(){
+    const I = INTRO[mode], k = ms ? 1 : 0;
+    say(T('First, what is this game about?', 'Mula-mula, permainan ini tentang apa?'));
+    area.innerHTML = '';
+    const e = mk('div', 'pr-in lm-in', '<h5>' + I.h[k] + '</h5><p>' + I.p[k] + '</p>' + (I.eg ? '<div class="pr-eg">' + I.eg.map(x => '<div><i aria-hidden="true">' + x[0] + '</i><span><b>' + x[1][k] + '</b>' + x[2][k] + '</span></div>').join('') + '</div>' : ''));
+    const go = mk('button', 'lm-go', T('Show me how', 'Tunjukkan caranya')); go.type = 'button'; go.onclick = () => { audio(); area.innerHTML = ''; G[mode](); intro0(); };
+    e.appendChild(go); area.appendChild(e); seen(go);
+  }
+  const intro0 = () => later(() => { const q = root.getBoundingClientRect(); if (q.top < 60 || q.top > innerHeight * .55) root.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }); }, 60);
+  function finish(){
+    clear(); SND.right(); buzz(8); root.querySelector('.pr-skip').hidden = true; root.querySelector('.pr-n').textContent = '';
+    say(T('You are ready.', 'Awak dah bersedia.'));
+    const I = INTRO[mode], k = ms ? 1 : 0; area.innerHTML = '';
+    const e = mk('div', 'pr-in lm-in', '<h5>' + T('In the real game', 'Dalam permainan sebenar') + '</h5><ul class="pr-ul">' + I.end[k].map(t => '<li><span>' + t + '</span></li>').join('') + '</ul><p>' + I.why[k] + '</p>');
     const go = mk('button', 'lm-go', T('Start the game', 'Mula bermain')); go.type = 'button'; go.onclick = () => done(true);
-    e.appendChild(go); area.appendChild(e);
-    later(() => { go.focus({ preventScroll: true }); go.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }); }, 80);
+    e.appendChild(go); area.appendChild(e); later(() => go.focus({ preventScroll: true }), 80); seen(go);
   }
   const G = {
     free(){
       const cols = ['#9CC9F0', '#A8DDB4', '#C6ACEB', '#F7C58C'];
       const row = mk('div', 'pr-row'); cols.forEach(c => { const b = mk('button', 'lp-b'); b.type = 'button'; b.style.setProperty('--c', c); b.setAttribute('aria-label', T('Bubble', 'Buih')); row.appendChild(b); });
       area.appendChild(row); let n = 0;
-      say(T('Press a bubble. <b>Your turn.</b>', 'Tekan satu buih. <b>Giliran awak.</b>'));
+      part(1, 2); say(T('Watch the finger, then <b>press a bubble</b> yourself.', 'Lihat jari, kemudian <b>tekan satu buih</b> sendiri.'));
       later(() => show(row.children[1]), 500);
       row.onclick = (e) => {
         const b = e.target.closest('.lp-b'); if (!b || b.classList.contains('down')) return;
         audio(); SND.popit(); buzz(5); b.classList.add('down'); clear();
-        if (++n === 1) later(second, 800);
+        if (++n === 1) later(() => explain(T('<b>Pop!</b> Once a bubble is pressed it stays down. Pop them all and the board flips over.', '<b>Pop!</b> Buih yang ditekan akan kekal di bawah. Pecahkan semua dan papan akan terbalik.'), second), 500);
       };
       function second(){
-        row.onclick = null;
+        row.onclick = null; area.innerHTML = ''; part(2, 2);
         const w = mk('div', 'pr-row w lm-in'), S = Math.min(56, Math.floor((area.clientWidth - 70) / 5));
         for (let i = 0; i < 5; i++){ const b = mk('button', 'lp-w'); b.type = 'button'; b.style.setProperty('--s', S + 'px'); b.setAttribute('aria-label', T('Bubble wrap', 'Balut buih')); w.appendChild(b); }
         area.appendChild(w); let left = 5, down = false;
         say(T('In bubble wrap, <b>drag across the row</b> to pop them all.', 'Dalam balut buih, <b>seret jari merentas baris</b> untuk pecahkan semua.'));
         later(() => show(w.firstElementChild, w.lastElementChild), 500);
-        const pop = (b) => { if (!b || b.classList.contains('pop')) return; audio(); SND.wrap(); buzz(4); b.classList.add('pop'); hide(); if (--left === 0) later(() => finish(T('Pop as long as you like. There is nothing to win or lose.', 'Pecahkan selama mana awak suka. Tiada menang atau kalah.'), true), 500); };
+        const pop = (b) => { if (!b || b.classList.contains('pop')) return; audio(); SND.wrap(); buzz(4); b.classList.add('pop'); hide(); if (--left === 0) later(() => explain(T('<b>That is it.</b> Slow or fast, both are fine. Listen to the sound as they pop.', '<b>Macam tu.</b> Perlahan atau laju, dua-dua boleh. Dengar bunyinya bila pecah.'), finish), 500); };
         w.onpointerdown = (e) => { down = true; e.preventDefault(); clear(); pop(e.target.closest('.lp-w')); };
         w.onpointermove = (e) => { if (!down) return; const el = document.elementFromPoint(e.clientX, e.clientY); pop(el && el.closest && el.closest('.pr-row.w .lp-w')); };
         w.onpointerup = w.onpointercancel = w.onpointerleave = () => { down = false; };
@@ -1415,25 +1468,26 @@ function practice(stage, ui, mode, free, done){
       const x = () => (sky.clientWidth - D) / 2, at = (b, y) => { b.style.transform = 'translate(' + x() + 'px,' + y + 'px)'; };
       const a = bub(T('I always mess everything up.', 'Saya selalu rosakkan semua benda.'), 'rgba(195,170,233,.9)');
       a.style.transition = 'none'; at(a, 90);
-      say(T('This is a <b>thinking trap</b>. Tap it to pop it.', 'Ini <b>perangkap fikiran</b>. Tekan untuk pecahkan.'));
+      part(1, 2); say(T('“Always” and “everything” are too big to be true. This is a <b>trap</b>. Tap it.', '“Selalu” dan “semua” terlalu besar untuk jadi benar. Ini <b>perangkap</b>. Tekan.'));
       later(() => show(a), 500);
       tap(a, () => {
         audio(); clear(); SND.right(); buzz(8); a.remove();
         const l = mk('div', 'lp-label good', T('Overgeneralising', 'Terlalu menyamaratakan')); l.style.left = '50%'; l.style.top = '150px'; sky.appendChild(l);
-        later(second, 1300);
+        later(() => { sky.remove(); explain(T('<b>Overgeneralising.</b> That is this trap’s name. It takes one bad moment and says it is always like that. In the game, the name shows each time you pop one.', '<b>Terlalu menyamaratakan.</b> Itu nama perangkap ini. Ia ambil satu saat teruk dan kata ia selalu begitu. Dalam permainan, namanya muncul setiap kali awak pecahkan satu.'), second); }, 1100);
       });
       function second(){
+        area.innerHTML = ''; sky.innerHTML = ''; area.appendChild(sky); part(2, 2);
         const b = bub(T('One bad quiz isn’t my whole semester.', 'Satu kuiz teruk bukan seluruh semester saya.'), 'rgba(166,219,179,.95)');
         b.style.transition = 'none'; at(b, sky.clientHeight - 20); void b.offsetWidth; b.style.transition = '';
-        say(T('This one is <b>fair</b>. Do not tap it. Let it float away.', 'Yang ini <b>adil</b>. Jangan tekan. Biar ia terapung pergi.'));
+        say(T('This one is <b>fair</b>. It talks about one quiz, not your whole life. Do not tap it.', 'Yang ini <b>adil</b>. Ia tentang satu kuiz, bukan seluruh hidup. Jangan tekan.'));
         if (reduced()) { b.style.transition = 'none'; at(b, 90); } else later(() => at(b, -D - 10), 60);
         tap(b, () => { audio(); SND.nope(); say(T('Nearly. Fair thoughts can float away on their own.', 'Hampir. Fikiran yang adil boleh terapung pergi sendiri.')); });
-        later(() => { b.remove(); finish(T('Pop the traps and let the fair ones go. In the game you have three lives.', 'Pecahkan perangkap dan lepaskan yang adil. Dalam permainan, awak ada tiga nyawa.')); }, 4800);
+        later(() => { sky.remove(); explain(T('<b>Right.</b> Fair thoughts can go past. You only need to catch the traps.', '<b>Betul.</b> Fikiran yang adil boleh berlalu. Awak hanya perlu tangkap perangkap.'), finish); }, 4800);
       }
     },
     words(){
-      const sets = [[T('I [always] get picked last.', 'Saya [selalu] dipilih terakhir.'), T('Tap the word that turns one bad moment into a rule: <b>always</b>.', 'Tekan perkataan yang jadikan satu saat teruk sebagai peraturan: <b>selalu</b>.')],
-        [T('[Nobody] wants me on the team.', '[Semua] orang tak nak saya dalam pasukan.'), T('Now <b>you find it</b>. Which word goes too far?', 'Sekarang <b>awak cari</b>. Perkataan mana yang melampau?')]];
+      const sets = [[T('I [always] get picked last.', 'Saya [selalu] dipilih terakhir.'), T('It happened once, but one word says it happens every time. Tap <b>always</b>.', 'Ia berlaku sekali, tapi satu perkataan kata ia berlaku setiap kali. Tekan <b>selalu</b>.'), T('<b>Always</b> is the trap. A fairer way: “I got picked last today.”', '<b>Selalu</b> ialah perangkapnya. Cara lebih adil: “Saya dipilih terakhir hari ini.”')],
+        [T('[Nobody] wants me on the team.', '[Semua] orang tak nak saya dalam pasukan.'), T('Now <b>you find it</b>. Which word cannot really be true for every person?', 'Sekarang <b>awak cari</b>. Perkataan mana yang tak mungkin benar untuk setiap orang?'), T('<b>Nobody</b> means not one single person. A fairer way: “Two people picked others first.”', '<b>Semua</b> bermaksud setiap seorang. Cara lebih adil: “Dua orang pilih orang lain dahulu.”')]];
       let i = 0;
       (function next(){
         area.innerHTML = ''; const card = mk('div', 'lm-card lm-in'), sent = mk('div', 'lm-sent'); let key = null, miss = 0;
@@ -1441,15 +1495,20 @@ function practice(stage, ui, mode, free, done){
           b.onclick = () => { audio(); if (key.classList.contains('found')) return;
             if (!t.k) { wrong(b); if (++miss >= 2 || i === 0) show(key); return; }
             clear(); b.classList.add('found'); SND.right();
-            i++; if (i < sets.length) { say(T('Yes. That word goes too far.', 'Ya. Perkataan itu melampau.')); later(next, 1200); } else later(() => finish(T('Small words like these are how a thinking trap gives itself away.', 'Perkataan kecil begini mendedahkan perangkap fikiran.'), true), 700); };
+            const t2 = sets[i][2]; i++; later(() => explain(t2, i < sets.length ? next : finish), 450); };
           sent.appendChild(b); });
-        card.appendChild(sent); area.appendChild(card); say(sets[i][1]);
+        card.appendChild(sent); area.appendChild(card); part(i + 1, sets.length); say(sets[i][1]);
         if (i === 0) later(() => show(key), 600);
       })();
     },
     court(){
-      const facts = [[T('Her friend laughed at her joke at lunch today.', 'Kawannya ketawa dengan lawaknya masa rehat tadi.'), 'a', T('Does this fact back up her thought? A friend laughing <b>goes against</b> it. Tap that.', 'Adakah fakta ini menyokong fikirannya? Kawan yang ketawa <b>menentangnya</b>. Tekan yang itu.')],
-        [T('She feels boring today.', 'Dia rasa membosankan hari ini.'), 'n', T('Now you try. Did this <b>happen</b>, or is it something she <b>feels</b>?', 'Sekarang awak cuba. Adakah ini <b>berlaku</b>, atau sesuatu yang dia <b>rasa</b>?')]];
+      const facts = [
+        [T('Her friend laughed at her joke at lunch today.', 'Kawannya ketawa dengan lawaknya masa rehat tadi.'), 'a', T('Would a boring person make a friend laugh? This fact <b>goes against</b> her thought. Tap 👎.', 'Adakah orang membosankan buat kawan ketawa? Fakta ini <b>menentang</b> fikirannya. Tekan 👎.'),
+          T('<b>Goes against it.</b> It really happened, and it does not fit “everyone thinks I’m boring”.', '<b>Menentang.</b> Ia benar-benar berlaku, dan tak sepadan dengan “semua orang fikir saya membosankan”.')],
+        [T('One classmate looked at his phone while she was talking.', 'Seorang rakan sekelas pandang telefon semasa dia bercakap.'), 'f', T('This one fits her thought a little. It <b>backs it up</b>. Tap 👍.', 'Yang ini sepadan sedikit dengan fikirannya. Ia <b>menyokong</b>. Tekan 👍.'),
+          T('<b>Backs it up, a little.</b> It is fair to count it. But it is one person, and people look at phones for many reasons.', '<b>Menyokong, sedikit.</b> Memang adil untuk mengiranya. Tapi ia seorang sahaja, dan orang pandang telefon atas banyak sebab.')],
+        [T('She feels boring today.', 'Dia rasa membosankan hari ini.'), 'n', T('Now you try. Did this <b>happen</b>, or is it something she <b>feels</b>?', 'Sekarang awak cuba. Adakah ini <b>berlaku</b>, atau sesuatu yang dia <b>rasa</b>?'),
+          T('<b>Just a feeling.</b> The feeling is real and it matters. But feeling boring does not prove that people think so.', '<b>Cuma perasaan.</b> Perasaan itu benar dan penting. Tapi rasa membosankan tak membuktikan orang fikir begitu.')]];
       const names = { f: T('Backs it up', 'Menyokong'), a: T('Goes against it', 'Menentang'), n: T('Just a feeling', 'Cuma perasaan') };
       let i = 0;
       (function next(){
@@ -1457,33 +1516,33 @@ function practice(stage, ui, mode, free, done){
         const bins = mk('div', 'lm-bins'); let key = null, miss = 0;
         BINS.forEach(([k, ic]) => { const b = mk('button', 'lm-bin', '<span class="ic" aria-hidden="true">' + ic + '</span>' + names[k]); b.type = 'button'; if (k === facts[i][1]) key = b;
           b.onclick = () => { audio(); if (key.classList.contains('pick')) return;
-            if (b !== key) { wrong(b); if (i === 0 || ++miss >= 2) show(key); else say(T('Not quite. Can a camera see it, or is it inside her?', 'Belum tepat. Boleh kamera nampak, atau ia dalam diri dia?')); return; }
+            if (b !== key) { wrong(b); if (i < 2 || ++miss >= 2) show(key); else say(T('Not quite. Can a camera see it, or is it inside her?', 'Belum tepat. Boleh kamera nampak, atau ia dalam diri dia?')); return; }
             clear(); b.classList.add('pick'); SND.right();
-            i++; if (i < facts.length) { say(T('Yes. One real fact that does not fit the thought.', 'Ya. Satu fakta sebenar yang tak sepadan dengan fikiran itu.')); later(next, 1500); } else later(() => finish(T('A feeling is real, but it is not proof. Sort the facts, then pick the fairer thought.', 'Perasaan itu benar, tapi bukan bukti. Susun fakta, kemudian pilih fikiran yang lebih adil.'), true), 700); };
+            const t2 = facts[i][3]; i++; later(() => explain(t2, i < facts.length ? next : finish), 450); };
           bins.appendChild(b); });
-        area.appendChild(bins); say(facts[i][2]);
-        if (i === 0) later(() => show(key), 900);
+        area.appendChild(bins); part(i + 1, facts.length); say(facts[i][2]);
+        if (i < 2) later(() => show(key), 900);
       })();
     },
     reframe(){
-      const st = [{ q: T('First, tap the word that makes it a trap.', 'Mula-mula, tekan perkataan yang jadikan ia perangkap.'), w: T('I [always] mess up.', 'Saya [selalu] buat silap.') },
-        { q: T('Next, pick what is <b>actually true</b>.', 'Kemudian, pilih apa yang <b>sebenarnya benar</b>.'), o: [T('I made one mistake today.', 'Saya buat satu kesilapan hari ini.'), T('I ruin everything.', 'Saya rosakkan semuanya.')] },
-        { q: T('Last, pick something you <b>can do</b>.', 'Akhir sekali, pilih sesuatu yang <b>boleh dibuat</b>.'), o: [T('I can fix it tomorrow.', 'Saya boleh betulkannya esok.'), T('I should give up.', 'Saya patut mengalah.')] }];
+      const st = [{ q: T('Which word makes it bigger than it is? Tap <b>always</b>.', 'Perkataan mana jadikan ia lebih besar daripada sebenar? Tekan <b>selalu</b>.'), x: T('<b>Always</b> is the trap word. Nobody messes up every single time.', '<b>Selalu</b> ialah perkataan perangkap. Tiada siapa buat silap setiap kali.'), w: T('I [always] mess up.', 'Saya [selalu] buat silap.') },
+        { q: T('Which sentence says only <b>what really happened</b>?', 'Ayat mana yang hanya sebut <b>apa yang benar-benar berlaku</b>?'), x: T('<b>One mistake, today.</b> That is exact. “I ruin everything” is another trap.', '<b>Satu kesilapan, hari ini.</b> Itu tepat. “Saya rosakkan semuanya” ialah satu lagi perangkap.'), o: [T('I made one mistake today.', 'Saya buat satu kesilapan hari ini.'), T('I ruin everything.', 'Saya rosakkan semuanya.')] },
+        { q: T('Now add one small thing you <b>can do</b>.', 'Sekarang tambah satu perkara kecil yang <b>boleh dibuat</b>.'), x: T('Read it together: <b>“I made one mistake today. I can fix it tomorrow.”</b> True, and it gives you a next step.', 'Baca bersama: <b>“Saya buat satu kesilapan hari ini. Saya boleh betulkannya esok.”</b> Benar, dan ada langkah seterusnya.'), o: [T('I can fix it tomorrow.', 'Saya boleh betulkannya esok.'), T('I should give up.', 'Saya patut mengalah.')] }];
       const got = [T('What’s true', 'Apa yang benar'), T('What I can do', 'Apa yang boleh dibuat')].map(l => ({ l, v: '' })); let i = 0;
       (function next(){
         area.innerHTML = '<div class="lm-who"><div class="lm-av" style="--c:#E3A04F" aria-hidden="true">!</div><div class="lm-thought"><small>' + T('Thinking trap', 'Perangkap fikiran') + '</small>"' + T('I always mess up.', 'Saya selalu buat silap.') + '"</div></div>' +
           (i ? '<div class="lm-slots">' + got.map((g, n) => '<div class="lm-slot' + (g.v ? ' f' : n === i - 1 ? ' now' : '') + '"><small>' + g.l + '</small>' + (g.v || '&nbsp;') + '</div>').join('') + '</div>' : '');
         const c = st[i], box = mk('div', c.w ? 'lm-words' : 'lm-slots'); let key = null;
-        const ok = (b) => { clear(); SND.right(); b.classList.add(c.w ? 'found' : 'good'); if (i) got[i - 1].v = c.o[0]; i++; later(i < st.length ? next : () => { area.querySelectorAll('.lm-slot').forEach((s, n) => { s.className = 'lm-slot f'; s.lastChild.textContent = got[n].v; }); box.remove(); finish(T('A harsh thought became a fairer one with a next step.', 'Fikiran yang keras jadi lebih adil dengan langkah seterusnya.'), true); }, 850); };
+        const ok = (b) => { clear(); SND.right(); b.classList.add(c.w ? 'found' : 'good'); if (i) got[i - 1].v = c.o[0]; i++; later(() => { if (i > 1) { area.querySelectorAll('.lm-slot').forEach((q, n) => { if (got[n].v) { q.className = 'lm-slot f'; q.lastChild.textContent = got[n].v; } }); box.remove(); } explain(c.x, i < st.length ? next : finish); }, 600); };
         if (c.w) parseHunt(c.w).forEach(t => { const b = mk('button', 'lm-w'); b.type = 'button'; b.textContent = t.t; if (t.k) key = b; b.onclick = () => { audio(); if (key.classList.contains('found')) return; t.k ? ok(b) : (wrong(b), show(key)); }; box.appendChild(b); });
         else c.o.forEach((t, n) => { const b = mk('button', 'lm-opt'); b.type = 'button'; b.textContent = t; if (!n) key = b; b.onclick = () => { audio(); if (key.classList.contains('good')) return; n ? (SND.nope(), b.classList.add('warn'), show(key)) : ok(b); }; n ? box.appendChild(b) : box.prepend(b); });
-        area.appendChild(box); say(c.q);
+        area.appendChild(box); part(i + 1, st.length); say(c.q);
         later(() => show(key), i ? 1600 : 700);
       })();
     }
   };
   root.querySelector('.pr-skip').onclick = () => done(false);
-  G[mode]();
+  intro();
   return () => { alive = false; clearTimeout(idle); timers.forEach(clearTimeout); timers.clear(); };
 }
 

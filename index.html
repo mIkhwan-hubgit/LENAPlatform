@@ -3364,7 +3364,7 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 <p style="font-size:12px;color:var(--muted)">The sunset loading scene uses photos by Pietro De Grandi and Margo Evardson on Unsplash.</p>
 <div class="about-acts"><button class="btn-g" onclick="go('team')" style="padding:10px 18px;font-size:13px">Meet the team</button></div>
 </div>
-<div class="about-ver">LENA v1.0 · build 70 · IIUM KICT</div>
+<div class="about-ver">LENA v1.0 · build 71 · IIUM KICT</div>
 </div>
 <div class="sp"></div>
 </div>
@@ -8051,6 +8051,75 @@ function isCrisis(t){
   return false;
 }
 
+// ── Red flags (v71) ──────────────────────────────────
+// NH Edu-Health, Dec 2026: some things cannot wait for an appointment, so
+// the chat gives the crisis reply straight away instead of checking in first.
+// An urge to crash the car, hearing or seeing things others do not, a real
+// fear of hurting someone, not being able to keep yourself safe. Same idea
+// as the crisis gate: plain code, before any network call, with the usual
+// harmless phrasings struck out first (driving nerves, games, phone voices,
+// "crash course"). The reply is the same one the crisis gate gives.
+const FLAG_IGNORE = [
+  /\b(?:crash|crashing|crashed)\s+(?:course|landing|out|test|diet|at\s+(?:my|his|her|their|a)\b)/g,
+  /\b(?:scared|afraid|worried|nervous|anxious|terrified|fear|paranoid|takut|risau)\s+(?:(?:that|of|about|i|i'll|ill|i'm|im|might|will|would|to|going|gonna|aku|saya|akan)\s+){0,4}(?:crash|crashing|accident|langgar|terlanggar)\b/g,
+  /\b(?:crash|crashing|drive|driving|langgar)\b[a-z'\s]{0,40}\b(?:gta|roblox|forza|mario\s+kart|minecraft|simulator|video\s+game|the\s+game|a\s+game|game\s+ni|game\s+tu|need\s+for\s+speed|toy|lego|hot\s+wheels)\b/g,
+  /\bvoice\s*(?:notes?|messages?|calls?|chats?|over|actors?|recordings?)\b/g,
+  /\b(?:hear|heard|hearing)\s+(?:(?:some|loud|the|a|lots|lot|of|people's)\s+){0,3}voices?\s+(?:of\s+(?:my|the|people|kids|children)|from\s+(?:the\s+)?(?:next|outside|downstairs|upstairs|another|other|living|neighbou?rs?|kitchen|class|room|tv)|outside|downstairs|upstairs|next\s+door)\b/g,
+  /\b(?:hear|heard|hearing)\s+(?:my|his|her|their|your|people's|kids'?)\s+(?:[a-z']+\s+)?voices?\b/g,
+  /\b(?:my|his|her)\s+(?:friend|mom|mum|dad|mother|father|brother|sister|cousin|bf|gf|boyfriend|girlfriend|grandma|grandpa|uncle|aunt)\s+(?:is\s+|has\s+been\s+|keeps\s+|says\s+(?:he|she)\s+)?(?:hears?|hearing|sees?|seeing)\b/g,
+  /\bdengar\s+suara\s+(?:mak|ayah|abah|ibu|azan|orang\s+(?:gaduh|bising|sebelah|kat\s+luar)|jiran|kawan|cikgu)\b/g,
+  /\bbisikan\s+(?:hati|kalbu)\b/g,
+  /\bhurt(?:ing)?\s+(?:someone|somebody|people|others|anyone)(?:'s|s)?\s+(?:feelings?|emotionally|with\s+my\s+words|by\s+saying)\b/g
+];
+const FLAG_WANT="(?:urges?|want(?:ed|ing)?\\s+to|wanna|feel(?:ing|s)?\\s+like|felt\\s+like|tempted\\s+to|(?:thinking|think|thought|thoughts|dreaming|fantasi[sz]ing|imagining|imagine)\\s+(?:about|of)?|could\\s+just|should\\s+just|might\\s+just|gonna\\s+just|i'll\\s+just|ill\\s+just)";
+const FLAG_NAK="(?:(?:aku|saya|i|ak|sy)\\s+(?:(?:rasa|terasa|selalu|asyik|macam|mcm|tiba|teringin|pun|dah|ada|kadang)\\s+){0,4}(?:nak|nk)|(?:rasa|terasa|teringin|terfikir|terpikir)\\s+(?:(?:macam|mcm|untuk)\\s+)?(?:nak|nk)|(?:rasa|terasa|teringin|terfikir)\\s+(?:untuk\\s+)?)";
+const FLAGS = {
+  drive: [
+    new RegExp("\\b"+FLAG_WANT+"\\s+(?:to\\s+)?(?:(?:just|i|me|myself|to|purposely|deliberately|of)\\s+){0,3}(?:crash|crashing|wreck|wrecking)\\s+(?:(?:my|the|this|our|dad's|mum's|mom's|a|into|it)\\s+)*(?:car|cars|bike|motorbike|motorcycle|motor|vehicle|van|lorry|tree|wall|divider|barrier|pole)\\b"),
+    new RegExp("\\b"+FLAG_WANT+"\\s+(?:to\\s+)?(?:(?:just|i|me|my|the|car|to|of)\\s+){0,4}(?:driv(?:e|ing)|steer(?:ing)?|swerv(?:e|ing)|rid(?:e|ing))\\s+(?:(?:my|the|car|bike|motor|wheel|it|straight|right|this|off)\\s+)*(?:into\\s+(?:(?:a|the|my|some|oncoming|incoming)\\s+)*(?:tree|wall|traffic|lorry|truck|bus|car|divider|barrier|river|pole|building)|off\\s+(?:(?:a|the|this)\\s+)*(?:bridge|cliff|road|edge))\\b"),
+    new RegExp("\\b"+FLAG_WANT+"\\s+(?:to\\s+)?(?:(?:just|i|to|of)\\s+){0,3}(?:walk|walking|run|running|step|stepping|jump|jumping)\\s+(?:out\\s+)?(?:into|in\\s+front\\s+of|onto)\\s+(?:(?:a|the|some|oncoming)\\s+)*(?:traffic|car|cars|train|lrt|mrt|lorry|truck|bus|road|tracks?|highway)\\b"),
+    /\bcrash(?:ing)?\s+(?:(?:my|the)\s+)?(?:car|bike|motorbike|motor)\s+(?:on\s+purpose|so\s+(?:it|everything)\s+(?:ends|stops))\b/,
+    new RegExp("\\b"+FLAG_NAK+"\\s*(?:(?:je|saja|sengaja|terus|bawa|pandu)\\s+){0,2}(?:langgar(?:kan)?|langgarkan|hentam(?:kan)?|rempuh(?:kan)?|babas(?:kan)?|terbabas(?:kan)?|eksiden(?:kan)?|accident(?:kan)?)\\s+(?:(?:je|saja|kan|diri|dengan|ke|masuk|kat|pada)\\s+){0,2}(?:kereta|keta|kete|motor|moto|pokok|tembok|dinding|lori|bas|divider|tiang|pembahagi)\\b"),
+    new RegExp("\\b"+FLAG_NAK+"\\s*(?:lompat|terjun|lari|berdiri)\\s+(?:depan|ke\\s+depan|dekat\\s+depan|atas)\\s+(?:kereta|lori|bas|keretapi|tren|lrt|mrt|landasan|jalan)\\b")
+  ],
+  voices: [
+    /\b(?:i|i'm|im|i've|ive|keep|been|started|start|always|sometimes|also|and|or|am|can)\s+(?:(?:keep|been|still|always|sometimes|also|started|to|can|am|have)\s+){0,3}(?:hear|hearing|heard)\s+(?:(?:these|some|strange|weird|random|the|scary)\s+){0,2}(?:voices|whispers|whispering)\b/,
+    /^ hearing\s+voices\b/,
+    /\bvoices\s+(?:in|inside)\s+my\s+(?:head|mind|ears?)\b/,
+    /\bvoices?\s+(?:(?:in|inside)\s+my\s+(?:head|mind)\s+)?(?:(?:is|are|that|who|which|keeps?|always|just)\s+){0,3}(?:tell(?:s|ing)?|told|command(?:s|ing)?|order(?:s|ing)?|ask(?:s|ing)?)\s+me\s+to\b/,
+    /\bhear(?:ing)?\s+(?:someone|somebody|people|a\s+voice|things)\b[a-z'\s]{0,30}\b(?:no\s*one|nobody|no\s+body|noone|isn't|aren't|not)\s+(?:(?:is|was|really|actually|else)\s+){0,2}(?:there|around|real|hears?|can)\b/,
+    /\bhear(?:ing)?\s+(?:things|stuff)\s+(?:that\s+)?(?:other\s+people|others|no\s*one\s+else|nobody\s+else)\b/,
+    /\bsee(?:ing)?\s+(?:things|stuff|people|someone|figures?|shadows?|faces?)\s+(?:that\s+|who\s+|which\s+)?(?:(?:other\s+people|others|no\s*one\s+else|nobody\s+else|everyone\s+else)\b|(?:aren't|arent|isn't|isnt|are\s+not|is\s+not|not)\s+(?:(?:really|actually)\s+)?(?:there|real)\b)/,
+    /\bi(?:'m|m|\s+am|\s+think\s+i'm|\s+think\s+i\s+am|\s+keep|'ve\s+been|\s+have\s+been|\s+started)\s+hallucinating\b(?!\s+(?:or|cause|because|cuz|from\s+how))/,
+    /\b(?:dengar|terdengar|dgr)\s+(?:(?:ada|macam|mcm|banyak)\s+){0,2}(?:suara|suara\s+suara)\s+(?:(?:yang|dalam|kat|di)\s+){0,2}(?:kepala|telinga|orang\s+lain\s+(?:tak|x|tidak)|tak\s+wujud|suruh|aneh|pelik)\b/,
+    /\b(?:dengar|terdengar|dgr)\s+(?:(?:ada|macam|banyak)\s+)?(?:bisikan|orang\s+berbisik|suara\s+bisikan)\b/,
+    /\b(?:dengar|terdengar|dgr)\s+suara\b[a-z'\s]{0,25}\b(?:tapi|padahal|walaupun)\s+(?:tak\s+ada|takde|tiada|xde|x\s+ada)\b/,
+    /\bsuara\s+(?:(?:dalam|kat|di)\s+(?:kepala|telinga)\b|(?:(?:yang|selalu|tu|asyik)\s+){0,2}(?:suruh|paksa|arahkan)\s+(?:aku|saya|i)\b)/,
+    /\b(?:nampak|ternampak)\s+(?:benda|orang|lembaga|sesuatu|bayang(?:an)?)\s+(?:(?:yang)\s+)?(?:orang\s+lain\s+(?:tak|x|tidak)|tak\s+wujud|takde\s+pun|sebenarnya\s+(?:tak|tiada))\b/,
+    /\b(?:aku|saya)\s+(?:(?:rasa|macam|selalu|dah|mula|ada)\s+){0,3}(?:halusinasi|berhalusinasi)\b/
+  ],
+  others: [
+    /\burges?\s+to\s+(?:hurt|stab|hit|kill|attack|strangle|push)\s+(?:someone|somebody|people|others|my\s+(?:mom|mum|dad|brother|sister|baby|friend|family)|him|her|them)\b/,
+    /\b(?:scared|afraid|worried|terrified)\s+(?:that\s+)?(?:i|i'll|ill|i'm)\s+(?:(?:might|will|would|could|may|am|going|gonna|to|actually|really)\s+){0,3}(?:hurt|stab|kill|attack|harm)\s+(?:someone|somebody|people|others|anyone)\b/,
+    /\b(?:can't|cant|cannot|can\s+not)\s+(?:stop|control)\s+(?:my\s*self|myself)\s+from\s+(?:hurting|hitting|attacking|harming)\s+(?:someone|somebody|people|others|him|her|them|my)\b/,
+    /\btakut\s+(?:(?:yang|kalau|nanti|aku|saya)\s+){0,3}(?:akan\s+|ter)?(?:cederakan|mencederakan|bunuh|tikam|apa\s+apakan)\s+(?:orang|seseorang|adik|kakak|abang|mak|ayah|dia)\b/
+  ],
+  unsafe: [
+    /\b(?:can't|cant|cannot|can\s+not|don't\s+think\s+i\s+can|dont\s+think\s+i\s+can)\s+keep\s+(?:my\s*self|myself)\s+safe\b/,
+    /\b(?:not|don't\s+feel|dont\s+feel|do\s+not\s+feel|never\s+feel)\s+safe\s+(?:with|around|from)\s+(?:my\s*self|myself|my\s+own\s+(?:thoughts|mind))\b/,
+    /\bdanger\s+to\s+(?:my\s*self|myself|others)\b/,
+    /\b(?:tak|tidak|x)\s+(?:rasa\s+)?selamat\s+dengan\s+diri\b/,
+    /\b(?:tak|tidak|x)\s+(?:mampu|boleh)\s+(?:nak\s+)?jaga\s+keselamatan\s+diri\b/
+  ]
+};
+function redFlag(t){
+  let s=normCrisis(t);
+  FLAG_IGNORE.forEach(function(r){r.lastIndex=0;s=s.replace(r,' ');});
+  s=' '+s.replace(/\s+/g,' ').trim()+' ';
+  const k=Object.keys(FLAGS);
+  for(let i=0;i<k.length;i++)if(FLAGS[k[i]].some(function(r){return r.test(s);}))return k[i];
+  return '';
+}
 const CRISIS_REPLY=
  'I\'m really glad you told me, and I want to stop here for a moment. What you\'ve said sounds '+
  'heavy, and it matters more than anything else we could talk about.<br><br>'+
@@ -8298,6 +8367,22 @@ function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g
 // next message can be written (and the phone keyboard stays up); only
 // sending waits.
 let chatBusy=false;
+// A help reply is longer than the screen. Show it from the top, where the
+// numbers are, not from the end.
+function helpTop(um){
+  const area=document.getElementById('chatarea'),b=um&&um.nextElementSibling;if(!area||!b)return;
+  const go=function(){
+    const A=area.getBoundingClientRect();
+    area.scrollTop+=b.getBoundingClientRect().top-A.top-10;
+    // and far enough down that the last number, 999, is on screen too
+    const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let n,i;
+    while((n=w.nextNode()))if((i=n.nodeValue.lastIndexOf('999'))>-1&&!/15999/.test(n.nodeValue)){
+      const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+3);
+      const d=r.getBoundingClientRect().bottom-area.getBoundingClientRect().bottom+12;if(d>0)area.scrollTop+=d;break;
+    }
+  };
+  go();setTimeout(go,60);
+}
 function chatCount(inp){
   const c=document.getElementById('chat-count');if(!c)return;
   const n=inp.value.length;
@@ -8320,10 +8405,19 @@ async function sendChat(){
   try{ document.getElementById('chat-clear').classList.add('has'); }catch(e){}
   try{saveChatSession();}catch(e){}
 
+  // Red flags (v71): the same help reply as below, straight away.
+  const flag=redFlag(msg);
+  if(flag){
+    const fm=crisisIsMalay(msg)||/\b(?:dengar|terdengar|suara|bisikan|nampak|langgar\w*|hentam\w*|rempuh\w*|terfikir|teringin|takut|kepala|cederakan|selamat)\b/.test(normCrisis(msg));
+    chatBubble(fm?CRISIS_REPLY_MS:CRISIS_REPLY,true,{l:fm?'Buka bantuan krisis':'Open crisis support',f:'openSOS()'});
+    helpTop(um);
+    return;
+  }
   // Crisis is settled here, in the browser, before any network call.
   if(isCrisis(msg)){
     const ms=crisisIsMalay(msg);
     chatBubble(ms?CRISIS_REPLY_MS:CRISIS_REPLY,true,{l:ms?'Buka bantuan krisis':'Open crisis support',f:'openSOS()'});
+    helpTop(um);
     return;
   }
 
@@ -9850,7 +9944,7 @@ function closeReflection(){document.getElementById('refl-modal').classList.remov
    The game lives in assets/games.js and is fetched the first time the
    Games screen opens, so it costs nothing for people who never play.
    The service worker keeps it after that, so it works offline. */
-const GAMES_SRC='/assets/games.js?v=70';
+const GAMES_SRC='/assets/games.js?v=71';
 let gamesLoad=null, gamesHandle=null, gamesWant=null;
 function loadGames(){
   if(window.LenaPop)return Promise.resolve();
