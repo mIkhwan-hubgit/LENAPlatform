@@ -29,7 +29,7 @@
    previous build. This is the one way a service worker commonly goes wrong.
    ────────────────────────────────────────────────────────────────────── */
 
-const CACHE_VERSION = 'v69';
+const CACHE_VERSION = 'v70';
 const CACHE = 'lena-' + CACHE_VERSION;
 
 // Everything needed for a cold, offline start.
@@ -48,6 +48,8 @@ const PRECACHE = [
   '/assets/reflections.json',
   // Malay words (v34). Always fetched fresh on update, it will grow.
   '/assets/i18n-ms.js',
+  // Article cards and their pictures (v70). Same address as in index.html.
+  '/assets/learn-cards.js?v=70',
   '/assets/loading/mountain.webp',
   '/assets/loading/mountain-wide.webp',
   '/assets/loading/grass.webp',
@@ -126,6 +128,10 @@ self.addEventListener('fetch', (event) => {
   // Google's sign-in script and pages are Google's to update. Never keep
   // a copy (v36).
   if (url.hostname === 'accounts.google.com' || url.hostname.endsWith('.gstatic.com') && url.pathname.includes('/gsi/')) return;
+
+  // Quran recitation is streamed. Leave it to the browser: sound arrives in
+  // parts, and parts must not be kept here (v70).
+  if (url.hostname === 'cdn.islamic.network') return;
 
   // The chatbot endpoint. Always live, never cached. When offline, hand back
   // a JSON error with the right shape so the app shows its own message

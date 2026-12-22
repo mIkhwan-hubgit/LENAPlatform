@@ -814,12 +814,38 @@ const MIND_CSS = `
 .lp-hw ol{margin:0 0 12px;padding:0;list-style:none;counter-reset:hw;display:flex;flex-direction:column;gap:8px}
 .lp-hw ol li{counter-increment:hw;display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--lp-text)}
 .lp-hw ol li::before{content:counter(hw);flex:none;width:24px;height:24px;border-radius:50%;background:var(--lp-fill);color:var(--lp-on);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.lp-hw-st summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--lp-text2);padding:6px 0;margin-bottom:8px}
 .lp-hw-why{font-size:12.5px;line-height:1.6;color:var(--lp-text2);margin:0 0 8px}
 .lp-hw-src{font-size:11.5px;line-height:1.6;color:var(--lp-text2);margin:0 0 12px}
 .lp-hw-src a{color:inherit;font-weight:600}
 .lp-hw-ok{border:0;border-radius:999px;padding:9px 18px;background:var(--lp-fill);color:var(--lp-on);font:inherit;font-weight:700;font-size:13px;cursor:pointer}
 @media (max-width:560px){.lp-intro{flex-wrap:wrap}.lp-intro>div{flex-basis:calc(100% - 56px)}.lp-how{margin-left:56px}}
 .lp-stage.lm-stage{touch-action:auto}
+/* v70: practice round */
+.lp-intro{flex-wrap:wrap}
+.lp-intro h4{margin:0}
+.lp-acts{display:flex;gap:8px;flex-wrap:wrap}
+.lp-acts .lp-how{margin-left:0;display:inline-flex;align-items:center;min-height:38px}
+@media (max-width:560px){.lp-intro .lp-acts{flex-basis:100%}.lp-acts .lp-how{margin-left:0}}
+.pr{position:relative;padding:16px;display:flex;flex-direction:column;gap:14px;min-height:420px;box-sizing:border-box}
+.pr-c{display:flex;gap:12px;align-items:center;background:var(--lp-card);border:1.5px solid var(--lp-good);border-radius:16px;padding:11px 14px;box-shadow:0 6px 18px color-mix(in srgb,var(--lp-good) 16%,transparent)}
+.pr-c div{flex:1;font-size:14.5px;line-height:1.45;color:var(--lp-text)}
+.pr-c small{display:block;font-size:11.5px;font-weight:700;color:var(--lp-good);margin-bottom:2px}
+.pr-skip{flex:none;border:0;background:none;color:var(--lp-text2);font:inherit;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:12px 4px}
+.pr-skip:focus-visible{outline:3px solid var(--lp-fill);outline-offset:1px;border-radius:8px}
+.pr-area{position:relative;display:flex;flex-direction:column;gap:14px;flex:1}
+.pr-f{position:absolute;left:0;top:0;z-index:6;width:44px;height:44px;pointer-events:none;opacity:0;transition:transform .85s cubic-bezier(.45,.05,.3,1),opacity .25s;filter:drop-shadow(0 5px 8px rgba(0,0,0,.3))}
+.pr-f svg{display:block;width:44px;height:44px;transition:transform .16s;transform-origin:40% 10%}
+.pr-f.tap svg{transform:scale(.8)}
+.pr-glow{position:relative;z-index:2;animation:prGlow 1.3s ease-in-out infinite!important}
+.pr-abs.pr-glow{position:absolute}
+@keyframes prGlow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--lp-good) 65%,transparent)}50%{box-shadow:0 0 0 11px color-mix(in srgb,var(--lp-good) 8%,transparent)}}
+.pr-row{display:flex;gap:9px;justify-content:center;padding:18px;border-radius:26px;background:#F7EEF3;align-self:center;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.pr-row.w{background:linear-gradient(160deg,#EEE8F4,#E2DAEC);touch-action:none;gap:6px}
+.pr-sky{position:relative;height:330px;border-radius:18px;overflow:hidden}
+.pr-sky .lp-t{transition:transform 4.6s linear}
+.pr-end{display:flex;flex-direction:column;gap:12px}
+@media (prefers-reduced-motion:reduce){.pr-f,.pr-f svg{transition:opacity .2s}.pr-glow{animation:none!important;outline:3px solid var(--lp-good);outline-offset:3px}}
 .lm{padding:18px 16px 20px;display:flex;flex-direction:column;gap:14px;min-height:420px;box-sizing:border-box}
 .lm-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--lp-text2);font-weight:600}
 .lm-pill{background:var(--lp-card);padding:6px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.06);font-variant-numeric:tabular-nums;color:var(--lp-text)}
@@ -1313,6 +1339,154 @@ const HOWTO = {
     why: 'Reframing means finding a fairer, more accurate way to see a situation, then a small step to take. It is one of the main skills taught in CBT.', src: ['nhsRe', 'who'] }
 };
 
+/* ════ PRACTICE ROUND (v70) ════════════════════════════════════════
+   The first time a game is opened it starts with a short practice instead
+   of written steps: a finger shows the move, then the player does it.
+   Nothing is scored, nothing can be lost, Skip is always there and
+   "? How to play" brings it back. English and Malay. */
+const FINGER = '<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M15 6.5a3.6 3.6 0 0 1 7.2 0V19l9.4 2.3c3 .8 4.700 3 4.500 6l-.6 7.200c-.3 4-3.200 6.500-7.200 6.500h-6.500c-2.600 0-4.800-1-6.300-3.100L7.300 27.600c-1.300-1.900-.9-4 .8-5.100 1.600-1 3.500-.7 4.800.8l2.100 2.400z" fill="#FFD9B0" stroke="#7A4A2B" stroke-width="2" stroke-linejoin="round"/></svg>';
+function practice(stage, ui, mode, free, done){
+  const ms = window.LENA_LANG === 'ms', T = (en, my) => ms ? my : en;
+  stage.classList.add('lm-stage');
+  const root = mk('div', 'pr'); root.setAttribute('data-i18n-skip', '');
+  root.innerHTML = '<div class="pr-c"><div><small>' + T('Practice round, no score', 'Pusingan latihan, tiada skor') + '</small><span class="pr-t"></span></div><button type="button" class="pr-skip">' + T('Skip', 'Langkau') + '</button></div><div class="pr-area"></div><div class="pr-f">' + FINGER + '</div>';
+  stage.appendChild(root);
+  const area = root.querySelector('.pr-area'), txt = root.querySelector('.pr-t'), fin = root.querySelector('.pr-f'), timers = new Set(); let alive = true, idle = 0;
+  const later = (f, ms2) => { const t = setTimeout(() => { timers.delete(t); if (alive) f(); }, ms2); timers.add(t); return t; };
+  const say = (t) => { txt.innerHTML = t; ui.say(txt.textContent); };
+  const hide = () => { clearTimeout(idle); fin.style.opacity = '0'; };
+  const put = (el, dx) => { const r = el.getBoundingClientRect(), R = root.getBoundingClientRect(); fin.style.transform = 'translate(' + (r.left - R.left + r.width / 2 - 15 + (dx || 0)) + 'px,' + (r.top - R.top + r.height * (r.height > 90 ? .68 : .52) - 2) + 'px)'; };
+  // the finger walks over, presses, and comes back if nothing happens
+  function show(el, over){
+    if (!alive || !el.isConnected) return;
+    fin.style.opacity = '1'; put(el);
+    later(() => {
+      if (!el.isConnected) return;
+      fin.classList.add('tap'); el.classList.add('pr-glow'); later(() => fin.classList.remove('tap'), 240);
+      if (over && !reduced()) later(() => put(over), 300);
+      if (over) over.classList.add('pr-glow');
+      later(() => { fin.style.opacity = '0'; }, over ? 1700 : 1900);
+      clearTimeout(idle); idle = later(() => show(el, over), 5200);
+    }, reduced() ? 60 : 900);
+  }
+  const clear = (el) => { hide(); (el ? [el] : area.querySelectorAll('.pr-glow')).forEach(x => x.classList.remove('pr-glow')); };
+  const wrong = (b) => { SND.nope(); b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); };
+  function finish(t, keep){
+    clear(); SND.right(); buzz(8); root.querySelector('.pr-skip').hidden = true;
+    say(T('That is how it works.', 'Begitulah caranya.'));
+    if (!keep) area.innerHTML = '';
+    const e = mk('div', 'pr-end lm-in');
+    e.innerHTML = '<div class="lm-fb good"><b>' + T('Nice, that’s it.', 'Bagus, macam tu.') + '</b> ' + t + '</div>';
+    const go = mk('button', 'lm-go', T('Start the game', 'Mula bermain')); go.type = 'button'; go.onclick = () => done(true);
+    e.appendChild(go); area.appendChild(e);
+    later(() => { go.focus({ preventScroll: true }); go.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }); }, 80);
+  }
+  const G = {
+    free(){
+      const cols = ['#9CC9F0', '#A8DDB4', '#C6ACEB', '#F7C58C'];
+      const row = mk('div', 'pr-row'); cols.forEach(c => { const b = mk('button', 'lp-b'); b.type = 'button'; b.style.setProperty('--c', c); b.setAttribute('aria-label', T('Bubble', 'Buih')); row.appendChild(b); });
+      area.appendChild(row); let n = 0;
+      say(T('Press a bubble. <b>Your turn.</b>', 'Tekan satu buih. <b>Giliran awak.</b>'));
+      later(() => show(row.children[1]), 500);
+      row.onclick = (e) => {
+        const b = e.target.closest('.lp-b'); if (!b || b.classList.contains('down')) return;
+        audio(); SND.popit(); buzz(5); b.classList.add('down'); clear();
+        if (++n === 1) later(second, 800);
+      };
+      function second(){
+        row.onclick = null;
+        const w = mk('div', 'pr-row w lm-in'), S = Math.min(56, Math.floor((area.clientWidth - 70) / 5));
+        for (let i = 0; i < 5; i++){ const b = mk('button', 'lp-w'); b.type = 'button'; b.style.setProperty('--s', S + 'px'); b.setAttribute('aria-label', T('Bubble wrap', 'Balut buih')); w.appendChild(b); }
+        area.appendChild(w); let left = 5, down = false;
+        say(T('In bubble wrap, <b>drag across the row</b> to pop them all.', 'Dalam balut buih, <b>seret jari merentas baris</b> untuk pecahkan semua.'));
+        later(() => show(w.firstElementChild, w.lastElementChild), 500);
+        const pop = (b) => { if (!b || b.classList.contains('pop')) return; audio(); SND.wrap(); buzz(4); b.classList.add('pop'); hide(); if (--left === 0) later(() => finish(T('Pop as long as you like. There is nothing to win or lose.', 'Pecahkan selama mana awak suka. Tiada menang atau kalah.'), true), 500); };
+        w.onpointerdown = (e) => { down = true; e.preventDefault(); clear(); pop(e.target.closest('.lp-w')); };
+        w.onpointermove = (e) => { if (!down) return; const el = document.elementFromPoint(e.clientX, e.clientY); pop(el && el.closest && el.closest('.pr-row.w .lp-w')); };
+        w.onpointerup = w.onpointercancel = w.onpointerleave = () => { down = false; };
+        w.onclick = (e) => { if (e.detail === 0) { clear(); pop(e.target.closest('.lp-w')); } };
+      }
+    },
+    thought(){
+      const sky = mk('div', 'pr-sky'); area.appendChild(sky);
+      const D = 136, bub = (t, c) => { const b = mk('button', 'lp-t pr-abs'); b.type = 'button'; b.textContent = t; b.style.setProperty('--d', D + 'px'); b.style.setProperty('--c', c); sky.appendChild(b); return b; };
+      // on press, like the real game, so a moving bubble never slips away
+      const tap = (b, f) => { b.onpointerdown = (e) => { e.preventDefault(); f(); }; b.onclick = (e) => { if (e.detail === 0) f(); }; };
+      const x = () => (sky.clientWidth - D) / 2, at = (b, y) => { b.style.transform = 'translate(' + x() + 'px,' + y + 'px)'; };
+      const a = bub(T('I always mess everything up.', 'Saya selalu rosakkan semua benda.'), 'rgba(195,170,233,.9)');
+      a.style.transition = 'none'; at(a, 90);
+      say(T('This is a <b>thinking trap</b>. Tap it to pop it.', 'Ini <b>perangkap fikiran</b>. Tekan untuk pecahkan.'));
+      later(() => show(a), 500);
+      tap(a, () => {
+        audio(); clear(); SND.right(); buzz(8); a.remove();
+        const l = mk('div', 'lp-label good', T('Overgeneralising', 'Terlalu menyamaratakan')); l.style.left = '50%'; l.style.top = '150px'; sky.appendChild(l);
+        later(second, 1300);
+      });
+      function second(){
+        const b = bub(T('One bad quiz isn’t my whole semester.', 'Satu kuiz teruk bukan seluruh semester saya.'), 'rgba(166,219,179,.95)');
+        b.style.transition = 'none'; at(b, sky.clientHeight - 20); void b.offsetWidth; b.style.transition = '';
+        say(T('This one is <b>fair</b>. Do not tap it. Let it float away.', 'Yang ini <b>adil</b>. Jangan tekan. Biar ia terapung pergi.'));
+        if (reduced()) { b.style.transition = 'none'; at(b, 90); } else later(() => at(b, -D - 10), 60);
+        tap(b, () => { audio(); SND.nope(); say(T('Nearly. Fair thoughts can float away on their own.', 'Hampir. Fikiran yang adil boleh terapung pergi sendiri.')); });
+        later(() => { b.remove(); finish(T('Pop the traps and let the fair ones go. In the game you have three lives.', 'Pecahkan perangkap dan lepaskan yang adil. Dalam permainan, awak ada tiga nyawa.')); }, 4800);
+      }
+    },
+    words(){
+      const sets = [[T('I [always] get picked last.', 'Saya [selalu] dipilih terakhir.'), T('Tap the word that turns one bad moment into a rule: <b>always</b>.', 'Tekan perkataan yang jadikan satu saat teruk sebagai peraturan: <b>selalu</b>.')],
+        [T('[Nobody] wants me on the team.', '[Semua] orang tak nak saya dalam pasukan.'), T('Now <b>you find it</b>. Which word goes too far?', 'Sekarang <b>awak cari</b>. Perkataan mana yang melampau?')]];
+      let i = 0;
+      (function next(){
+        area.innerHTML = ''; const card = mk('div', 'lm-card lm-in'), sent = mk('div', 'lm-sent'); let key = null, miss = 0;
+        parseHunt(sets[i][0]).forEach(t => { const b = mk('button', 'lm-w'); b.type = 'button'; b.textContent = t.t; if (t.k) key = b;
+          b.onclick = () => { audio(); if (key.classList.contains('found')) return;
+            if (!t.k) { wrong(b); if (++miss >= 2 || i === 0) show(key); return; }
+            clear(); b.classList.add('found'); SND.right();
+            i++; if (i < sets.length) { say(T('Yes. That word goes too far.', 'Ya. Perkataan itu melampau.')); later(next, 1200); } else later(() => finish(T('Small words like these are how a thinking trap gives itself away.', 'Perkataan kecil begini mendedahkan perangkap fikiran.'), true), 700); };
+          sent.appendChild(b); });
+        card.appendChild(sent); area.appendChild(card); say(sets[i][1]);
+        if (i === 0) later(() => show(key), 600);
+      })();
+    },
+    court(){
+      const facts = [[T('Her friend laughed at her joke at lunch today.', 'Kawannya ketawa dengan lawaknya masa rehat tadi.'), 'a', T('Does this fact back up her thought? A friend laughing <b>goes against</b> it. Tap that.', 'Adakah fakta ini menyokong fikirannya? Kawan yang ketawa <b>menentangnya</b>. Tekan yang itu.')],
+        [T('She feels boring today.', 'Dia rasa membosankan hari ini.'), 'n', T('Now you try. Did this <b>happen</b>, or is it something she <b>feels</b>?', 'Sekarang awak cuba. Adakah ini <b>berlaku</b>, atau sesuatu yang dia <b>rasa</b>?')]];
+      const names = { f: T('Backs it up', 'Menyokong'), a: T('Goes against it', 'Menentang'), n: T('Just a feeling', 'Cuma perasaan') };
+      let i = 0;
+      (function next(){
+        area.innerHTML = '<div class="lm-who"><div class="lm-av" style="--c:#E28FA8" aria-hidden="true">H</div><div class="lm-thought"><small>' + T('Hana thinks', 'Hana fikir') + '</small>' + T('"Everyone in class thinks I’m boring."', '"Semua orang dalam kelas fikir saya membosankan."') + '</div></div><div class="lm-card lm-ev lm-in">' + facts[i][0] + '</div>';
+        const bins = mk('div', 'lm-bins'); let key = null, miss = 0;
+        BINS.forEach(([k, ic]) => { const b = mk('button', 'lm-bin', '<span class="ic" aria-hidden="true">' + ic + '</span>' + names[k]); b.type = 'button'; if (k === facts[i][1]) key = b;
+          b.onclick = () => { audio(); if (key.classList.contains('pick')) return;
+            if (b !== key) { wrong(b); if (i === 0 || ++miss >= 2) show(key); else say(T('Not quite. Can a camera see it, or is it inside her?', 'Belum tepat. Boleh kamera nampak, atau ia dalam diri dia?')); return; }
+            clear(); b.classList.add('pick'); SND.right();
+            i++; if (i < facts.length) { say(T('Yes. One real fact that does not fit the thought.', 'Ya. Satu fakta sebenar yang tak sepadan dengan fikiran itu.')); later(next, 1500); } else later(() => finish(T('A feeling is real, but it is not proof. Sort the facts, then pick the fairer thought.', 'Perasaan itu benar, tapi bukan bukti. Susun fakta, kemudian pilih fikiran yang lebih adil.'), true), 700); };
+          bins.appendChild(b); });
+        area.appendChild(bins); say(facts[i][2]);
+        if (i === 0) later(() => show(key), 900);
+      })();
+    },
+    reframe(){
+      const st = [{ q: T('First, tap the word that makes it a trap.', 'Mula-mula, tekan perkataan yang jadikan ia perangkap.'), w: T('I [always] mess up.', 'Saya [selalu] buat silap.') },
+        { q: T('Next, pick what is <b>actually true</b>.', 'Kemudian, pilih apa yang <b>sebenarnya benar</b>.'), o: [T('I made one mistake today.', 'Saya buat satu kesilapan hari ini.'), T('I ruin everything.', 'Saya rosakkan semuanya.')] },
+        { q: T('Last, pick something you <b>can do</b>.', 'Akhir sekali, pilih sesuatu yang <b>boleh dibuat</b>.'), o: [T('I can fix it tomorrow.', 'Saya boleh betulkannya esok.'), T('I should give up.', 'Saya patut mengalah.')] }];
+      const got = [T('What’s true', 'Apa yang benar'), T('What I can do', 'Apa yang boleh dibuat')].map(l => ({ l, v: '' })); let i = 0;
+      (function next(){
+        area.innerHTML = '<div class="lm-who"><div class="lm-av" style="--c:#E3A04F" aria-hidden="true">!</div><div class="lm-thought"><small>' + T('Thinking trap', 'Perangkap fikiran') + '</small>"' + T('I always mess up.', 'Saya selalu buat silap.') + '"</div></div>' +
+          (i ? '<div class="lm-slots">' + got.map((g, n) => '<div class="lm-slot' + (g.v ? ' f' : n === i - 1 ? ' now' : '') + '"><small>' + g.l + '</small>' + (g.v || '&nbsp;') + '</div>').join('') + '</div>' : '');
+        const c = st[i], box = mk('div', c.w ? 'lm-words' : 'lm-slots'); let key = null;
+        const ok = (b) => { clear(); SND.right(); b.classList.add(c.w ? 'found' : 'good'); if (i) got[i - 1].v = c.o[0]; i++; later(i < st.length ? next : () => { area.querySelectorAll('.lm-slot').forEach((s, n) => { s.className = 'lm-slot f'; s.lastChild.textContent = got[n].v; }); box.remove(); finish(T('A harsh thought became a fairer one with a next step.', 'Fikiran yang keras jadi lebih adil dengan langkah seterusnya.'), true); }, 850); };
+        if (c.w) parseHunt(c.w).forEach(t => { const b = mk('button', 'lm-w'); b.type = 'button'; b.textContent = t.t; if (t.k) key = b; b.onclick = () => { audio(); if (key.classList.contains('found')) return; t.k ? ok(b) : (wrong(b), show(key)); }; box.appendChild(b); });
+        else c.o.forEach((t, n) => { const b = mk('button', 'lm-opt'); b.type = 'button'; b.textContent = t; if (!n) key = b; b.onclick = () => { audio(); if (key.classList.contains('good')) return; n ? (SND.nope(), b.classList.add('warn'), show(key)) : ok(b); }; n ? box.appendChild(b) : box.prepend(b); });
+        area.appendChild(box); say(c.q);
+        later(() => show(key), i ? 1600 : 700);
+      })();
+    }
+  };
+  root.querySelector('.pr-skip').onclick = () => done(false);
+  G[mode]();
+  return () => { alive = false; clearTimeout(idle); timers.forEach(clearTimeout); timers.clear(); };
+}
+
 /* ════ shell ═══════════════════════════════════════════════════════ */
 // What each section is, in one or two short sentences.
 function introFor(mode, free, level, hstyle){
@@ -1352,24 +1526,26 @@ function mount(root, opts){
     '<button type="button" class="lp-tab" data-h="relaxed">Relaxed</button><button type="button" class="lp-tab" data-h="timed">1 minute</button></div>' +
     '<div class="lp-row2 lp-snd" role="group" aria-label="Pop sound"><span class="lp-lbl">Sound</span>' +
     Object.keys(WRAP_SOUNDS).map(k => '<button type="button" class="lp-tab" data-s="' + k + '">' + WRAP_SOUNDS[k].name + '</button>').join('') + '</div>' +
-    '<div class="lp-intro"><span class="ic" aria-hidden="true"></span><div><h4></h4><p class="lp-what"></p><p class="lp-aim"></p></div><button type="button" class="lp-how" aria-expanded="false">? How to play</button></div>' +
+    '<div class="lp-intro"><span class="ic" aria-hidden="true"></span><div><h4></h4><p class="lp-what"></p></div><div class="lp-acts"><button type="button" class="lp-how lp-tut">? How to play</button><button type="button" class="lp-how lp-why" aria-expanded="false">Why this helps</button></div></div>' +
     '<div class="lp-hw" hidden></div>' +
     '<div class="lp-stage"></div><div class="lp-msg" aria-hidden="true"></div><div class="lp-live" aria-live="polite"></div>';
   const intro = root.querySelector('.lp-intro'), msg = root.querySelector('.lp-msg'), live = root.querySelector('.lp-live');
   const sub = root.querySelector('.lp-sub'), lvl = root.querySelector('.lp-level'), hunt = root.querySelector('.lp-hunt'), snd = root.querySelector('.lp-snd'), mute = root.querySelector('.lp-mute');
   const ui = { say(t){ msg.textContent = t; live.textContent = t; } };
-  const hw = root.querySelector('.lp-hw'), howBtn = root.querySelector('.lp-how');
-  function showHow(open){
+  const hw = root.querySelector('.lp-hw'), whyBtn = root.querySelector('.lp-why');
+  // Why this helps: the aim, the reason and the sources, only when asked for.
+  function showWhy(open){
     const h = HOWTO[mode];
-    hw.hidden = !open; howBtn.setAttribute('aria-expanded', String(open));
+    hw.hidden = !open; whyBtn.setAttribute('aria-expanded', String(open));
     if (!open) return;
-    hw.innerHTML = '<h5>How to play ' + intro.querySelector('h4').textContent + '</h5><ol>' + h.steps.map(t => '<li>' + t + '</li>').join('') + '</ol>' +
-      '<p class="lp-hw-why"><b>Why it helps:</b> ' + h.why + '</p>' +
+    hw.innerHTML = '<h5>Why ' + intro.querySelector('h4').textContent + ' helps</h5><p class="lp-hw-why">' + AIM[mode] + '</p><p class="lp-hw-why">' + h.why + '</p>' +
       (h.src.length ? '<p class="lp-hw-src">Based on: ' + h.src.map(k => '<a href="' + SRCS[k][1] + '" target="_blank" rel="noopener">' + SRCS[k][0] + '</a>').join('; ') + '</p>' : '') +
-      '<button type="button" class="lp-hw-ok">Got it</button>';
-    hw.querySelector('.lp-hw-ok').onclick = () => { store('lena_pop_how_' + mode, '1'); showHow(false); howBtn.focus(); };
+      '<details class="lp-hw-st"><summary>Read the steps instead</summary><ol>' + h.steps.map(t => '<li>' + t + '</li>').join('') + '</ol></details>' +
+      '<button type="button" class="lp-hw-ok">Close</button>';
+    hw.querySelector('.lp-hw-ok').onclick = () => { showWhy(false); whyBtn.focus(); };
   }
-  howBtn.onclick = () => { const open = hw.hidden; if (!open) store('lena_pop_how_' + mode, '1'); showHow(open); };
+  whyBtn.onclick = () => showWhy(hw.hidden);
+  root.querySelector('.lp-tut').onclick = () => { showWhy(false); start(true); };
   let stage = root.querySelector('.lp-stage');
   let mode = 'free', free = 'popit', level = 'easy', hstyle = 'relaxed', stop = null;
   const MODES = ['free', 'thought', 'words', 'court', 'reframe'];
@@ -1378,7 +1554,8 @@ function mount(root, opts){
   if (opts.mode && MODES.includes(opts.mode)) mode = opts.mode;
   function paintMute(){ mute.textContent = muted ? '\uD83D\uDD07' : '\uD83D\uDD0A'; mute.setAttribute('aria-label', muted ? 'Sound off. Turn sound on.' : 'Sound on. Turn sound off.'); }
   function mark(sel, attr, val){ root.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', String(b.dataset[attr] === val))); }
-  function start(){
+  function start(learn){
+    learn = learn === true || store('lena_pop_tut_' + mode) !== '1';
     // a fresh stage each time, so no listeners from the last mode linger
     if (stop) stop();
     const fresh = document.createElement('div'); fresh.className = 'lp-stage';
@@ -1387,14 +1564,20 @@ function mount(root, opts){
     sub.hidden = mode !== 'free'; lvl.hidden = !(mode === 'free' && free === 'popit'); snd.hidden = !(mode === 'free' && free === 'wrap'); hunt.hidden = mode !== 'words';
     // the thinking games show feedback inside the card, so the line under
     // the stage would only repeat it. Screen readers still hear it.
-    msg.hidden = ['words', 'court', 'reframe'].includes(mode);
+    msg.hidden = learn || ['words', 'court', 'reframe'].includes(mode);
     const [tint, icon, title, text] = introFor(mode, free, level, hstyle);
     intro.style.setProperty('--tint', tint);
     intro.querySelector('.ic').textContent = icon; intro.querySelector('h4').textContent = title; intro.querySelector('.lp-what').innerHTML = text;
-    intro.querySelector('.lp-aim').innerHTML = AIM[mode];
-    // How to play opens by itself the first time each game is picked
-    showHow(store('lena_pop_how_' + mode) !== '1');
+    intro.querySelector('.lp-what').hidden = learn;
+    showWhy(false);
     intro.classList.remove('in'); void intro.offsetWidth; intro.classList.add('in');
+    if (learn) {
+      // the picks below are for the real game
+      [sub, lvl, snd, hunt].forEach(x => { x.hidden = true; });
+      stop = practice(stage, ui, mode, free, () => { store('lena_pop_tut_' + mode, '1'); start(); });
+      setTimeout(() => { if (stage.isConnected) intro.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); }, 60);
+      return;
+    }
     stop = mode === 'thought' ? thoughts(stage, ui) : mode === 'words' ? wordHunt(stage, ui, hstyle) : mode === 'court' ? court(stage, ui) : mode === 'reframe' ? reframe(stage, ui) : free === 'soap' ? soapMode(stage, ui) : free === 'wrap' ? wrapMode(stage, ui) : popit(stage, ui, level);
     try { localStorage.setItem('lena_pop_mode', JSON.stringify({ m: mode, f: free, l: level, h: hstyle })); } catch (e) {}
   }

@@ -946,9 +946,6 @@ button:active:not(:disabled),[role="button"]:active,[role="switch"]:active,.scp:
 .ml-tags+.ml-grp{margin-top:16px}
 .ml-fhint{font-size:11.5px;color:var(--muted);margin:-4px 0 10px;line-height:1.5}
 .ml-fhint:empty{display:none}
-.ml-tag[aria-disabled="true"]{opacity:.38;cursor:not-allowed;filter:grayscale(.6)}
-.ml-tag[aria-disabled="true"]:hover{transform:none}
-.qm-tag:disabled{opacity:.38;cursor:not-allowed}
 /* v58: time wheels */
 .tw-src{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden}
 .sl-time,.time-box{position:relative}
@@ -1996,6 +1993,99 @@ button.tb-avatar:focus-visible{outline:3px solid var(--primary);outline-offset:3
 @keyframes ndPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--tone) 45%,transparent)}70%{box-shadow:0 0 0 12px color-mix(in srgb,var(--tone) 0%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
 @media (max-width:640px){#needs-screen .nd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#needs-screen .nd-card{min-height:168px;padding:16px 13px 13px}#needs-screen h1{font-size:24px}#needs-screen .fc-sub{display:none}#needs-screen .nd-ic{width:44px;height:44px;border-radius:13px;margin-bottom:10px}#needs-screen .nd-ic .ic{width:22px;height:22px}#needs-screen .fc-title{font-size:15px}#needs-screen .nd-badge{top:10px;right:10px;font-size:9.5px;padding:3px 7px}#needs-screen .nd-arrow{width:26px;height:26px;right:10px}}
 @media (prefers-reduced-motion:reduce){#needs-screen *{animation:none!important;transition:none!important}}
+/* v70: NH Edu-Health round 2. Red flags, grouped helplines, sound guide,
+   question chips, verse player, points. */
+.rf{border:1.5px solid rgba(224,92,110,.45);background:color-mix(in srgb,#E05C6E 9%,var(--card));border-radius:var(--r);padding:14px 16px;margin:0 0 16px;text-align:left}
+.rf h3{margin:0 0 8px;font-size:15px;font-weight:800;color:var(--red-t);display:flex;gap:8px;align-items:center;line-height:1.35}
+.rf h3 .ic{width:19px;height:19px;flex:none}
+.rf ul{margin:0 0 12px;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.rf li{display:flex;gap:9px;font-size:13.5px;line-height:1.5;color:var(--text)}
+.rf li:before{content:"";flex:0 0 7px;height:7px;border-radius:50%;background:var(--red);margin-top:7px}
+.rf-do{display:flex;gap:8px}
+.rf-do a{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;text-align:center;text-decoration:none;padding:12px 8px;border-radius:12px;font-weight:800;font-size:14px;line-height:1.2}
+.rf-999{background:#C62839;color:#fff}
+.rf-bf{background:var(--card);color:var(--red-t);border:1.5px solid rgba(224,92,110,.45)}
+.rf-do a:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.rf p{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--text2)}
+.hg{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text2);margin:18px 0 8px;display:flex;align-items:center;gap:9px}
+.hg:after{content:"";flex:1;height:1px;background:var(--border2)}
+.hg.em{color:var(--red-t)}
+.sline-nh .slhrs{font-size:12px;color:var(--muted);line-height:1.45}
+#needs-screen .nd-now{grid-column:1/-1;display:flex;align-items:center;gap:13px;text-align:left;border:none;cursor:pointer;background:linear-gradient(135deg,#D0465A,#B3202F);color:#fff;border-radius:18px;padding:13px 16px;font-family:var(--ff-b);box-shadow:0 8px 22px rgba(179,32,47,.28);animation:ndIn .5s both;transition:transform .2s}
+#needs-screen .nd-now:hover{transform:translateY(-2px)}
+#needs-screen .nd-now:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+#needs-screen .nd-now .nd-ic{background:rgba(255,255,255,.2)!important;color:#fff!important;box-shadow:none}
+#needs-screen .nd-now .nd-ic .ic{color:#fff}
+#needs-screen .nd-now b{display:block;font-size:16px;line-height:1.3}
+#needs-screen .nd-now small{display:block;font-size:12.5px;line-height:1.4;color:#fff}
+#needs-screen .nd-now>.ic{margin-left:auto;width:20px;height:20px;flex:none}
+.fc-rose{background:linear-gradient(145deg,#F9E0EA,#F1CADB);--tone:#9C3D66}
+[data-theme=dark] .fc-rose{background:var(--bg4);--tone:#F2A6C6}
+@media (prefers-reduced-motion:reduce){#needs-screen .nd-now{animation:none;transition:none}}
+/* sound guide: off, chime, voice or music */
+.sg{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%}
+.sg-row{display:flex;gap:3px;padding:4px;border-radius:999px;background:var(--bg3);border:1px solid var(--border);max-width:100%}
+.sg-row button{border:none;background:none;padding:8px 12px;border-radius:999px;font-family:var(--ff-b);font-size:12.5px;font-weight:700;color:var(--text2);cursor:pointer;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.sg-row button .ic{width:15px;height:15px}
+.sg-row button[aria-pressed=true]{background:var(--card);color:var(--primary-t);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.sg-row button:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+.sg-t{font-size:12px;color:var(--muted);text-align:center;line-height:1.5;min-height:18px}
+@media (max-width:360px){.sg-row button{padding:8px 9px;font-size:12px}}
+/* mood: other feelings stay open */
+.ml-other{grid-column:1/-1;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:8px 0 0;display:flex;gap:9px;align-items:center}
+.ml-other:after{content:"";flex:1;height:1px;background:var(--border)}
+.ml-tag.fit:not(.act){border-color:rgba(43,184,154,.6)!important}
+.qm-other{flex-basis:100%;width:100%;font-size:11.5px;font-weight:700;color:var(--muted);margin:4px 0 -2px;text-align:left}
+/* chat: ready questions */
+.faq{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 0;background:var(--nav);border-top:1px solid var(--border);scrollbar-width:none;flex-shrink:0}
+.faq::-webkit-scrollbar{display:none}
+.faq:after{content:"";flex:0 0 18px}
+.faq button{flex:0 0 auto;border:1.5px solid var(--border2);background:var(--card);color:var(--text);border-radius:999px;padding:9px 14px;font-family:var(--ff-b);font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.faq button .ic{width:15px;height:15px;color:var(--primary-t)}
+.faq button:focus-visible{outline:2px solid var(--primary);outline-offset:-3px}
+.faq+div{border-top:none!important}
+.faq-tag{display:inline-block;font-size:11px;font-weight:800;color:var(--primary-t);background:rgba(43,184,154,.13);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+@media (max-height:560px){.faq{display:none}}
+/* listen to a verse */
+.vp{display:flex;align-items:center;gap:13px;background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:11px 14px;margin:4px 0 14px}
+.vp-b{width:46px;height:46px;border-radius:50%;border:none;background:var(--fill);color:var(--on-fill);display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
+.vp-b .ic{width:20px;height:20px}
+.vp-b:focus-visible,.vp-r:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.vp-m{flex:1;min-width:0}
+.vp-m b{display:block;font-size:13.5px;color:var(--text)}
+.vp-m span{font-size:12px;color:var(--muted);line-height:1.4;display:block}
+.vp-bar{height:5px;border-radius:3px;background:var(--border2);margin-top:7px;overflow:hidden}
+.vp-bar i{display:block;height:100%;width:0;background:var(--primary);border-radius:3px}
+.vp-r{flex:none;font-family:var(--ff-b);font-size:12px;font-weight:700;color:var(--text2);border:1.5px solid var(--border2);border-radius:999px;padding:8px 12px;background:var(--card);cursor:pointer}
+.vp-r[aria-pressed=true]{color:var(--primary-t);border-color:var(--primary);background:rgba(43,184,154,.12)}
+.vp-c{font-size:11.5px;color:var(--muted);line-height:1.5;margin:-8px 0 14px}
+/* points and badges */
+.pts{margin-bottom:20px;padding:18px 20px}
+.pts-top{display:flex;align-items:baseline;gap:8px}
+.pts-n{font-family:var(--ff-d);font-size:36px;color:var(--primary-t);line-height:1}
+.pts-l{font-size:12.5px;color:var(--muted);line-height:1.4;padding-bottom:2px}
+.pts-lv{margin-left:auto;text-align:right;font-size:13px;color:var(--text);font-weight:700;line-height:1.4}
+.pts-lv small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.pts-bar{height:8px;border-radius:4px;background:var(--bg3);margin:13px 0 0;overflow:hidden}
+.pts-bar i{display:block;height:100%;background:var(--primary);border-radius:4px;transition:width .5s}
+.pts-bd{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;margin-top:16px}
+@media (min-width:900px){.pts-bd{grid-template-columns:repeat(8,1fr)}}
+.bdg{text-align:center;font-size:11.5px;font-weight:600;color:var(--text2);line-height:1.35}
+.bdg i{width:48px;height:48px;margin:0 auto 6px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFE9B8,#F6C56A);color:#7A4E07;font-style:normal}
+.bdg i .ic{width:23px;height:23px;color:#7A4E07}
+.bdg.off i{background:var(--bg3)}.bdg.off i .ic{color:var(--muted);opacity:.65}
+.bdg.off{color:var(--muted)}
+.pts-how{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.55}
+.pts:not(.all) .bdg.x{display:none}
+@media (min-width:900px){.pts:not(.all) .bdg.x{display:block}.pts-all{display:none}}
+.pts-all{border:none;background:none;padding:8px 0 0;font-family:var(--ff-b);font-size:12.5px;font-weight:700;color:var(--primary-t);cursor:pointer}
+.pts-pop{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translate(-50%,-14px);z-index:9998;background:var(--card);color:var(--text);border:1.5px solid var(--primary);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.16);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.pts-pop .ic{width:17px;height:17px;color:var(--primary-t)}
+.pts-pop.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.pts-pop,.pts-bar i{transition:none}}
+#page-indicator{white-space:nowrap}
+#pg-prev-btn,#pg-next-btn{white-space:nowrap}
+@media (max-width:420px){#res-read-panel>div:first-child{padding-left:18px!important;padding-right:18px!important}}
 </style>
 </head>
 <body>
@@ -2376,13 +2466,16 @@ return {
 <div class="msheet">
 <button class="mcls" aria-label="Close" onclick="closeSOS()">✕</button>
 <div style="font-family:var(--ff-d);font-size:22px;color:#E05C6E;margin-bottom:4px">🆘 Crisis Support</div>
-<div style="font-size:13px;color:var(--muted);margin-bottom:20px">You are not alone. Help is available right now.</div>
-<div class="sline"><div class="slico">📞</div><div style="flex:1"><div class="slname">Befrienders Malaysia</div><div class="slnum">03-7627 2929</div><div class="slhrs mchips"><span class="mchip q">Emotional support</span><span class="mchip g">24/7</span></div></div><a class="scall" href="tel:+60376272929">Call</a></div>
+<div style="font-size:13px;color:var(--muted);margin-bottom:14px">You are not alone. Help is available right now.</div>
+<div class="rf" role="note"><h3><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-warning"/></svg><span>Get help now if you:</span></h3><ul><li><span>Feel you might hurt yourself or someone else, for example an urge to crash the car</span></li><li><span>Hear or see things other people don't</span></li><li><span>Feel you can't keep yourself safe</span></li></ul><div class="rf-do"><a class="rf-999" href="tel:999">Call 999</a><a class="rf-bf" href="tel:+60376272929">Befrienders 24/7</a></div><p>Or go to the nearest hospital emergency department.</p></div>
+<div class="hg em">Emergency, any time</div>
 <div class="sline"><div class="slico">🏥</div><div style="flex:1"><div class="slname">Emergency Services</div><div class="slnum">999</div></div><a class="scall" href="tel:999">Call</a></div>
+<div class="sline"><div class="slico">📞</div><div style="flex:1"><div class="slname">Befrienders Malaysia</div><div class="slnum">03-7627 2929</div><div class="slhrs mchips"><span class="mchip q">Emotional support</span><span class="mchip g">24/7</span></div></div><a class="scall" href="tel:+60376272929">Call</a></div>
+<div class="hg">Other helplines</div>
 <div class="sline"><div class="slico">💙</div><div style="flex:1"><div class="slname">Talian HEAL (Ministry of Health)</div><div class="slnum">15555</div><div class="slhrs mchips"><span class="mchip q">Mental health crisis line</span><span class="mchip t">8am–12am</span></div></div><a class="scall" href="tel:15555">Call</a></div>
 <div class="sline"><div class="slico">🌙</div><div style="flex:1"><div class="slname">Talian Kasih</div><div class="slnum">15999</div><div class="slhrs mchips"><span class="mchip q">Ministry of Women</span><span class="mchip g">24/7</span></div></div><a class="scall" href="tel:15999">Call</a></div>
-<div class="sline" id="sos-chat-row"><div class="slico">💬</div><div style="flex:1"><div class="slname">Talk to LENA AI</div><div class="slnum">Available now</div></div><button class="scall" onclick="closeSOS();go('chat')">Open</button></div>
-<div style="margin-top:14px;padding:12px 14px;background:rgba(224,92,110,.08);border-radius:var(--r);font-size:12px;color:#c62828;line-height:1.7">If you are in immediate danger, call 999 or go to your nearest hospital emergency department immediately.</div>
+<div class="hg">Appointment, not for emergencies</div>
+<div class="sline sline-nh"><div class="slico">🩺</div><div style="flex:1"><div class="slname">NH Edu-Health Centre</div><div class="slhrs">Psychiatrist and clinical psychologist, by booking</div></div><a class="scall" href="https://nheduhealth.com.my/" target="_blank" rel="noopener">Website ↗</a></div>
 </div>
 </div>
 <!-- ══ MOOD MODAL ═══════════════════════════════════════════════════ -->
@@ -2425,7 +2518,7 @@ return {
 <button id="pg-next-btn" onclick="nextPage()" style="padding:6px 14px;border-radius:20px;border:none;background:var(--fill);font-family:var(--ff-b);font-size:12px;font-weight:700;cursor:pointer;color:var(--on-fill)">Next →</button>
 </div>
 </div>
-<div id="read-content-area" tabindex="0" role="region" aria-label="Article page" style="padding:28px;max-height:min(62vh,560px);overflow-y:auto">
+<div id="read-content-area" tabindex="0" role="region" aria-label="Article page" style="padding:20px clamp(16px,5vw,28px);max-height:min(62vh,560px);overflow-y:auto">
 <!-- Pages injected by JS -->
 </div>
 <!-- Page dots -->
@@ -2728,7 +2821,7 @@ return {
 <div class="nav-link isl-only" id="nl-islamic" onclick="go('islamic')"><span class="ni"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-mosque"/></svg></span><span class="nl-t">Kerohanian</span></div>
 <div class="nav-section">Help &amp; Learn</div>
 <div class="nav-link" id="nl-crisis" onclick="go('crisis')"><span class="ni"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-phone-call"/></svg></span><span class="nl-t">Crisis Help</span></div>
-<div class="nav-link" id="nl-edu" onclick="go('edu')"><span class="ni"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-books"/></svg></span><span class="nl-t">Resources</span></div>
+<div class="nav-link" id="nl-edu" onclick="go('edu')"><span class="ni"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-books"/></svg></span><span class="nl-t">Understand your mind</span></div>
 <div class="nav-section">About</div>
 <div class="nav-link" id="nl-about" onclick="go('about')"><span class="ni"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-info"/></svg></span><span class="nl-t">About LENA</span></div>
 <div class="nav-link" id="nl-team" onclick="go('team')"><span class="ni"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-plant"/></svg></span><span class="nl-t">LENA's Team</span></div>
@@ -2793,6 +2886,7 @@ return {
 </div>
 </div>
 </div>
+<div class="card pts fu fu1" id="pts-card" role="region" aria-label="Points and badges" style="display:none"></div>
 <!-- Greeting + mood -->
 <div class="grid2" style="margin-bottom:20px">
 <div class="fu fu1" style="background:linear-gradient(135deg,rgba(43,184,154,.12),rgba(244,164,56,.07));border:1px solid var(--border2);border-radius:var(--r2);padding:22px">
@@ -2842,7 +2936,7 @@ return {
 <div class="feat-card fc-lav" onclick="go('mood')"><div class="fc-emoji"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-chart-line-up"/></svg></div><div class="fc-title">Mood Tracker</div><div class="fc-sub">Daily check-ins</div></div>
 <div class="feat-card fc-blue" onclick="go('sleep')"><div class="fc-emoji"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-moon-stars"/></svg></div><div class="fc-title">Sleep Tracker</div><div class="fc-sub">Sleep quality &amp; goals</div></div>
 <div class="feat-card fc-gold" onclick="go('cbt')"><div class="fc-emoji"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-brain"/></svg></div><div class="fc-title">Guided Tools</div><div class="fc-sub">Grounding · movement · calm</div></div>
-<div class="feat-card fc-grn" onclick="go('edu')"><div class="fc-emoji"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-books"/></svg></div><div class="fc-title">Resources</div><div class="fc-sub">Psychoeducation</div></div>
+<div class="feat-card fc-grn" onclick="go('edu')"><div class="fc-emoji"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-books"/></svg></div><div class="fc-title">Understand your mind</div><div class="fc-sub">Short reads with pictures</div></div>
 <div class="feat-card fc-red" onclick="go('breathe')"><div class="fc-emoji"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-wind"/></svg></div><div class="fc-title">Breathe</div><div class="fc-sub">4-7-8 · Box · More</div></div>
 <div class="feat-card fc-gold" onclick="go('journal')"><div class="fc-emoji"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-notebook"/></svg></div><div class="fc-title">Journal</div><div class="fc-sub">Reflect &amp; record</div></div>
 <div class="feat-card fc-teal isl-only" onclick="go('islamic')"><div class="fc-emoji"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-mosque"/></svg></div><div class="fc-title">Kerohanian</div><div class="fc-sub">Faith-based support</div></div>
@@ -2866,7 +2960,7 @@ return {
 </div>
 <div>
 <div class="shd" style="margin-top:0"><h2>Daily Discovery</h2></div>
-<div class="res-card" onclick="openResModal('Breathing Controls Emotions','How breath regulates your nervous system · 4 min','🫁','Psychoeducation')" style="margin-bottom:12px">
+<div class="res-card" onclick="openResModal('Breathing Controls Emotions','How breath regulates your nervous system · 4 min','🫁','Understand your mind')" style="margin-bottom:12px">
 <div class="res-ico" style="background:rgba(43,184,154,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-wind"/></svg></div>
 <div style="flex:1;min-width:0"><div class="res-title">Breathing controls your emotions</div><div class="res-sub mchips"><span class="mchip q">Evidence-based</span><span class="mchip t">4 min read</span></div></div>
 <span class="res-go" aria-hidden="true"><svg class="ic" focusable="false"><use href="#ph-book-open-text"/></svg></span>
@@ -3209,7 +3303,8 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 <div id="gt-body">
 <div id="gt-fig" class="gf-wrap" style="display:none"></div>
 <div id="gt-step" style="font-family:var(--ff-d);font-size:22px;color:var(--text);line-height:1.5;margin-bottom:12px"></div>
-<div id="gt-hint" style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:26px"></div>
+<div id="gt-hint" style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:20px"></div>
+<div style="margin-bottom:20px"><div class="sg"><div class="sg-row" role="group" aria-label="Sound guide"><button type="button" data-g="off" aria-pressed="true" onclick="sgSet('off')">Off</button><button type="button" data-g="chime" aria-pressed="false" onclick="sgSet('chime')"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-bell"/></svg><span>Chime</span></button><button type="button" data-g="voice" aria-pressed="false" onclick="sgSet('voice')"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-chat-teardrop-text"/></svg><span>Voice</span></button><button type="button" data-g="music" aria-pressed="false" onclick="sgSet('music')"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-music-notes"/></svg><span>Music</span></button></div><div class="sg-t"></div></div></div>
 <div style="display:flex;gap:10px">
 <button class="btn-g" id="gt-back" onclick="gtPrev()" style="padding:12px 20px;display:none">&#8592; Back</button>
 <button class="btn-p" id="gt-next" onclick="gtNext()" style="flex:1;padding:12px">Next &#8594;</button>
@@ -3269,7 +3364,7 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 <p style="font-size:12px;color:var(--muted)">The sunset loading scene uses photos by Pietro De Grandi and Margo Evardson on Unsplash.</p>
 <div class="about-acts"><button class="btn-g" onclick="go('team')" style="padding:10px 18px;font-size:13px">Meet the team</button></div>
 </div>
-<div class="about-ver">LENA v1.0 · build 69 · IIUM KICT</div>
+<div class="about-ver">LENA v1.0 · build 70 · IIUM KICT</div>
 </div>
 <div class="sp"></div>
 </div>
@@ -3290,7 +3385,7 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 <div id="hold-live" class="sr-only" aria-live="polite"></div>
 <div id="bdesc-t" style="font-size:14px;color:var(--text2);text-align:center;width:100%;max-width:420px;line-height:1.7;text-wrap:balance"><strong>Breathe in</strong> for 4 → Hold 7 → <strong>Breathe out</strong> for 8.<br/>Click the orb to begin.</div>
 <button id="bbtn" onclick="toggleBreath()" style="padding:14px 42px;border-radius:30px;border:none;background:linear-gradient(135deg,var(--fill),var(--fill2));color:var(--on-fill);font-family:var(--ff-b);font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px var(--shadow);transition:all .2s">▶ Begin</button>
-<button id="bchime" class="bchime" type="button" onclick="toggleChime()" aria-pressed="false" aria-label="Soft chime at each breath"><span class="bchime-i" aria-hidden="true">🔔</span><span id="bchime-t">Chime off</span></button>
+<div class="sg"><div class="sg-row" role="group" aria-label="Sound guide"><button type="button" data-g="off" aria-pressed="true" onclick="sgSet('off')">Off</button><button type="button" data-g="chime" aria-pressed="false" onclick="sgSet('chime')"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-bell"/></svg><span>Chime</span></button><button type="button" data-g="voice" aria-pressed="false" onclick="sgSet('voice')"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-chat-teardrop-text"/></svg><span>Voice</span></button><button type="button" data-g="music" aria-pressed="false" onclick="sgSet('music')"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-music-notes"/></svg><span>Music</span></button></div><div class="sg-t"></div></div>
 </div>
 <div>
 <div class="card" style="margin-bottom:14px">
@@ -3363,18 +3458,18 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 <div class="aref">Surah Ar-Ra'd (13:28)</div>
 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px">
 <button class="btn-p" onclick="openResModal('Quranic Reflection','Surah Ar-Ra\'d 13:28 · Tafsir · 5 min','📖','Islamic')" style="padding:10px 20px;font-size:13px">📖 Read tafsir</button>
-<button class="btn-g" onclick="openResModal('Quran &amp; Healing','How the Quran calms the mind, an Islamic perspective','📖','Islamic Psychoeducation')" style="padding:10px 20px;font-size:13px">📖 Quran &amp; Healing</button>
+<button class="btn-g" onclick="openResModal('Quran &amp; Healing','How the Quran calms the mind, an Islamic perspective','📖','Faith and your mind')" style="padding:10px 20px;font-size:13px">📖 Quran &amp; Healing</button>
 </div>
 </div>
 <div class="card">
-<div style="font-family:var(--ff-d);font-size:17px;color:var(--text);margin-bottom:14px">Islamic Psychoeducation 📚</div>
-<div class="res-card" onclick="openResModal('Islam &amp; Mental Health','Mental illness is not a spiritual failing, an Islamic perspective','🕌','Islamic Psychoeducation')" style="margin-bottom:10px">
+<div style="font-family:var(--ff-d);font-size:17px;color:var(--text);margin-bottom:14px">Faith and your mind 📚</div>
+<div class="res-card" onclick="openResModal('Islam &amp; Mental Health','Mental illness is not a spiritual failing, an Islamic perspective','🕌','Faith and your mind')" style="margin-bottom:10px">
 <div class="res-ico" style="background:rgba(43,184,154,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-mosque"/></svg></div><div><div class="res-title">Islam &amp; Mental Health</div><div class="res-sub">Mental illness is not a spiritual failing</div><div class="res-meta mchips"><span class="mchip q">📖 Read</span><span class="mchip t">7 min</span></div></div>
 </div>
-<div class="res-card" onclick="openResModal('Mindfulness in Islam','Muraqabah, tafakkur, and presence of heart','🌿','Islamic Psychoeducation')" style="margin-bottom:10px">
+<div class="res-card" onclick="openResModal('Mindfulness in Islam','Muraqabah, tafakkur, and presence of heart','🌿','Faith and your mind')" style="margin-bottom:10px">
 <div class="res-ico" style="background:rgba(52,191,138,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-leaf"/></svg></div><div><div class="res-title">Mindfulness in Islam</div><div class="res-sub">Muraqabah, tafakkur, and presence of heart</div><div class="res-meta mchips"><span class="mchip q">📖 Read</span><span class="mchip t">5 min</span></div></div>
 </div>
-<div class="res-card" onclick="openResModal('Sabr &amp; Resilience','The Islamic framework for coping with hardship','💪','Islamic Psychoeducation')">
+<div class="res-card" onclick="openResModal('Sabr &amp; Resilience','The Islamic framework for coping with hardship','💪','Faith and your mind')">
 <div class="res-ico" style="background:rgba(244,164,56,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-mountains"/></svg></div><div><div class="res-title">Sabr &amp; Resilience</div><div class="res-sub">Islamic framework for coping with hardship</div><div class="res-meta mchips"><span class="mchip q">📖 Read</span><span class="mchip t">6 min</span></div></div>
 </div>
 </div>
@@ -3418,7 +3513,7 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 <div>
 <div class="res-card isl-only" onclick="openResModal('Islam &amp; Mental Health','Mental illness is not a spiritual failing','🕌','Islamic')" style="margin-bottom:12px"><div class="res-ico" style="background:rgba(43,184,154,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-mosque"/></svg></div><div><div class="res-title">Islam &amp; Mental Health</div><div class="res-sub">Mental illness is not a spiritual failing</div><div class="res-meta mchips"><span class="mchip q">📖 Read</span><span class="mchip t">7 min</span></div></div></div>
 <div class="res-card" onclick="openResModal('Building Resilience','How to bounce back from adversity','💪','Resilience')" style="margin-bottom:12px"><div class="res-ico" style="background:rgba(224,92,110,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-mountains"/></svg></div><div><div class="res-title">Building Resilience</div><div class="res-sub">How to bounce back from adversity</div><div class="res-meta mchips"><span class="mchip q">📖 Read</span><span class="mchip t">4 min</span></div></div></div>
-<div class="res-card" onclick="openResModal('Breathing Controls Emotions','How breath regulates your nervous system','🫁','Psychoeducation')"><div class="res-ico" style="background:rgba(43,184,154,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-wind"/></svg></div><div><div class="res-title">Breathing Controls Emotions</div><div class="res-sub">How breath regulates your nervous system</div><div class="res-meta mchips"><span class="mchip q">📖 Read</span><span class="mchip t">4 min</span></div></div></div>
+<div class="res-card" onclick="openResModal('Breathing Controls Emotions','How breath regulates your nervous system','🫁','Understand your mind')"><div class="res-ico" style="background:rgba(43,184,154,.12)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-wind"/></svg></div><div><div class="res-title">Breathing Controls Emotions</div><div class="res-sub">How breath regulates your nervous system</div><div class="res-meta mchips"><span class="mchip q">📖 Read</span><span class="mchip t">4 min</span></div></div></div>
 </div>
 </div>
 <div class="sp"></div>
@@ -3427,15 +3522,18 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 <div class="screen" id="sc-crisis">
 <div class="grid2">
 <div>
+<div class="rf" role="note"><h3><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-warning"/></svg><span>Get help now if you:</span></h3><ul><li><span>Feel you might hurt yourself or someone else, for example an urge to crash the car</span></li><li><span>Hear or see things other people don't</span></li><li><span>Feel you can't keep yourself safe</span></li></ul><div class="rf-do"><a class="rf-999" href="tel:999">Call 999</a><a class="rf-bf" href="tel:+60376272929">Befrienders 24/7</a></div><p>Or go to the nearest hospital emergency department.</p></div>
 <div class="cr-hero" style="border-radius:var(--r2);padding:24px 22px;margin-bottom:18px;text-align:center">
 <div class="cr-heart" aria-hidden="true">💚</div>
 <div style="font-family:var(--ff-d);font-size:20px;color:var(--text);margin-bottom:8px">You are not alone</div>
 <div style="font-size:13px;color:var(--muted);line-height:1.6">Help is available 24/7. The helplines below are completely confidential.</div>
 </div>
+<div class="hg em">Emergency, any time</div>
+<div class="hlcard" onclick="dial('999')" style="margin-bottom:12px"><div class="hl-ico">🏥</div><div style="flex:1"><div class="hl-name">Emergency</div><div class="hl-num">999</div></div><a class="btn-p" href="tel:999" onclick="event.stopPropagation()" style="padding:10px 18px;background:var(--red-fill);color:#fff">Call</a></div>
 <div class="hlcard" onclick="dial('+60376272929')" style="margin-bottom:12px"><div class="hl-ico">📞</div><div style="flex:1"><div class="hl-name">Befrienders KL</div><div class="hl-num">03-7627 2929</div><div class="hl-hrs mchips"><span class="mchip q">Emotional support</span><span class="mchip g">24/7</span></div></div><a class="btn-p" href="tel:+60376272929" onclick="event.stopPropagation()" style="padding:10px 18px">Call</a></div>
+<div class="hg">Other helplines</div>
 <div class="hlcard" onclick="dial('15555')" style="margin-bottom:12px"><div class="hl-ico">💙</div><div style="flex:1"><div class="hl-name">Talian HEAL (Ministry of Health)</div><div class="hl-num">15555</div><div class="hl-hrs mchips"><span class="mchip q">Mental health crisis line</span><span class="mchip t">8am–12am</span></div></div><a class="btn-p" href="tel:15555" onclick="event.stopPropagation()" style="padding:10px 18px">Call</a></div>
 <div class="hlcard" onclick="dial('15999')" style="margin-bottom:12px"><div class="hl-ico">🌙</div><div style="flex:1"><div class="hl-name">Talian Kasih</div><div class="hl-num">15999</div><div class="hl-hrs mchips"><span class="mchip q">Ministry of Women</span><span class="mchip g">24/7</span></div></div><a class="btn-p" href="tel:15999" onclick="event.stopPropagation()" style="padding:10px 18px">Call</a></div>
-<div class="hlcard" onclick="dial('999')"><div class="hl-ico">🏥</div><div style="flex:1"><div class="hl-name">Emergency</div><div class="hl-num">999</div></div><a class="btn-p" href="tel:999" onclick="event.stopPropagation()" style="padding:10px 18px;background:var(--red-fill);color:#fff">Call</a></div>
 </div>
 <div class="card">
 <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:14px">📋 My Safety Plan</div>
@@ -3459,13 +3557,14 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 <button id="sp-editbtn" class="btn-p" onclick="openSafetyEdit()" style="width:100%;padding:12px;margin-top:16px">Edit My Safety Plan</button>
 <button class="btn-g" onclick="go('chat')" style="width:100%;padding:12px;margin-top:8px;justify-content:center">💬 Talk to LENA AI now</button>
 </div>
-<section class="card nh-card" aria-labelledby="nh-h">
-<h2 class="nh-h" id="nh-h">Not urgent? See a professional</h2>
+<section class="card nh-card" id="nh-card" aria-labelledby="nh-h" style="scroll-margin-top:14px;outline:none">
+<h2 class="nh-h" id="nh-h">Appointment: see a professional</h2>
 <p class="nh-sub">For ongoing help with how you have been feeling, not for emergencies. If you need help right now, use the helplines on this page.</p>
 <div class="nh-row"><div class="hl-ico" aria-hidden="true">🩺</div><div style="flex:1;min-width:0"><div class="hl-name">NH Edu-Health Centre</div><div class="nh-where">Setiawangsa, Kuala Lumpur</div><div class="hl-hrs mchips"><span class="mchip q">Psychiatrist</span><span class="mchip q">Clinical psychologist</span><span class="mchip t">By appointment only</span></div></div></div>
 <dl class="nh-hours"><div><dt>Monday to Friday</dt><dd>9am to 5pm</dd></div><div><dt>Saturday</dt><dd>9am to 1pm</dd></div></dl>
 <p class="nh-note">Each doctor works on different days, so check the website to book a time.</p>
 <a class="btn-p nh-btn" href="https://nheduhealth.com.my/" target="_blank" rel="noopener">Visit website ↗</a>
+<p class="nh-note">Still studying? Your school or university counselling unit is a good place to start too.</p>
 </section>
 </div>
 <div class="sp"></div>
@@ -3485,7 +3584,8 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 </div>
 <div class="chat-count" id="chat-count" aria-live="polite"></div>
 <div class="chat-disc" id="chat-disc">LENA does not diagnose and is not a replacement for professional care. Your messages are sent to an AI service to write replies.</div>
-<div style="display:flex;gap:10px;padding:14px 16px;background:var(--nav);border-top:1px solid var(--border);flex-shrink:0">
+<div class="faq" id="faq" role="group" data-i18n-skip></div>
+<div style="display:flex;gap:10px;padding:12px 16px 14px;background:var(--nav);border-top:1px solid var(--border);flex-shrink:0">
 <input aria-label="Message to LENA" oninput="chatCount(this);if(!chatBusy&&catState!=='thinking'&&catState!=='talking')setCat(this.value.trim()?'listening':'idle')" id="chatinp" maxlength="1200" aria-describedby="chat-count" onblur="this.style.borderColor='var(--border)'" onfocus="this.style.borderColor='var(--primary)'" onkeydown="if(event.key==='Enter')sendChat()" placeholder="Type your message…" style="flex:1;padding:12px 16px;border-radius:24px;border:1.5px solid var(--border);background:var(--bg3);font-family:var(--ff-b);font-size:14px;color:var(--text);outline:none;transition:border-color .2s"/>
 <button class="btn-p" onclick="sendChat()" style="padding:12px 24px;font-size:15px">↑ Send</button>
 </div>
@@ -3556,6 +3656,7 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 </div>
 <div class="pi" onclick="togglePref('checkin')"><span class="pi-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-sun"/></svg></span><span class="pi-txt">Ask how I am once a day when I open LENA</span><div class="tsw" id="tsw-checkin" onclick="event.stopPropagation();togglePref('checkin')"><div class="tk"></div></div></div>
 <div class="pi" onclick="togglePref('needs')"><span class="pi-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-compass"/></svg></span><span class="pi-txt">Ask what I need when I open LENA</span><div class="tsw" id="tsw-needs" onclick="event.stopPropagation();togglePref('needs')"><div class="tk"></div></div></div>
+<div class="pi" onclick="togglePref('points')"><span class="pi-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-medal"/></svg></span><span class="pi-txt">Points and badges on Home</span><div class="tsw" id="tsw-points" onclick="event.stopPropagation();togglePref('points')"><div class="tk"></div></div></div>
 <div class="pi" onclick="togglePref('quiz')"><span class="pi-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-brain"/></svg></span><span class="pi-txt">Daily thinking check when I open LENA</span><div class="tsw" id="tsw-quiz" onclick="event.stopPropagation();togglePref('quiz')"><div class="tk"></div></div></div>
 <div class="pi" onclick="togglePref('sounds')"><span class="pi-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-music-notes"/></svg></span><span class="pi-txt">Soft sounds when I tap a mood or tag</span><div class="tsw" id="tsw-sounds" onclick="event.stopPropagation();togglePref('sounds')"><div class="tk"></div></div></div>
 <div class="pi" onclick="go('about')"><span class="pi-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-info"/></svg></span><span class="pi-txt">About LENA</span><span class="pi-arr">›</span></div>
@@ -4072,14 +4173,14 @@ const SM={
 const TITLES={
   home:'Home',mood:'Mood Tracker',sleep:'Sleep Tracker','sleep-plan':'Sleep Plan',
   assess:'Screening Test',cbt:'Guided Tools','cbt-ex':'Guided Tool',breathe:'Breathing Exercise',
-  discover:'Soundscapes',islamic:'Kerohanian',edu:'Resources',crisis:'Crisis Help',team:"LENA's Team",
+  discover:'Soundscapes',islamic:'Kerohanian',edu:'Understand your mind',crisis:'Crisis Help',team:"LENA's Team",
   chat:'LENA AI Chat',journal:'Journal',profile:'Profile & Settings',games:'Games',about:'About LENA'
 };
 
 function go(id,fromHistory){
   try{finishTyping();}catch(e){}
   const sid=SM[id];
-  if(id==='home')setTimeout(()=>{try{renderHomeStats();}catch(e){}},30);
+  if(id==='home')setTimeout(()=>{try{renderHomeStats();ptsRender();}catch(e){}},30);
   if(!sid){toast('Screen coming soon');return;}
   const chatSc=document.getElementById('sc-chat');
   const contentArea=document.getElementById('content-area');
@@ -4089,6 +4190,7 @@ function go(id,fromHistory){
     chatSc.style.display='none';
   }
   if(id!=='cbt-ex'){try{gtClear();}catch(e){}}
+  try{if(id!=='breathe'&&bActive)toggleBreath();sgStop();}catch(e){}
   if(id!=='breathe'){try{holdReset();}catch(e){}}
   if(id==='games'){setTimeout(()=>{try{startGames();}catch(e){}},0);}else{try{stopGames();}catch(e){}}
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
@@ -4443,6 +4545,7 @@ function addMood(mood,note,iv,tags){
   saveMoods(all);
   try{renderMood();}catch(e){}
   try{renderHomeStats();}catch(e){}
+  try{ptsAdd();}catch(e){}
   return todayCount();
 }
 function todayCount(){
@@ -4481,7 +4584,9 @@ function qmOpen(v,emoji){
   document.getElementById('qm-note').value='';
   // the same tags as the Mood Tracker, read from there so the two never drift apart
   const tags=[...document.querySelectorAll('#sc-mood .ml-tag')].map(t=>({k:t.dataset.t,g:t.dataset.g,ico:(t.firstElementChild||{}).textContent||'',l:(t.lastElementChild||{}).textContent||t.dataset.t}));
-  document.getElementById('qm-tags').innerHTML=tags.map(t=>'<button type="button" class="qm-tag" aria-pressed="false" data-t="'+t.k+'"'+(t.g&&!mlFits(t.g,v)?' disabled':'')+' onclick="qmTag(this)"><span aria-hidden="true">'+t.ico+'</span> '+t.l+'</button>').join('');
+  const qb=t=>'<button type="button" class="qm-tag" aria-pressed="false" data-t="'+t.k+'" onclick="qmTag(this)"><span aria-hidden="true">'+t.ico+'</span> '+t.l+'</button>';
+  const qo=mlOrder(tags.filter(t=>t.g),t=>t.g,v),qr=tags.filter(t=>!t.g);
+  document.getElementById('qm-tags').innerHTML=qo[0].map(qb).join('')+(qo[1].length?'<div class="qm-other">Other feelings</div>'+qo[1].map(qb).join(''):'')+'<div class="qm-other">What was going on</div>'+qr.map(qb).join('');
   document.getElementById('qm-modal').classList.add('open');
 }
 function qmTag(b){
@@ -4538,7 +4643,7 @@ function journalPrompt(){
   return J_PROMPTS[n%J_PROMPTS.length];
 }
 function loadJournal(){try{return JSON.parse(localStorage.getItem(JKEY)||'[]');}catch(e){return [];}}
-function saveJournalAll(a){try{localStorage.setItem(JKEY,JSON.stringify(a));}catch(e){}}
+function saveJournalAll(a){try{localStorage.setItem(JKEY,JSON.stringify(a));}catch(e){}try{ptsAdd();}catch(e){}}
 
 function pickJournalMood(el,e){
   const off=jMood===e;
@@ -5407,10 +5512,12 @@ const RESOURCE_PAGES={
 
 let curResMode='audio',curPage=0,curPages=[];
 
+let resTitle='';
 function openResModal(title,sub,icon,tag){ // icon kept for call compatibility
   document.getElementById('res-modal-title').textContent=title;
   document.getElementById('res-modal-sub').textContent=sub;
   document.getElementById('res-modal-tag').textContent=tag;
+  resTitle=title;
   curPages=RESOURCE_PAGES[title]||RESOURCE_PAGES.default;
   curPage=0;
   renderReadPage();
@@ -5425,10 +5532,12 @@ function renderReadPage(){
   const area=document.getElementById('read-content-area');
   area.innerHTML='';
   const p=curPages[curPage];
-  if(p){
+  const card=window.LenaCards?LenaCards.html(resTitle,curPage,p):'';
+  if(card){area.innerHTML=card;area.scrollTop=0;}
+  else if(p){
     area.innerHTML=`<div class="read-page active"><h3 style="font-family:var(--ff-d);font-size:20px;color:var(--text);margin-bottom:14px">${p.h}</h3><p style="font-size:14px;color:var(--text2);line-height:1.9">${p.p}</p>${p.fig?'<figure class="af">'+p.fig+'</figure>':''}${p.src?'<div class="af-src-line">Source: '+p.src+'</div>':''}</div>`;
   }
-  document.getElementById('page-indicator').textContent='Page '+(curPage+1)+' of '+curPages.length;
+  document.getElementById('page-indicator').textContent=(window.LenaCards&&LenaCards.has(resTitle)?'Card ':'Page ')+(curPage+1)+' of '+curPages.length;
   document.getElementById('pg-prev-btn').disabled=curPage===0;
   // Not disabled on the last page. The button changes job there, from
   // Next to Done, and disabling it made Done impossible to click.
@@ -5449,7 +5558,7 @@ function prevPage(){if(curPage>0){curPage--;renderReadPage();}}
 // ════════════════════════════════════════════════════
 // BREATHING
 // ════════════════════════════════════════════════════
-let bActive=false,bTimer=null,bStep=0,bTech='478';
+let bActive=false,bTimer=null,bStep=0,bTech='478',bRounds=0;
 
 // ── v34: phase-driven orb ──────────────────────────────
 // The old orb ran one looping CSS animation and only changed its speed,
@@ -5491,6 +5600,7 @@ function brPhase(i,ps){
   brSteps(i);
   const w=document.getElementById('borb-wrap'); if(w){w.classList.toggle('b-holding',k==='hold');w.classList.toggle('b-out',k==='out');}
   brChimePlay(k);
+  try{sgPhase(k);}catch(e){}
 }
 function brFreeze(){
   // Pause where it is: keep the orb's current size and the ring's progress.
@@ -5513,17 +5623,6 @@ function brIdle(){
 // with their eyes closed can tell them apart: in rises, hold is one note,
 // out falls. Quiet, slow attack, long fade, well under the soundscapes.
 let brChime=(function(){try{return localStorage.getItem('lena_breath_chime')==='1';}catch(e){return false;}})();
-function chimeUI(){
-  const b=document.getElementById('bchime'); if(!b)return;
-  b.setAttribute('aria-pressed',brChime?'true':'false');
-  const t=document.getElementById('bchime-t'); if(t)t.textContent=brChime?'Chime on':'Chime off';
-}
-function toggleChime(){
-  brChime=!brChime;
-  try{localStorage.setItem('lena_breath_chime',brChime?'1':'0');}catch(e){}
-  chimeUI();
-  if(brChime)brChimePlay('in');   // a sample, so they hear the volume
-}
 function brTone(f,t,dur,peak){
   const o=Actx.createOscillator(), o2=Actx.createOscillator(), g=Actx.createGain(), g2=Actx.createGain();
   o.type='sine'; o.frequency.value=f;
@@ -5553,6 +5652,7 @@ function setBT(el,key){
   el.style.background='var(--primary)';el.style.color='#fff';
   // Stop any running session
   if(bActive){bActive=false;clearTimeout(bTimer);}
+  try{sgStop();}catch(e){}
   holdOff();
   bTech=key;bStep=0;
   brIdle();
@@ -5584,7 +5684,7 @@ function toggleBreath(){
   if(bTech==='hold')return;
   bActive=!bActive;
   document.getElementById('bbtn').textContent=bActive?'⏸ Pause':'▶ Begin';
-  if(bActive)runBreath();else{clearTimeout(bTimer);brFreeze();}
+  if(bActive){bRounds=0;runBreath();}else{clearTimeout(bTimer);brFreeze();try{sgStop();}catch(e){}}
 }
 function runBreath(){
   if(!bActive)return;
@@ -5598,7 +5698,7 @@ function runBreath(){
     if(!bActive)return;
     c--;
     document.getElementById('bcnt').textContent=c;
-    if(c<=0){bStep++;bTimer=setTimeout(runBreath,300);}
+    if(c<=0){bStep++;if(bStep%phases.length===0&&++bRounds===4)try{ptsAdd('b');}catch(e){}bTimer=setTimeout(runBreath,300);}
     else bTimer=setTimeout(tick2,1000);
   };
   bTimer=setTimeout(tick2,1000);
@@ -5617,7 +5717,7 @@ function runBreath(){
 // worse than no switch.
 // ════════════════════════════════════════════════════
 const PREFKEY='lena_prefs';
-const PREF_DEFAULTS={checkin:true,needs:true,quotes:true,quiz:true,loadbg:'sunset',sounds:true};
+const PREF_DEFAULTS={checkin:true,needs:true,points:true,quotes:true,quiz:true,loadbg:'sunset',sounds:true};
 function loadPrefs(){
   const p=Object.assign({},PREF_DEFAULTS);
   try{const st=JSON.parse(localStorage.getItem(PREFKEY)||'null');
@@ -5626,6 +5726,7 @@ function loadPrefs(){
       if(typeof st.quiz==='boolean')p.quiz=st.quiz;
       if(typeof st.sounds==='boolean')p.sounds=st.sounds;
       if(typeof st.needs==='boolean')p.needs=st.needs;
+      if(typeof st.points==='boolean')p.points=st.points;
       if(st.loadbg==='sunset'||st.loadbg==='classic')p.loadbg=st.loadbg;}}catch(e){}
   return p;
 }
@@ -5641,6 +5742,7 @@ function renderPrefs(){
   const p=loadPrefs();
   setSwitch('tsw-checkin',p.checkin);
   setSwitch('tsw-needs',p.needs);
+  setSwitch('tsw-points',p.points);
   setSwitch('tsw-quotes',p.quotes);
   setSwitch('tsw-quiz',p.quiz);
   setSwitch('tsw-sounds',p.sounds);
@@ -5687,6 +5789,7 @@ function togglePref(which){
   renderPrefs();
   if(which==='checkin')toast(p.checkin?'LENA will ask how you are when you open it':'The opening check-in is off');
   if(which==='needs')toast(p.needs?'LENA will ask what you need when you open it':'The opening question is off');
+  if(which==='points'){try{ptsRender();}catch(e){}toast(p.points?'Points and badges are on':'Points and badges are hidden');}
   if(which==='quotes')toast(p.quotes?'Quote will show while loading':'Loading screen will stay plain');
   if(which==='sounds'){toast(p.sounds?'Tap sounds are on':'Tap sounds are off');if(p.sounds)tapSound('save');}
   if(which==='quiz')toast(p.quiz?'A thinking check will show once a day':'The daily thinking check is off. It is still in Guided Tools.');
@@ -5717,6 +5820,7 @@ const DATA_ITEMS=[
   {k:'lena_care_dismissed', label:'Support note hidden for now', count:v=>1},
   {k:'lena_sound_volume', label:'Sound volume', count:v=>1},
   {k:'lena_thinkcheck', label:'Thinking check progress', count:v=>1},
+  {k:'lena_points', label:'Points and badges', count:v=>1},
   {k:'lena_pop_mode', label:'Game progress and scores', count:v=>1},
   {k:'lena_pop_muted', label:'Game progress and scores', count:v=>1},
   {k:'lena_pop_wrapsnd', label:'Game progress and scores', count:v=>1},
@@ -6374,14 +6478,15 @@ function needsGroups(){
   return {
     track:{t:'Track & reflect',c:'fc-lav',i:'chart-line-up',s:'See how you have been doing',ch:['Mood','Sleep','Journal','Screening'],items:[['mood','chart-line-up','fc-lav','Mood Tracker','Log how you feel and see your week'],['sleep','moon-stars','fc-blue','Sleep Tracker','Log last night and see your pattern'],['journal','notebook','fc-gold','Journal','Write it out with a prompt'],['assess','clipboard-text','fc-teal','Screening Test','PHQ-9 or DASS-21, about 3 minutes']]},
     care:{t:'Self-care',c:'fc-teal',i:'heart',s:'Calm your mind and body',ch:['Guided Tools','Breathe','Sounds','Games'],items:[['cbt','brain','fc-gold','Guided Tools','Grounding, thought check, muscle relaxation'],['breathe','wind','fc-red','Breathe','A calm breathing exercise with a guide'],['discover','music-notes','fc-blue','Soundscapes','Rain, waves and sleep mixes'],['games','game-controller','fc-grn','Games','Short calming games']]},
-    help:{t:'Get help now',c:'fc-red',i:'lifebuoy',s:'Talk to a real person',ch:['Helplines','Safety plan'],go:'crisis'},
-    learn:muslim?{t:'Learn',c:'fc-grn',i:'books',s:'Understand what you feel',ch:['Articles','Kerohanian'],items:[['edu','books','fc-grn','Resources','Short articles on stress, sleep and mood'],['islamic','mosque','fc-teal','Kerohanian','Reflections, duas and dhikr']]}
+    pro:{t:'See a professional',c:'fc-rose',i:'stethoscope',s:'Book a time with someone trained',ch:['NH Edu-Health','Counsellor'],go:'pro'},
+    learn:muslim?{t:'Learn',c:'fc-grn',i:'books',s:'Understand what you feel',ch:['Articles','Kerohanian'],items:[['edu','books','fc-grn','Understand your mind','Short cards on stress, sleep and mood'],['islamic','mosque','fc-teal','Kerohanian','Reflections, duas and dhikr']]}
                 :{t:'Learn',c:'fc-grn',i:'books',s:'Understand what you feel',ch:['Articles'],go:'edu'},
     talk:{t:'Talk it out',c:'fc-blue',i:'chat-circle-dots',s:'Chat with LENA, any time',ch:['LENA AI'],go:'chat'},
     explore:{t:'Just explore',c:'fc-gold',i:'house',s:'See everything on Home',ch:['All tools'],go:'home'}
   };
 }
-const NEEDS_ORDER=['track','care','help','learn','talk','explore'];
+// "I need help now" is a red bar above the cards, so it never sits among them.
+const NEEDS_ORDER=['track','care','pro','learn','talk','explore'];
 function needsIc(n){return '<svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-'+n+'"/></svg>';}
 function needsSuggest(){
   const h=new Date().getHours();let low=false;
@@ -6408,12 +6513,11 @@ function needsGrid(quiet){
   const box=document.getElementById('nd-box');if(!box)return;
   const G=needsGroups(),sg=needsSuggest(),sk=sg[0],why=sg[1];
   box.innerHTML='<div class="nd-head"><img class="nd-logo" src="assets/LENA-logo.webp" alt="" width="56" height="56"/><div class="nd-hi">'+esc(needsGreet())+'</div><h1>What do you need today?</h1><div class="nd-sub">Pick one. Everything is still in the menu any time.</div></div>'+
-   '<div class="nd-grid">'+NEEDS_ORDER.map(function(k,n){const g=G[k],sug=k===sk;
-     return '<button type="button" class="nd-card feat-card '+g.c+(sug?' nd-sug':'')+(k==='help'?' nd-help':'')+' has-chips" style="--i:'+n+'" onclick="needsPick(\''+k+'\',this)">'+
+   '<div class="nd-grid"><button type="button" class="nd-now" onclick="needsGo(\'crisis\')"><span class="nd-ic">'+needsIc('lifebuoy')+'</span><span><b>I need help now</b><small>999, Befrienders and other helplines</small></span>'+needsIc('arrow-right')+'</button>'+NEEDS_ORDER.map(function(k,n){const g=G[k],sug=k===sk;
+     return '<button type="button" class="nd-card feat-card '+g.c+(sug?' nd-sug':'')+' has-chips" style="--i:'+n+'" onclick="needsPick(\''+k+'\',this)">'+
        (sug?'<span class="nd-badge">'+needsIc('sparkle')+'<span>Suggested</span></span>':'')+'<span class="nd-arrow">'+needsIc('arrow-right')+'</span>'+
        '<span class="nd-ic">'+needsIc(g.i)+'</span><span class="fc-title">'+g.t+'</span><span class="fc-sub">'+g.s+'</span>'+(sug?'<span class="nd-why">'+why+'</span>':'')+
-       '<span class="nd-chips">'+g.ch.map(function(c){return '<span>'+c+'</span>';}).join('')+'</span></button>';}).join('')+'</div>'+
-   '<div class="nd-foot">In danger right now? <a href="tel:999">Call 999</a></div>';
+       '<span class="nd-chips">'+g.ch.map(function(c){return '<span>'+c+'</span>';}).join('')+'</span></button>';}).join('')+'</div>';
   if(!quiet){try{tapSound('off');}catch(e){}}
   const sc=document.getElementById('needs-screen');if(sc)sc.scrollTop=0;
 }
@@ -6435,7 +6539,7 @@ function needsPick(k,card){
 function needsGo(id){
   const sc=document.getElementById('needs-screen');if(!sc)return;
   sc.classList.add('gone');
-  setTimeout(function(){sc.classList.add('fc-hidden');sc.classList.remove('gone');try{go(id);}catch(e){}},350);
+  setTimeout(function(){sc.classList.add('fc-hidden');sc.classList.remove('gone');try{if(id==='pro')goPro();else go(id);}catch(e){}},350);
 }
 document.addEventListener('keydown',function(e){
   if(e.key!=='Escape')return;
@@ -6689,7 +6793,7 @@ const SEARCH_INDEX=[
   {ico:'🕌',label:'Kerohanian',sub:'Quran, dhikr and spiritual support',screen:'islamic'},
   {ico:'📖',label:'Quranic Reflections',sub:'Verses with tafsir, by theme',screen:'islamic',isl:true,action:()=>setTimeout(()=>{const s=document.getElementById('refl-section');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});},150)},
   {ico:'🎵',label:'Soundscapes',sub:'Ambient sounds for focus & sleep',screen:'discover'},
-  {ico:'📚',label:'Resources',sub:'Psychoeducation articles & audio',screen:'edu'},
+  {ico:'📚',label:'Understand your mind',sub:'Resources: short articles with pictures',screen:'edu'},
   {ico:'🆘',label:'Crisis Help',sub:'Emergency helplines & safety plan',screen:'crisis'},
   {ico:'👤',label:'Profile & Settings',sub:'Account, themes & preferences',screen:'profile'},
   {ico:'💬',label:'Feedback',sub:'Share your thoughts with us',action:()=>openFeedback()},
@@ -7180,23 +7284,30 @@ function updCount(){
   const t=document.getElementById('ml-note'),c=document.getElementById('ml-count');
   if(t&&c)c.textContent=t.value.length?t.value.length+' / 500':'';
 }
-// Feelings that fit the mood can be picked, the rest are greyed out.
-// "What was going on" (no data-g) stays open for every mood, because
-// sleep, family or study can be behind a good day or a hard one.
-const ML_GNAME={n:'harder feelings',p:'positive feelings'};
+// Feelings that fit the mood come first, the rest sit under "Other feelings".
+// Nothing is blocked (v70): a good day can still be a stressful one, and a
+// blocked feeling only makes people change their mood to reach it.
+// "What was going on" (no data-g) is the same for every mood.
 function mlFits(g,v){return !v||v===3||g==='0'||(v<=2&&g==='n')||(v>=4&&g==='p');}
+function mlOrder(list,gOf,v){ // [the ones that fit, the rest]
+  if(!v||v===3)return [list,[]];
+  const main=v<=2?'n':'p',fit=list.filter(x=>mlFits(gOf(x),v));
+  return [fit.filter(x=>gOf(x)===main).concat(fit.filter(x=>gOf(x)!==main)),list.filter(x=>!mlFits(gOf(x),v))];
+}
+let mlTags0=null;
 function mlFilter(v){
-  document.querySelectorAll('#sc-mood .ml-tag[data-g]').forEach(el=>{
-    const ok=mlFits(el.dataset.g,v);
-    if(ok)el.removeAttribute('aria-disabled');else el.setAttribute('aria-disabled','true');
-    if(!ok&&el.classList.contains('act')){el.classList.remove('act');el.style.borderColor='var(--border)';el.style.background='var(--card)';el.setAttribute('aria-pressed','false');}
-  });
+  if(!mlTags0)mlTags0=[...document.querySelectorAll('#sc-mood .ml-tag[data-g]')];
+  if(!mlTags0.length)return;
+  const grid=mlTags0[0].parentNode,o=mlOrder(mlTags0,x=>x.dataset.g,v);
+  grid.querySelectorAll('.ml-other').forEach(x=>x.remove());
+  mlTags0.forEach(x=>x.classList.toggle('fit',o[1].length>0&&o[0].includes(x)));
+  o[0].forEach(x=>grid.appendChild(x));
+  if(o[1].length){const t=document.createElement('div');t.className='ml-other';t.textContent='Other feelings';grid.appendChild(t);o[1].forEach(x=>grid.appendChild(x));}
   const h=document.getElementById('ml-fhint');
-  if(h)h.textContent=!v||v===3?'':(v<=2?'Showing feelings that fit a hard moment. Pick Okay to choose any feeling.':'Showing feelings that fit a good moment. Pick Okay to choose any feeling.');
+  if(h)h.textContent=!v||v===3?'':'Mixed feelings are normal. Pick any that fit.';
   mlSelNote();
 }
 function toggleTag(el){
-  if(el.getAttribute('aria-disabled')==='true')return;
   el.classList.toggle('act');
   const on=el.classList.contains('act');
   tapSound(on?'tag':'off');
@@ -7707,6 +7818,7 @@ function renderGT(){
     if(cnt)cnt.textContent='Complete';
     if(tm)tm.style.display='none';
     const et=document.getElementById('gt-endtext'); if(et)et.textContent=t.end;
+    try{sgStop();ptsAdd('t');}catch(e){}
     return;
   }
   const st=t.steps[gtStep];
@@ -7727,6 +7839,7 @@ function renderGT(){
       },1000);
     }else{tm.style.display='none';}
   }
+  try{sgStep();}catch(e){}
   const bk=document.getElementById('gt-back'); if(bk)bk.style.display=gtStep>0?'inline-flex':'none';
   const nx=document.getElementById('gt-next'); if(nx)nx.textContent=gtStep===tot-1?'Finish':'Next →';
 }
@@ -8056,7 +8169,7 @@ function pushHistory(role,text){
 // rather than inventing a reply, and still offers the things that work
 // without a network: the guided tools and the crisis numbers.
 function failureMessage(kind){
-  const tail='<br><br>The guided tools and the crisis numbers still work while this is down.';
+  const tail='<br><br>The questions above the message box, the guided tools and the crisis numbers still work while this is down.';
   if(kind==='rate')  return 'Give me a minute, I have got a queue backed up and I do not want to half answer you. Try me again shortly.'+tail;
   if(kind==='busy')  return 'I am a bit overloaded this second. Send that again and it should go through.'+tail;
   if(kind==='offline')return 'I have lost connection, so nothing you send is reaching me right now. Worth checking your wifi or data.'+tail;
@@ -8418,8 +8531,10 @@ window.LENA_BACKEND = (function(){
     activity: ['lena_thinkcheck','lena_care_dismissed','lena_notes','lena_notes_day','lena_mymix','lena_mixes'],
     feedback: ['lena_feedback'],
     games:    ['lena_pop_best','lena_pop_best_round','lena_pop_best_round_medium','lena_hunt_best','lena_court_case',
-               'lena_reframe_n','lena_pop_mode','lena_pop_wrapsnd','lena_pop_muted'],
-    device:   ['lena_lang','lena_assess_lang','lena_refl_lang','lena_breath_chime','lena_sound_volume']
+               'lena_reframe_n','lena_pop_mode','lena_pop_wrapsnd','lena_pop_muted',
+               'lena_pop_tut_free','lena_pop_tut_thought','lena_pop_tut_words','lena_pop_tut_court','lena_pop_tut_reframe'],
+    device:   ['lena_lang','lena_assess_lang','lena_refl_lang','lena_breath_chime','lena_guide','lena_sound_volume'],
+    points:   ['lena_points']
   };
   function extraPayload(g){
     var v={};
@@ -8533,6 +8648,7 @@ window.LENA_BACKEND = (function(){
     var themeNow=null, langNow=null;
     try{ themeNow=localStorage.getItem('lena_appearance'); langNow=localStorage.getItem('lena_lang'); }catch(e){}
     if(themeNow&&themeNow!==themeWas) setTimeout(function(){ try{ restoreAppearance(); }catch(e){} },0);
+    try{ ptsRender(); }catch(e){}
     if(langNow&&langNow!==langWas) setTimeout(function(){ try{ window.setAppLang&&setAppLang(langNow); }catch(e){} },0);
   }
   /* A group from the account. Newer than this device: it replaces the
@@ -8544,6 +8660,10 @@ window.LENA_BACKEND = (function(){
     if(!keys||!p.v||typeof p.v!=='object') return;
     var local=stamps()['prefs:'+p.extra];
     if(local && Date.parse(r.updated_at) <= local.t) return;
+    if(p.extra==='points'){   // both devices keep what they earned
+      try{ if(typeof p.v.lena_points==='string'){ localStorage.setItem('lena_points',ptsMerge(localStorage.getItem('lena_points'),p.v.lena_points)); ptsRender(); } }catch(e){}
+      return;
+    }
     keys.forEach(function(k){
       try{
         var has=Object.prototype.hasOwnProperty.call(p.v,k)&&typeof p.v[k]==='string';
@@ -9698,6 +9818,7 @@ function openReflection(id,keep){
   const body=document.getElementById('refl-m-body');body.innerHTML='';
   const ar=reflEl('div','refl-ar',e.ar);ar.setAttribute('lang','ar');ar.setAttribute('dir','rtl');
   body.appendChild(ar);
+  if(!isH){const pl=vpBuild(e);if(pl)body.appendChild(pl);}
   const tr=pick(e,'');
   if(tr){const m=reflEl('div','refl-tr',reflQuote(tr));m.setAttribute('lang',L);body.appendChild(m);}
   if(e.translation_source)body.appendChild(reflEl('div','refl-src',(isH?U.mean:U.tr)+e.translation_source));
@@ -9721,7 +9842,7 @@ function openReflection(id,keep){
   }
   if(!keep)document.getElementById('refl-modal').classList.add('open');
 }
-function closeReflection(){document.getElementById('refl-modal').classList.remove('open');reflOpenId=null;}
+function closeReflection(){document.getElementById('refl-modal').classList.remove('open');reflOpenId=null;try{vpStop();}catch(e){}}
 </script>
 
 <script>
@@ -9729,7 +9850,7 @@ function closeReflection(){document.getElementById('refl-modal').classList.remov
    The game lives in assets/games.js and is fetched the first time the
    Games screen opens, so it costs nothing for people who never play.
    The service worker keeps it after that, so it works offline. */
-const GAMES_SRC='/assets/games.js?v=68';
+const GAMES_SRC='/assets/games.js?v=70';
 let gamesLoad=null, gamesHandle=null, gamesWant=null;
 function loadGames(){
   if(window.LenaPop)return Promise.resolve();
@@ -9765,7 +9886,7 @@ function openGames(mode){gamesWant=mode||null;go('games');}
 </script>
 
 <script>
-try{brIdle();chimeUI();}catch(e){}
+try{brIdle();}catch(e){}
 </script>
 <script>
 /* ══ HOLD TO BREATHE ═══════════════════════════════════════════════════
@@ -9832,7 +9953,7 @@ function holdPress(){
   try{if(Actx.state==='suspended')Actx.resume();}catch(e){}
   hold.state='in';hold.t0=Date.now();
   holdScale(1.15,HOLD.IN);
-  try{brChimePlay('in');}catch(e){}
+  try{brChimePlay('in');sgPhase('in');}catch(e){}
   holdSay('Breathe in','','Breathe in slowly. Keep holding the orb.');
   holdCount(HOLD.IN,()=>{if(hold.state==='in'){holdSay('Let go','','Let go of the orb, and breathe out.');try{brChimePlay('hold');}catch(e){}try{navigator.vibrate&&navigator.vibrate(15);}catch(e){}}});
 }
@@ -9846,12 +9967,13 @@ function holdRelease(){
   }
   hold.state='out';hold.n++;holdDots();
   holdScale(.8,HOLD.OUT);
-  try{brChimePlay('out');}catch(e){}
+  try{brChimePlay('out');sgPhase('out');}catch(e){}
   holdSay('Breathe out','','Breathe out slowly, a little longer than you breathed in.');
   holdCount(HOLD.OUT);
   hold.end=setTimeout(()=>{
     if(hold.n>=HOLD.TOTAL){
       hold.state='done';
+      try{sgMusicOff();ptsAdd('b');}catch(e){}
       holdSay('Well done','','Six slow breaths. Notice how your body feels now.<br>Hold the orb to go again.');
     }else holdIdle(false);
   },HOLD.OUT);
@@ -9868,6 +9990,7 @@ function holdRelease(){
 })();
 </script>
 <div id="doc-sheet"></div>
+<script src="/assets/learn-cards.js?v=70" defer></script>
 <script>
 /* Types of Anxiety. Written from public health sources (listed on the last
    page and in each page's source line). Everything is paraphrased. It
@@ -10802,6 +10925,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(l==='ms')window.i18nLoad(apply); else apply();
     try{if(window.LENA_BACKEND&&LENA_BACKEND.renderGoogle)LENA_BACKEND.renderGoogle();}catch(e){}
     try{renderHomeStats();}catch(e){}
+    try{faqPaint();sgStop();}catch(e){}
   };
   document.querySelectorAll('[data-lang-btn]').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('data-lang-btn')===window.LENA_LANG?'true':'false'));
   mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});
@@ -10876,6 +11000,308 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
   window.twInit=init;
 })();
+</script>
+<script>
+/* ══ v70 ═══════════════════════════════════════════════════════════════
+   From the second round of NH Edu-Health feedback (Dec 2026):
+     GUIDE   off / chime / calm voice / soft music for Breathe and the
+             guided tools
+     FAQ     ready questions above the chat box, with fixed answers
+     VERSE   listen to a verse in the reflections
+     PTS     points and badges, with no streak and no loss
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── GUIDE ────────────────────────────────────────────────────────────
+   One choice, shared by Breathe and the guided tools, and remembered.
+   The voice is the device's own (Web Speech), so nothing is downloaded.
+   The music is LENA's own piano recording, played low. */
+let sgMode=(function(){try{const g=localStorage.getItem('lena_guide');if(['off','chime','voice','music'].includes(g))return g;return localStorage.getItem('lena_breath_chime')==='1'?'chime':'off';}catch(e){return 'off';}})();
+let sgMusic=null, sgTok=0;
+brChime=sgMode==='chime';
+const SG_TXT={off:'No sound.',chime:'A soft chime at each step.',voice:'A calm voice tells you each step.',music:'Soft piano while you do it.'};
+function sgPaint(){
+  document.querySelectorAll('.sg').forEach(function(b){
+    b.querySelectorAll('[data-g]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.g===sgMode?'true':'false');});
+    const t=b.querySelector('.sg-t');if(t)t.textContent=SG_TXT[sgMode];
+  });
+}
+function sgVoices(){try{return speechSynthesis.getVoices()||[];}catch(e){return [];}}
+/* The gentlest voice the device has for a language. Malay falls back to
+   Indonesian, which is close enough to follow. */
+function sgVoice(lang){
+  const v=sgVoices(), is=(x,l)=>(x.lang||'').toLowerCase().replace('_','-').indexOf(l)===0;
+  const list=lang==='ms'?v.filter(x=>is(x,'ms')).concat(v.filter(x=>is(x,'id'))):v.filter(x=>is(x,'en'));
+  if(!list.length)return null;
+  if(lang==='ms')return list[0];
+  const like=['Sonia','Libby','Aria','Jenny','Google UK English Female','Samantha','Karen','Moira','Serena','Zira','Female'];
+  for(let i=0;i<like.length;i++){const f=list.find(x=>x.name.indexOf(like[i])>-1);if(f)return f;}
+  return list[0];
+}
+function sgSay(text,lang){
+  if(!('speechSynthesis' in window)||!text)return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text), v=sgVoice(lang);
+    if(v){u.voice=v;u.lang=v.lang;}else u.lang=lang==='ms'?'ms-MY':'en-GB';
+    u.rate=.82;u.pitch=.95;u.volume=.9;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function sgHush(){try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}}
+function sgMusicOn(){
+  if(sgMode!=='music'||sgMusic||Object.keys(aSounds).length)return;
+  const tok=++sgTok;
+  try{if(Actx.state==='suspended')Actx.resume();}catch(e){}
+  loadSound('piano').then(function(L){
+    if(tok!==sgTok||sgMode!=='music'||sgMusic)return;
+    const s=Actx.createBufferSource(),g=Actx.createGain(),t=Actx.currentTime;
+    s.buffer=L.buf;s.loop=true;s.loopStart=L.start;s.loopEnd=L.end;
+    g.gain.setValueAtTime(0,t);g.gain.setTargetAtTime(.5,t,1.2);
+    s.connect(g);g.connect(master);s.start(t,L.start);
+    sgMusic={s:s,g:g};
+  }).catch(function(){toast(navigator.onLine===false?'The music needs a connection the first time you play it.':'The music did not load. Please try again.');});
+}
+function sgMusicOff(){
+  sgTok++;
+  const m=sgMusic;sgMusic=null;if(!m)return;
+  try{m.g.gain.setTargetAtTime(0,Actx.currentTime,.5);setTimeout(function(){try{m.s.stop();}catch(e){}},2200);}catch(e){}
+}
+function sgStop(){sgHush();sgMusicOff();}
+const sgBreathing=()=>bActive||(typeof hold!=='undefined'&&hold.on&&(hold.state==='in'||hold.state==='out'));
+const sgOnTool=()=>!!document.querySelector('#sc-cbt-ex.active')&&GT[gtKey]&&gtStep<GT[gtKey].steps.length;
+function sgSet(m){
+  if(m==='voice'){
+    if(!('speechSynthesis' in window)){toast('This browser cannot read aloud. Try the chime or music.');return;}
+    if(window.LENA_LANG==='ms'&&sgVoices().length&&!sgVoice('ms')){toast('This device has no Malay voice. Try the chime or music.');return;}
+  }
+  sgStop();sgMode=m;brChime=m==='chime';
+  try{localStorage.setItem('lena_guide',m);localStorage.setItem('lena_breath_chime',m==='chime'?'1':'0');}catch(e){}
+  sgPaint();
+  if(m==='music'){if(sgBreathing()||sgOnTool())sgMusicOn();}
+  else if(m==='voice'){if(sgOnTool())sgStep();else if(!sgBreathing())sgSay(window.LENA_LANG==='ms'?'Tarik nafas perlahan-lahan.':'Breathe in slowly.',window.LENA_LANG);}
+  else if(m==='chime')brChimePlay('in');
+}
+/* Breathe: called at the start of every phase. */
+const SG_PH={en:{in:'Breathe in slowly.',hold:'Hold.',out:'And slowly breathe out.'},ms:{in:'Tarik nafas perlahan-lahan.',hold:'Tahan.',out:'Hembus nafas perlahan-lahan.'}};
+function sgPhase(kind){
+  if(sgMode==='voice'){const L=window.LENA_LANG==='ms'?'ms':'en';sgSay(SG_PH[L][kind],L);}
+  else if(sgMode==='music')sgMusicOn();
+}
+/* Guided tools: reads what is on screen. If the step is shown in English
+   while LENA is in Malay, it is read in English too. */
+function sgStep(){
+  if(sgMode==='music'){sgMusicOn();return;}
+  if(sgMode==='chime'){brChimePlay('hold');return;}
+  if(sgMode!=='voice')return;
+  const k=gtKey,i=gtStep;
+  setTimeout(function(){
+    if(gtKey!==k||gtStep!==i||!sgOnTool()||sgMode!=='voice')return;
+    const a=(document.getElementById('gt-step')||{}).textContent||'',b=(document.getElementById('gt-hint')||{}).textContent||'';
+    sgSay((a+' '+b).trim(),window.LENA_LANG==='ms'&&a!==GT[k].steps[i].t?'ms':'en');
+  },90);
+}
+try{if('speechSynthesis' in window)speechSynthesis.getVoices();}catch(e){}
+document.addEventListener('visibilitychange',function(){if(document.hidden)sgHush();});
+sgPaint();
+
+/* ── FAQ ──────────────────────────────────────────────────────────────
+   Fixed answers written by the team from LENA's own sourced articles, so
+   they work offline and when the AI is busy or out of replies for the day.
+   To add one: q/a in English, qm/am in Malay, act = [label, Malay, code]. */
+const FAQ=[
+ {ic:'bed',q:'I can\'t sleep',qm:'Saya tak boleh tidur',
+  a:'That is really tiring. A few things that help many people:<br><br>• If you are still awake after about 20 minutes, get up and do something quiet in dim light. Go back when you feel sleepy.<br>• Put your phone somewhere you cannot reach from bed.<br>• Wake up at about the same time every day, weekends too.<br><br>If poor sleep goes on for weeks, tell a doctor or your counsellor.',
+  am:'Memang penat bila macam tu. Beberapa perkara yang membantu ramai orang:<br><br>• Kalau masih berjaga selepas kira-kira 20 minit, bangun dan buat sesuatu yang tenang dalam cahaya malap. Kembali ke katil bila mengantuk.<br>• Letak telefon di tempat yang tak boleh dicapai dari katil.<br>• Bangun pada waktu yang lebih kurang sama setiap hari, termasuk hujung minggu.<br><br>Kalau tidur terganggu berminggu-minggu, beritahu doktor atau kaunselor.',
+  act:['Log last night\'s sleep','Rekod tidur malam tadi',"go('sleep')"]},
+ {ic:'books',q:'I\'m stressed about exams',qm:'Saya stres pasal peperiksaan',
+  a:'A lot of students feel this. Some pressure can help you focus, but too much makes your mind go blank.<br><br>• Split your revision into small topics, each with a short target.<br>• Test yourself with practice questions instead of only reading.<br>• Swap “I will fail” for something true, like “I can finish this one topic today.”<br><br>If it is getting in the way of your sleep or eating, talk to a teacher or a counsellor.',
+  am:'Ramai pelajar rasa macam ni. Sedikit tekanan membantu fokus, tapi terlalu banyak buat fikiran kosong.<br><br>• Pecahkan ulang kaji kepada topik kecil, setiap satu dengan sasaran pendek.<br>• Uji diri dengan soalan latihan, bukan membaca sahaja.<br>• Tukar “Saya akan gagal” kepada sesuatu yang benar, contohnya “Saya boleh siapkan satu topik ini hari ini.”<br><br>Kalau ia mengganggu tidur atau makan awak, cakap dengan guru atau kaunselor.',
+  act:['Try a breathing exercise','Cuba latihan pernafasan',"go('breathe')"]},
+ {ic:'users-three',q:'I feel lonely',qm:'Saya rasa sunyi',
+  a:'I am sorry, that is a heavy feeling, and it does not mean something is wrong with you.<br><br>• Send one small message to one person, even just “hi, how are you?”<br>• Sit near people sometimes, like in the library or at a club. You do not have to talk much.<br>• If you want to hear a human voice, Befrienders is there 24 hours on 03-7627 2929. It does not have to be an emergency.<br><br>You can also tell me about it here.',
+  am:'Maaf, itu memang perasaan yang berat, dan ia tak bermakna ada yang tak kena dengan awak.<br><br>• Hantar satu mesej kecil kepada seorang, walaupun cuma “hai, apa khabar?”<br>• Sesekali duduk dekat dengan orang, contohnya di perpustakaan atau kelab. Tak perlu cakap banyak.<br>• Kalau nak dengar suara manusia, Befrienders ada 24 jam di 03-7627 2929. Tak perlu tunggu kecemasan.<br><br>Awak juga boleh cerita di sini.',
+  act:['See the helplines','Lihat talian bantuan','openSOS()']},
+ {ic:'heartbeat',q:'I feel very anxious',qm:'Saya rasa sangat cemas',
+  a:'Let us slow it down together.<br><br>• Breathe in gently, then breathe out for longer than you breathed in. Do that a few times.<br>• Look around and name 5 things you see, 4 you can touch, 3 you hear, 2 you smell and 1 you taste.<br><br>The feeling is strong, and it passes. If your chest hurts, or this is the first time and you are not sure it is anxiety, get checked by a doctor.',
+  am:'Jom kita perlahankan sama-sama.<br><br>• Tarik nafas perlahan, kemudian hembus lebih lama daripada tarikan. Ulang beberapa kali.<br>• Pandang sekeliling dan namakan 5 benda yang awak nampak, 4 yang boleh disentuh, 3 yang didengar, 2 yang dihidu dan 1 yang dirasa.<br><br>Perasaan ini kuat, dan ia akan berlalu. Kalau dada awak sakit, atau ini kali pertama dan awak tak pasti ia kebimbangan, jumpa doktor.',
+  act:['Start grounding','Mula latihan membumi',"startGT('ground')"]},
+ {ic:'stethoscope',q:'How do I see a counsellor?',qm:'Macam mana nak jumpa kaunselor?',
+  a:'You can start with the one closest to you:<br><br>• <b>At school:</b> ask for the guru bimbingan dan kaunseling.<br>• <b>At university:</b> contact the counselling unit.<br>• <b>A psychiatrist or psychologist:</b> NH Edu-Health Centre takes bookings on its website.<br><br>Not sure what to say? Try: “I have not been feeling okay lately and I would like to talk to someone.” That is enough.<br><br>If you are in danger, do not wait for an appointment. Call 999.',
+  am:'Awak boleh mula dengan yang paling dekat:<br><br>• <b>Di sekolah:</b> minta jumpa guru bimbingan dan kaunseling.<br>• <b>Di universiti:</b> hubungi unit kaunseling.<br>• <b>Pakar psikiatri atau psikologi:</b> NH Edu-Health Centre menerima tempahan di laman webnya.<br><br>Tak tahu nak cakap apa? Cuba: “Kebelakangan ini saya rasa tak okey dan saya nak bercakap dengan seseorang.” Itu dah cukup.<br><br>Kalau awak dalam bahaya, jangan tunggu temu janji. Hubungi 999.',
+  act:['See a professional','Jumpa profesional','goPro()']},
+ {ic:'info',q:'Is this chat private?',qm:'Adakah sembang ini peribadi?',
+  a:'Here is what happens to what you type:<br><br>• Your messages are sent to an AI service so it can write a reply. Please leave out names, IC numbers, addresses and phone numbers.<br>• LENA does not save your chats to your account. This conversation stays in this tab and clears when you close it.<br>• No person at LENA reads along, so nobody will see a message here in an emergency. If you are in danger, call 999.',
+  am:'Ini yang berlaku pada apa yang awak taip:<br><br>• Mesej awak dihantar ke perkhidmatan AI untuk menulis balasan. Jangan masukkan nama, nombor IC, alamat dan nombor telefon.<br>• LENA tidak menyimpan sembang dalam akaun awak. Perbualan ini kekal dalam tab ini dan hilang bila awak menutupnya.<br>• Tiada orang di LENA yang membacanya, jadi tiada siapa akan nampak mesej di sini semasa kecemasan. Kalau awak dalam bahaya, hubungi 999.'}
+];
+function faqPaint(){
+  const box=document.getElementById('faq');if(!box)return;
+  const ms=window.LENA_LANG==='ms';
+  box.setAttribute('aria-label',ms?'Soalan biasa':'Common questions');
+  box.innerHTML=FAQ.map(function(f,i){return '<button type="button" onclick="faqAsk('+i+')">'+needsIc(f.ic)+'<span>'+(ms?f.qm:f.q)+'</span></button>';}).join('');
+}
+function faqAsk(i){
+  const f=FAQ[i];if(!f||chatBusy)return;
+  try{finishTyping();}catch(e){}
+  const ms=window.LENA_LANG==='ms',q=ms?f.qm:f.q,a=ms?f.am:f.a,area=document.getElementById('chatarea');
+  const um=document.createElement('div');um.className='chat-bubble-wrap';
+  um.style.cssText='max-width:70%;display:flex;gap:8px;align-self:flex-end;flex-direction:row-reverse';
+  um.innerHTML='<div style="padding:12px 16px;border-radius:18px 4px 18px 18px;background:var(--fill);color:var(--on-fill);font-size:14px;line-height:1.6">'+esc(q)+'</div>';
+  area.appendChild(um);
+  chatBubble('<span class="faq-tag">'+(ms?'Jawapan sedia':'Ready answer')+'</span><br>'+a,false,f.act?{l:ms?f.act[1]:f.act[0],f:f.act[2]}:null,false);
+  // the start of the answer, not the end
+  area.scrollTop=um.offsetTop-area.offsetTop-10;
+  pushHistory('user',q);pushHistory('assistant',a.replace(/<[^>]+>/g,' '));
+  try{chatClearState();saveChatSession();}catch(e){}
+}
+faqPaint();
+/* "See a professional": the appointment card on the Crisis Help page. */
+function goPro(){
+  go('crisis');
+  setTimeout(function(){const h=document.getElementById('nh-card');if(!h)return;
+    h.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    h.setAttribute('tabindex','-1');h.focus({preventScroll:true});},120);
+}
+
+/* ── VERSE ────────────────────────────────────────────────────────────
+   Streams one verse at a time from the Islamic Network's open CDN, which
+   allows streaming for personal and educational use
+   (alquran.cloud/terms-and-conditions). Nothing is stored by LENA. */
+const VP_SURAH=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const VP_URL=n=>'https://cdn.islamic.network/quran/audio/64/ar.alafasy/'+n+'.mp3';
+const VP_T={en:{t:'Listen',one:'Mishary Rashid Alafasy',v:(a,b)=>'Verse '+a+' of '+b,play:'Play the recitation',pause:'Pause the recitation',rep:'Repeat',load:'Loading…',
+    off:'Listening needs a connection.',err:'The recitation did not load. Tap to try again.',src:'Streamed from Islamic Network (alquran.cloud).',full:'The reciter reads the full verse. '},
+  ms:{t:'Dengar',one:'Mishary Rashid Alafasy',v:(a,b)=>'Ayat '+a+' daripada '+b,play:'Mainkan bacaan',pause:'Jeda bacaan',rep:'Ulang',load:'Memuatkan…',
+    off:'Untuk mendengar, sambungan internet diperlukan.',err:'Bacaan tidak dimuatkan. Tekan untuk cuba lagi.',src:'Distrim dari Islamic Network (alquran.cloud).',full:'Qari membaca ayat penuh. '}};
+let vp={id:null,list:[],i:0,a:null,rep:false,st:'idle'};
+function vpList(ref){
+  const m=/^(\d+):(\d+)(?:-(\d+))?/.exec(ref||'');if(!m)return [];
+  const s=+m[1],a=+m[2],b=+(m[3]||m[2]);if(s<1||s>114||b<a||b>VP_SURAH[s-1])return [];
+  let off=0;for(let i=0;i<s-1;i++)off+=VP_SURAH[i];
+  const o=[];for(let n=a;n<=b;n++)o.push(off+n);return o;
+}
+function vpStop(){if(vp.a){try{vp.a.pause();vp.a.removeAttribute('src');vp.a.load();}catch(e){}}vp={id:null,list:[],i:0,a:null,rep:vp.rep,st:'idle'};}
+function vpBuild(e){
+  const L=VP_T[reflLang],list=vpList(e.ref);if(!list.length)return null;
+  if(vp.id!==e.id){vpStop();vp.id=e.id;vp.list=list;}
+  const w=document.createElement('div');w.id='vp-wrap';
+  w.innerHTML='<div class="vp" role="group" aria-label="'+L.t+'"><button type="button" class="vp-b" onclick="vpToggle()"></button><div class="vp-m"><b></b><span></span><div class="vp-bar"><i></i></div></div>'+
+    '<button type="button" class="vp-r" onclick="vpRepeat()">'+L.rep+'</button></div><div class="vp-c">'+(/\(/.test(e.ref)?L.full:'')+L.src+'</div>';
+  setTimeout(vpPaint,0);return w;
+}
+function vpPaint(msg){
+  const w=document.getElementById('vp-wrap');if(!w)return;
+  const L=VP_T[reflLang],b=w.querySelector('.vp-b'),on=vp.st==='play'||vp.st==='load';
+  b.innerHTML=needsIc(on?'pause':'play');b.setAttribute('aria-label',on?L.pause:L.play);
+  w.querySelector('.vp-m b').textContent=L.t;
+  w.querySelector('.vp-m span').textContent=typeof msg==='string'?msg:vp.st==='load'?L.load:L.one+(vp.list.length>1?' · '+L.v(vp.i+1,vp.list.length):'');
+  w.querySelector('.vp-r').setAttribute('aria-pressed',vp.rep?'true':'false');
+  const d=vp.a&&vp.a.duration,f=d&&isFinite(d)?vp.a.currentTime/d:0;
+  w.querySelector('.vp-bar i').style.width=((vp.i+f)/vp.list.length*100).toFixed(1)+'%';
+}
+function vpLoad(){
+  const id=vp.id;
+  if(!vp.a){
+    const a=vp.a=new Audio();a.preload='none';
+    a.ontimeupdate=function(){if(vp.a===a&&vp.st==='play')vpPaint();};
+    a.onplaying=function(){if(vp.a===a){vp.st='play';vpPaint();}};
+    a.onwaiting=function(){if(vp.a===a&&vp.st==='play'){vp.st='load';vpPaint();}};
+    a.onended=function(){
+      if(vp.a!==a)return;
+      if(vp.i<vp.list.length-1){vp.i++;vpLoad();return;}
+      vp.i=0;
+      if(vp.rep){vpLoad();return;}
+      vp.st='idle';a.removeAttribute('src');vpPaint();
+    };
+    a.onerror=function(){if(vp.a!==a||!a.getAttribute('src'))return;vpFail();};
+  }
+  vp.st='load';vp.a.src=VP_URL(vp.list[vp.i]);vpPaint();
+  const p=vp.a.play();if(p&&p.catch)p.catch(function(e){if(vp.id===id&&e&&e.name!=='AbortError')vpFail();});
+}
+function vpFail(){vp.st='idle';if(vp.a)vp.a.removeAttribute('src');const L=VP_T[reflLang];vpPaint(navigator.onLine===false?L.off:L.err);}
+function vpToggle(){
+  if(vp.st==='play'||vp.st==='load'){vp.a.pause();vp.st='pause';vpPaint();return;}
+  // no rain or piano under the recitation
+  if(Object.keys(aSounds).length){++playToken;clearPills();stopSounds();try{closePlayer();}catch(e){}}
+  sgStop();
+  if(vp.st==='pause'&&vp.a&&vp.a.getAttribute('src')){vp.st='load';vpPaint();const p=vp.a.play();if(p&&p.catch)p.catch(vpFail);return;}
+  vpLoad();
+}
+function vpRepeat(){vp.rep=!vp.rep;vpPaint();}
+
+/* ── PTS ──────────────────────────────────────────────────────────────
+   A pat on the back, not a target. Points only go up. There is no streak,
+   nothing is lost by missing a day, screening tests never count, and each
+   thing counts a couple of times a day at most, so there is no reason to
+   log more than you want to. Nothing pops up on a low-mood day.
+   Stored as {"2026-12-22":{c:1,j:1,t:1,b:2}}: check-in, journal, guided
+   tool, breathing. Check-ins and journal entries made before v70 count. */
+const PTS_KEY='lena_points', PTS_V={c:5,j:10,t:10,b:5}, PTS_MAX={c:1,j:1,t:2,b:2};
+const PTS_LV=[[0,'Seed'],[50,'Sprout'],[200,'Sapling'],[500,'Young tree'],[1000,'Tree']];
+function ptsDay(t){const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function ptsLoad(){
+  let o={};try{o=JSON.parse(localStorage.getItem(PTS_KEY)||'{}')||{};}catch(e){}
+  if(typeof o!=='object'||Array.isArray(o))o={};
+  try{loadMoods().forEach(function(m){const k=ptsDay(m.t);(o[k]=o[k]||{}).c=1;});}catch(e){}
+  try{loadJournal().forEach(function(j){const k=ptsDay(j.t||j.id);(o[k]=o[k]||{}).j=1;});}catch(e){}
+  return o;
+}
+function ptsMerge(a,b){ // the same day on two devices: keep the higher count
+  const o={};[a,b].forEach(function(x){let v={};try{v=JSON.parse(x||'{}')||{};}catch(e){}
+    Object.keys(v).forEach(function(d){const t=o[d]=o[d]||{};['c','j','t','b'].forEach(function(k){const n=Math.min(+(v[d]||{})[k]||0,PTS_MAX[k]);if(n>(t[k]||0))t[k]=n;});});});
+  return JSON.stringify(o);
+}
+function ptsSum(o){
+  const s={c:0,j:0,t:0,b:0,p:0,cd:0};
+  Object.keys(o).forEach(function(d){['c','j','t','b'].forEach(function(k){const n=Math.min(+o[d][k]||0,PTS_MAX[k]);s[k]+=n;s.p+=n*PTS_V[k];});});
+  return s;
+}
+const PTS_BD=[
+  ['pencil-simple','First check-in',s=>s.c>=1],['wind','Breathed 5 times',s=>s.b>=5],['notebook','3 journal entries',s=>s.j>=3],['hands-praying','First guided tool',s=>s.t>=1],
+  ['calendar-check','10 check-ins',s=>s.c>=10],['sparkle','Tried everything',s=>s.c&&s.j&&s.t&&s.b],['book-open-text','10 journal entries',s=>s.j>=10],['tree-evergreen','30 check-ins',s=>s.c>=30]];
+const ptsQ=[];let ptsBusy=false;
+function ptsPop(txt){ptsQ.push(txt);if(!ptsBusy){ptsBusy=true;ptsNext(0);}}
+function ptsNext(n){
+  if(!ptsQ.length){ptsBusy=false;return;}
+  // wait for an open window to close, so it never covers what is being read
+  if(document.querySelector('.mover.open')){if(n<120)setTimeout(function(){ptsNext(n+1);},700);else{ptsQ.length=0;ptsBusy=false;}return;}
+  let p=document.getElementById('pts-pop');
+  if(!p){p=document.createElement('div');p.id='pts-pop';p.className='pts-pop';p.setAttribute('role','status');document.body.appendChild(p);}
+  p.innerHTML=needsIc('sparkle')+'<span></span>';p.lastElementChild.textContent=ptsQ.shift();
+  requestAnimationFrame(function(){p.classList.add('show');});
+  setTimeout(function(){p.classList.remove('show');setTimeout(function(){ptsNext(0);},450);},2300);
+}
+/* Call after something that earns points. k is t or b for tools and
+   breathing; check-ins and journal entries are read from their own logs. */
+function ptsAdd(k){
+  let before={};try{before=JSON.parse(localStorage.getItem(PTS_KEY)||'{}')||{};}catch(e){}
+  const o=ptsLoad(),d=ptsDay(Date.now());
+  if(k){const t=o[d]=o[d]||{};t[k]=Math.min((+t[k]||0)+1,PTS_MAX[k]);}
+  const n=ptsSum(o);
+  const gain=['c','j','t','b'].reduce(function(s,x){return s+Math.max(0,((o[d]||{})[x]||0)-((before[d]||{})[x]||0))*PTS_V[x];},0);
+  const had=PTS_BD.map(b=>!!b[2](ptsSum(before)));
+  try{localStorage.setItem(PTS_KEY,JSON.stringify(o));}catch(e){}
+  ptsRender();
+  if(!loadPrefs().points)return;
+  let low=false;try{const l=loadMoods().slice(-1)[0];low=!!l&&l.m<=2&&ptsDay(l.t)===d;}catch(e){}
+  if(low){ptsQ.length=0;return;}
+  if(gain<=0)return;
+  const nb=PTS_BD.find((b,i)=>!had[i]&&b[2](n));
+  setTimeout(function(){ptsPop('+'+gain+' points');if(nb)ptsPop('New badge: '+nb[1]);},900);
+}
+function ptsRender(){
+  const c=document.getElementById('pts-card');if(!c)return;
+  const on=loadPrefs().points;c.style.display=on?'':'none';if(!on)return;
+  const s=ptsSum(ptsLoad());let i=0;while(i<PTS_LV.length-1&&s.p>=PTS_LV[i+1][0])i++;
+  const nx=PTS_LV[i+1],w=nx?Math.round((s.p-PTS_LV[i][0])/(nx[0]-PTS_LV[i][0])*100):100;
+  const all=c.classList.contains('all'),got=PTS_BD.filter(b=>b[2](s)).length;
+  c.innerHTML='<div class="pts-top"><div><div class="pts-n">'+s.p+'</div></div><div class="pts-l">points</div><div class="pts-lv"><span>'+PTS_LV[i][1]+'</span><small>'+(nx?(nx[0]-s.p)+' to '+nx[1]:'You grew the whole tree')+'</small></div></div>'+
+    '<div class="pts-bar"><i style="width:'+w+'%"></i></div>'+
+    '<div class="pts-bd">'+PTS_BD.map((b,n)=>{const ok=b[2](s);return '<div class="bdg'+(ok?'':' off')+(n>3?' x':'')+'"><i>'+needsIc(b[0])+'</i><span>'+b[1]+'</span><span class="sr-only">'+(ok?', earned':', not yet')+'</span></div>';}).join('')+'</div>'+
+    '<button type="button" class="pts-all" onclick="this.parentNode.classList.toggle(\'all\');ptsRender()">'+(all?'Show fewer badges':'See all badges ('+got+' of '+PTS_BD.length+')')+'</button>'+
+    '<div class="pts-how">Check-in +5 · Journal +10 · Guided tool +10 · Breathing +5. Miss a day and nothing is lost.</div>';
+}
+try{const o=ptsLoad();if(Object.keys(o).length)localStorage.setItem(PTS_KEY,JSON.stringify(o));}catch(e){}
+ptsRender();
 </script>
 </body>
 </html>
