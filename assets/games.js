@@ -796,6 +796,29 @@ const MIND_CSS = `
 .lp-intro p b{font-weight:700;color:color-mix(in srgb,var(--tint) 45%,var(--lp-text))}
 .lp-intro.in{animation:lmIn .3s ease-out}
 @media (prefers-reduced-motion: reduce){.lp-intro.in{animation:none}}
+/* v68: grouped by purpose, a one-line aim, How to play, sources */
+.lp-grp{display:flex;flex-direction:column;gap:6px}
+.lp-gl{font-size:11px;font-weight:700;color:var(--lp-text2);padding-left:4px}
+.lp-gt{display:flex;gap:8px;flex-wrap:wrap}
+.lp-top{align-items:flex-end;row-gap:12px;column-gap:18px;position:relative;padding-right:50px}
+.lp-top .lp-sp{display:none}
+.lp-top .lp-mute{position:absolute;right:0;bottom:0}
+.lp-intro>div{flex:1;min-width:0}
+.lp-aim{margin:6px 0 0!important;font-size:12.5px!important;color:var(--lp-text2)!important}
+.lp-aim b{color:var(--lp-text)!important}
+.lp-how{flex:none;align-self:center;border:1.5px solid color-mix(in srgb,var(--tint) 45%,transparent);background:var(--lp-card);color:var(--lp-text);
+  border-radius:999px;padding:8px 13px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.lp-how:focus-visible,.lp-hw-ok:focus-visible{outline:3px solid var(--lp-fill);outline-offset:2px}
+.lp-hw{margin:0 0 12px;padding:16px 18px;border-radius:18px;background:var(--lp-card);border:1.5px solid var(--lp-border)}
+.lp-hw h5{margin:0 0 10px;font-size:15px;font-family:var(--ff-d,Georgia,serif);font-weight:600;color:var(--lp-text)}
+.lp-hw ol{margin:0 0 12px;padding:0;list-style:none;counter-reset:hw;display:flex;flex-direction:column;gap:8px}
+.lp-hw ol li{counter-increment:hw;display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--lp-text)}
+.lp-hw ol li::before{content:counter(hw);flex:none;width:24px;height:24px;border-radius:50%;background:var(--lp-fill);color:var(--lp-on);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.lp-hw-why{font-size:12.5px;line-height:1.6;color:var(--lp-text2);margin:0 0 8px}
+.lp-hw-src{font-size:11.5px;line-height:1.6;color:var(--lp-text2);margin:0 0 12px}
+.lp-hw-src a{color:inherit;font-weight:600}
+.lp-hw-ok{border:0;border-radius:999px;padding:9px 18px;background:var(--lp-fill);color:var(--lp-on);font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+@media (max-width:560px){.lp-intro{flex-wrap:wrap}.lp-intro>div{flex-basis:calc(100% - 56px)}.lp-how{margin-left:56px}}
 .lp-stage.lm-stage{touch-action:auto}
 .lm{padding:18px 16px 20px;display:flex;flex-direction:column;gap:14px;min-height:420px;box-sizing:border-box}
 .lm-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--lp-text2);font-weight:600}
@@ -1260,6 +1283,36 @@ function reframe(stage, ui){
   return () => clearTimeout(timer);
 }
 
+/* ════ v68: what each game is for, how to play it, where it comes from ══
+   The NH Edu-Health clinicians (Dec 2026) asked what each game is meant
+   to do and how to play it. The thinking games follow the thinking traps
+   used in CBT self-help, so each one names its sources. */
+const SRCS = {
+  nhsRe: ['NHS Every Mind Matters, Reframing unhelpful thoughts', 'https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts'],
+  nhsTr: ['NHS Every Mind Matters, Thought record', 'https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/thought-record'],
+  who: ['World Health Organization, Anxiety disorders fact sheet (2025)', 'https://www.who.int/news-room/fact-sheets/detail/anxiety-disorders'],
+  bmc: ['BMC Psychiatry (2021), Promoting helpful attention and interpretation patterns to reduce anxiety and depression in young people', 'https://doi.org/10.1186/s12888-021-03320-0']
+};
+const AIM = {
+  free: 'Helps you <b>calm down</b> and take a break. No thinking needed, no score.',
+  thought: 'Helps you <b>spot thinking traps</b> quickly, before they pull you along.',
+  words: 'Helps you notice the <b>small words</b> that turn one bad moment into a rule.',
+  court: 'Helps you <b>check a thought against the facts</b>, not just how it feels.',
+  reframe: 'Helps you turn a harsh thought into a <b>fairer one</b> and a next step.'
+};
+const HOWTO = {
+  free: { steps: ['Pick Pop-it, Bubble wrap or Soap bubbles.', 'Press the bubbles. Drag your finger across a row of bubble wrap to pop lots at once.', 'Keep going as long as you like. There is nothing to win or lose.'],
+    why: 'A short break with something for your hands can take the edge off when you feel tense. If you need more, try Breathe or a Guided Tool.', src: [] },
+  thought: { steps: ['Thoughts float up the screen.', 'Tap a thought that is a thinking trap, like "I always mess everything up", to pop it.', 'Let the balanced thoughts float away. Popping one costs a life. You have three.'],
+    why: 'Thinking traps are habits of thinking that make things feel worse than they are, such as mind reading or catastrophising. CBT self-help teaches that just learning to notice them is the first step to changing them.', src: ['nhsRe', 'bmc'] },
+  words: { steps: ['Read the sentence on the card.', 'Tap the words that give the trap away, like always, never, everyone or should.', 'Find them all to see a fairer way to say it.'],
+    why: 'Absolute words such as always, never and nobody often turn one bad moment into a rule about your life. Spotting them makes the thought easier to question.', src: ['nhsRe'] },
+  court: { steps: ['Read the character\'s thought.', 'For each fact, choose: does it back up the thought, go against it, or is it just a feeling?', 'At the end, pick the fairer thought.'],
+    why: 'Checking the evidence for and against a thought is a core CBT skill, the same idea as a thought record. A strong feeling is real, but it is not proof.', src: ['nhsTr', 'who'] },
+  reframe: { steps: ['Tap the word in the thought that makes it a trap.', 'Pick the sentence that says what is actually true.', 'Pick one small thing the character could do next.'],
+    why: 'Reframing means finding a fairer, more accurate way to see a situation, then a small step to take. It is one of the main skills taught in CBT.', src: ['nhsRe', 'who'] }
+};
+
 /* ════ shell ═══════════════════════════════════════════════════════ */
 // What each section is, in one or two short sentences.
 function introFor(mode, free, level, hstyle){
@@ -1282,12 +1335,14 @@ function mount(root, opts){
   try { const ws = localStorage.getItem('lena_pop_wrapsnd'); if (WRAP_SOUNDS[ws]) wrapSound = ws; } catch (e) {}
   root.classList.add('lp');
   root.innerHTML =
-    '<div class="lp-top" role="group" aria-label="Game mode">' +
-    '<button type="button" class="lp-tab" data-m="free">Free Pop</button>' +
+    '<div class="lp-top">' +
+    '<div class="lp-grp" role="group" aria-labelledby="lp-g1"><span class="lp-gl" id="lp-g1">Relax, no thinking</span><div class="lp-gt">' +
+    '<button type="button" class="lp-tab" data-m="free">Free Pop</button></div></div>' +
+    '<div class="lp-grp" role="group" aria-labelledby="lp-g2"><span class="lp-gl" id="lp-g2">Think it through</span><div class="lp-gt">' +
     '<button type="button" class="lp-tab" data-m="thought">Thought Pop</button>' +
     '<button type="button" class="lp-tab" data-m="words">Word Hunt</button>' +
     '<button type="button" class="lp-tab" data-m="court">Evidence Court</button>' +
-    '<button type="button" class="lp-tab" data-m="reframe">Reframe Builder</button>' +
+    '<button type="button" class="lp-tab" data-m="reframe">Reframe Builder</button></div></div>' +
     '<span class="lp-sp"></span><button type="button" class="lp-mute"></button></div>' +
     '<div class="lp-sub" role="group" aria-label="Free Pop style">' +
     '<button type="button" class="lp-tab" data-f="popit">Pop-it</button><button type="button" class="lp-tab" data-f="wrap">Bubble wrap</button><button type="button" class="lp-tab" data-f="soap">Soap bubbles</button></div>' +
@@ -1297,11 +1352,24 @@ function mount(root, opts){
     '<button type="button" class="lp-tab" data-h="relaxed">Relaxed</button><button type="button" class="lp-tab" data-h="timed">1 minute</button></div>' +
     '<div class="lp-row2 lp-snd" role="group" aria-label="Pop sound"><span class="lp-lbl">Sound</span>' +
     Object.keys(WRAP_SOUNDS).map(k => '<button type="button" class="lp-tab" data-s="' + k + '">' + WRAP_SOUNDS[k].name + '</button>').join('') + '</div>' +
-    '<div class="lp-intro"><span class="ic" aria-hidden="true"></span><div><h4></h4><p></p></div></div>' +
+    '<div class="lp-intro"><span class="ic" aria-hidden="true"></span><div><h4></h4><p class="lp-what"></p><p class="lp-aim"></p></div><button type="button" class="lp-how" aria-expanded="false">? How to play</button></div>' +
+    '<div class="lp-hw" hidden></div>' +
     '<div class="lp-stage"></div><div class="lp-msg" aria-hidden="true"></div><div class="lp-live" aria-live="polite"></div>';
   const intro = root.querySelector('.lp-intro'), msg = root.querySelector('.lp-msg'), live = root.querySelector('.lp-live');
   const sub = root.querySelector('.lp-sub'), lvl = root.querySelector('.lp-level'), hunt = root.querySelector('.lp-hunt'), snd = root.querySelector('.lp-snd'), mute = root.querySelector('.lp-mute');
   const ui = { say(t){ msg.textContent = t; live.textContent = t; } };
+  const hw = root.querySelector('.lp-hw'), howBtn = root.querySelector('.lp-how');
+  function showHow(open){
+    const h = HOWTO[mode];
+    hw.hidden = !open; howBtn.setAttribute('aria-expanded', String(open));
+    if (!open) return;
+    hw.innerHTML = '<h5>How to play ' + intro.querySelector('h4').textContent + '</h5><ol>' + h.steps.map(t => '<li>' + t + '</li>').join('') + '</ol>' +
+      '<p class="lp-hw-why"><b>Why it helps:</b> ' + h.why + '</p>' +
+      (h.src.length ? '<p class="lp-hw-src">Based on: ' + h.src.map(k => '<a href="' + SRCS[k][1] + '" target="_blank" rel="noopener">' + SRCS[k][0] + '</a>').join('; ') + '</p>' : '') +
+      '<button type="button" class="lp-hw-ok">Got it</button>';
+    hw.querySelector('.lp-hw-ok').onclick = () => { store('lena_pop_how_' + mode, '1'); showHow(false); howBtn.focus(); };
+  }
+  howBtn.onclick = () => { const open = hw.hidden; if (!open) store('lena_pop_how_' + mode, '1'); showHow(open); };
   let stage = root.querySelector('.lp-stage');
   let mode = 'free', free = 'popit', level = 'easy', hstyle = 'relaxed', stop = null;
   const MODES = ['free', 'thought', 'words', 'court', 'reframe'];
@@ -1322,7 +1390,10 @@ function mount(root, opts){
     msg.hidden = ['words', 'court', 'reframe'].includes(mode);
     const [tint, icon, title, text] = introFor(mode, free, level, hstyle);
     intro.style.setProperty('--tint', tint);
-    intro.querySelector('.ic').textContent = icon; intro.querySelector('h4').textContent = title; intro.querySelector('p').innerHTML = text;
+    intro.querySelector('.ic').textContent = icon; intro.querySelector('h4').textContent = title; intro.querySelector('.lp-what').innerHTML = text;
+    intro.querySelector('.lp-aim').innerHTML = AIM[mode];
+    // How to play opens by itself the first time each game is picked
+    showHow(store('lena_pop_how_' + mode) !== '1');
     intro.classList.remove('in'); void intro.offsetWidth; intro.classList.add('in');
     stop = mode === 'thought' ? thoughts(stage, ui) : mode === 'words' ? wordHunt(stage, ui, hstyle) : mode === 'court' ? court(stage, ui) : mode === 'reframe' ? reframe(stage, ui) : free === 'soap' ? soapMode(stage, ui) : free === 'wrap' ? wrapMode(stage, ui) : popit(stage, ui, level);
     try { localStorage.setItem('lena_pop_mode', JSON.stringify({ m: mode, f: free, l: level, h: hstyle })); } catch (e) {}

@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "about": "Quranic reflections shown in LENA's Kerohanian section. Every entry starts as status 'draft'. Only a qualified reviewer changes it to 'reviewed' and fills in reviewed_by and reviewed_on. See REFLECTIONS-GUIDE.md. Tafsir summaries were checked against Tafsir Ibn Kathir (Abridged), Darussalam, as published on quran.com, on 2026-11-20. They are paraphrases, not quotations.",
+  "version": 3,
+  "about": "Quranic reflections shown in LENA's Kerohanian section. Every entry starts as status 'draft'. Only a qualified reviewer changes it to 'reviewed' and fills in reviewed_by and reviewed_on. See REFLECTIONS-GUIDE.md. Tafsir summaries were checked against Tafsir Ibn Kathir (Abridged), Darussalam, as published on quran.com, on 2026-11-20. They are paraphrases, not quotations. v3 (Dec 2026): hadith entries added as drafts. Their Arabic matn is from Sahih al-Bukhari as shown on sunnah.com. The English and Malay meanings are the LENA team's own draft wording, not a published translation. An ustaz must check each one before it is marked reviewed.",
   "themes": [
     {
       "id": "hope",
@@ -37,6 +37,18 @@
       "en": "Worry and fear",
       "ms": "Risau dan takut",
       "icon": "🫧"
+    },
+    {
+      "id": "help",
+      "en": "Getting help",
+      "ms": "Mendapatkan bantuan",
+      "icon": "🤲"
+    },
+    {
+      "id": "anger",
+      "en": "Anger",
+      "ms": "Marah",
+      "icon": "🔥"
     }
   ],
   "entries": [
@@ -250,6 +262,101 @@
       "reviewed_by": null,
       "reviewed_on": null,
       "reviewer_note": "Confirm the Malay rendering of 'uqdah min lisani' and that presenting this as a du'a before exams is acceptable."
+    },
+    {
+      "id": "h-bukhari-5678",
+      "kind": "hadith",
+      "ref": "Sahih al-Bukhari 5678",
+      "collection_en": "Sahih al-Bukhari",
+      "collection_ms": "Sahih al-Bukhari",
+      "narrator": "Abu Hurairah",
+      "themes": [
+        "help",
+        "hope"
+      ],
+      "ar": "مَا أَنْزَلَ اللَّهُ دَاءً إِلاَّ أَنْزَلَ لَهُ شِفَاءً",
+      "en": "Allah has not sent down any illness without also sending down its cure.",
+      "ms": "Allah tidak menurunkan sesuatu penyakit melainkan Dia turut menurunkan penawarnya.",
+      "translation_source": "Draft meaning by the LENA team, not a published translation. Arabic from Sahih al-Bukhari, Book of Medicine (sunnah.com, Book 76, Hadith 1).",
+      "tafsir": [],
+      "reflect_en": "Many people read this as encouragement to look for treatment. Seeing a doctor or counsellor can sit alongside faith, not against it. Is there one kind of help you have been putting off?",
+      "reflect_ms": "Ramai orang memahami hadis ini sebagai galakan untuk mencari rawatan. Berjumpa doktor atau kaunselor boleh berjalan seiring dengan iman, bukan bertentangan dengannya. Ada tak satu bantuan yang kau asyik tangguhkan?",
+      "link": "https://sunnah.com/bukhari:5678",
+      "status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "reviewer_note": "Check the draft meaning and the reflection line. Commentary on this chapter notes that seeking treatment is Sunnah; confirm before adding any commentary."
+    },
+    {
+      "id": "h-bukhari-6369",
+      "kind": "hadith",
+      "ref": "Sahih al-Bukhari 6369",
+      "collection_en": "Sahih al-Bukhari",
+      "collection_ms": "Sahih al-Bukhari",
+      "narrator": "Anas bin Malik",
+      "themes": [
+        "afraid",
+        "sad"
+      ],
+      "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَالْعَجْزِ وَالْكَسَلِ وَالْجُبْنِ وَالْبُخْلِ وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
+      "en": "O Allah, I seek Your protection from worry and grief, from feeling helpless and lazy, from cowardice and stinginess, from the weight of debt and from being overpowered by others.",
+      "ms": "Ya Allah, aku berlindung kepada-Mu daripada rasa risau dan sedih, daripada lemah dan malas, daripada penakut dan kedekut, daripada beban hutang dan daripada dikuasai orang lain.",
+      "translation_source": "Draft meaning by the LENA team, not a published translation. A dua the Prophet (peace be upon him) used to say, from Sahih al-Bukhari, Book of Invocations (sunnah.com, Book 80, Hadith 66).",
+      "tafsir": [],
+      "reflect_en": "This dua names worry and grief plainly, without shame. Many people find it steadying to put what they feel into words like these. Which part of it feels closest to you today?",
+      "reflect_ms": "Doa ini menyebut rasa risau dan sedih dengan terus terang, tanpa rasa malu. Ramai orang rasa lebih tenang bila dapat meluahkan perasaan dengan kata-kata begini. Bahagian mana yang paling dekat dengan kau hari ni?",
+      "link": "https://sunnah.com/bukhari:6369",
+      "status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "reviewer_note": "Check the Arabic against the printed text and the draft meaning of each pair of words."
+    },
+    {
+      "id": "h-bukhari-6114",
+      "kind": "hadith",
+      "ref": "Sahih al-Bukhari 6114",
+      "collection_en": "Sahih al-Bukhari",
+      "collection_ms": "Sahih al-Bukhari",
+      "narrator": "Abu Hurairah",
+      "themes": [
+        "anger"
+      ],
+      "ar": "لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ",
+      "en": "The strong one is not the one who wins a wrestle. The strong one is the one who keeps control of himself when angry.",
+      "ms": "Orang yang kuat bukanlah orang yang menang bergusti. Orang yang kuat ialah orang yang dapat mengawal dirinya ketika marah.",
+      "translation_source": "Draft meaning by the LENA team, not a published translation. Arabic from Sahih al-Bukhari, Book of Good Manners (sunnah.com, Book 78, Hadith 141).",
+      "tafsir": [],
+      "reflect_en": "Feeling angry is human. This hadith speaks about what a person does with the anger. What helps you pause for a moment before you react?",
+      "reflect_ms": "Rasa marah itu perkara biasa bagi manusia. Hadis ini menyebut tentang apa yang kita buat dengan rasa marah itu. Apa yang boleh bantu kau berhenti sekejap sebelum bertindak?",
+      "link": "https://sunnah.com/bukhari:6114",
+      "status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "reviewer_note": "Check the draft meaning and that the reflection line does not read as blaming someone for feeling angry."
+    },
+    {
+      "id": "h-bukhari-6464",
+      "kind": "hadith",
+      "ref": "Sahih al-Bukhari 6464 (part)",
+      "collection_en": "Sahih al-Bukhari",
+      "collection_ms": "Sahih al-Bukhari",
+      "narrator": "Aisyah",
+      "themes": [
+        "pressure",
+        "hope"
+      ],
+      "ar": "أَحَبَّ الأَعْمَالِ أَدْوَمُهَا إِلَى اللَّهِ، وَإِنْ قَلَّ",
+      "en": "The deeds most loved by Allah are the ones done regularly, even if they are small.",
+      "ms": "Amalan yang paling disukai Allah ialah yang dilakukan secara berterusan, walaupun sedikit.",
+      "translation_source": "Draft meaning by the LENA team, not a published translation. The closing words of a longer hadith in Sahih al-Bukhari, Book of Ar-Riqaq (sunnah.com, Book 81, Hadith 53).",
+      "tafsir": [],
+      "reflect_en": "When everything feels like too much, small and steady still counts. What is one small thing you could keep doing this week?",
+      "reflect_ms": "Bila semua terasa terlalu berat, perkara kecil yang dibuat berterusan tetap bermakna. Apa satu perkara kecil yang kau boleh terus buat minggu ni?",
+      "link": "https://sunnah.com/bukhari:6464",
+      "status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "reviewer_note": "Only the closing phrase is shown. Check that showing it alone keeps its meaning, and the draft wording."
     }
   ]
 }
