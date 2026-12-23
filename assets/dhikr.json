@@ -1,0 +1,160 @@
+{
+ "_note": "Dhikr shown on the Kerohanian page. Surah text: Tanzil, through the quran-json package. Meanings are drafts by the LENA team, not a published translation. When an ustaz has checked everything, set status to reviewed and fill in reviewed_by. An item with draft: false never shows the Draft label (short, well-known phrases). Do not add promises of reward or protection here.",
+ "status": "draft",
+ "reviewed_by": null,
+ "reviewed_on": null,
+ "sets": {
+  "m": {
+   "en": "Morning Dhikr",
+   "ms": "Zikir Pagi",
+   "items": [
+    "s112",
+    "s113",
+    "s114",
+    "bism",
+    "subh"
+   ]
+  },
+  "e": {
+   "en": "Evening Dhikr",
+   "ms": "Zikir Petang",
+   "items": [
+    "s112",
+    "s113",
+    "s114",
+    "bism",
+    "subh",
+    "worry"
+   ]
+  },
+  "s": {
+   "en": "Before Sleep",
+   "ms": "Sebelum Tidur",
+   "items": [
+    "t1",
+    "t2",
+    "t3"
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": "s112",
+   "quran": "112:1-4",
+   "title_en": "Surah Al-Ikhlas",
+   "title_ms": "Surah Al-Ikhlas",
+   "n": 3,
+   "bis": "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+   "ar": "قُلۡ هُوَ ٱللَّهُ أَحَدٌ ﴿١﴾ ٱللَّهُ ٱلصَّمَدُ ﴿٢﴾ لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ ﴿٣﴾ وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ ﴿٤﴾",
+   "say": "Qul huwallahu ahad. Allahus-samad. Lam yalid wa lam yulad. Wa lam yakul-lahu kufuwan ahad.",
+   "en": "Say: He is Allah, the One. Allah, the One everything depends on. He has no child and was not born, and there is nothing equal to Him.",
+   "ms": "Katakanlah: Dialah Allah, Yang Maha Esa. Allah tempat bergantung segala sesuatu. Dia tidak beranak dan tidak diperanakkan, dan tiada sesuatu pun yang setara dengan-Nya.",
+   "src": "Sunan Abi Dawud 5082, Jami' at-Tirmidhi 3575",
+   "link": "https://sunnah.com/abudawud:5082"
+  },
+  {
+   "id": "s113",
+   "quran": "113:1-5",
+   "title_en": "Surah Al-Falaq",
+   "title_ms": "Surah Al-Falaq",
+   "n": 3,
+   "bis": "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+   "ar": "قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ ﴿٤﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾",
+   "say": "Qul a'udhu bi rabbil-falaq. Min sharri ma khalaq. Wa min sharri ghasiqin idha waqab. Wa min sharrin-naffathati fil-'uqad. Wa min sharri hasidin idha hasad.",
+   "en": "Say: I seek protection with the Lord of the daybreak, from the harm of what He created, from the harm of the night when it grows dark, from the harm of those who blow on knots, and from the harm of the envious when they envy.",
+   "ms": "Katakanlah: Aku berlindung dengan Tuhan waktu subuh, daripada kejahatan makhluk yang Dia ciptakan, daripada kejahatan malam apabila gelap, daripada kejahatan mereka yang menghembus pada simpulan, dan daripada kejahatan orang yang dengki apabila dia berdengki.",
+   "src": "Sunan Abi Dawud 5082, Jami' at-Tirmidhi 3575",
+   "link": "https://sunnah.com/abudawud:5082"
+  },
+  {
+   "id": "s114",
+   "quran": "114:1-6",
+   "title_en": "Surah An-Nas",
+   "title_ms": "Surah An-Nas",
+   "n": 3,
+   "bis": "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+   "ar": "قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ ﴿١﴾ مَلِكِ ٱلنَّاسِ ﴿٢﴾ إِلَٰهِ ٱلنَّاسِ ﴿٣﴾ مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ ﴿٤﴾ ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ ﴿٥﴾ مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ ﴿٦﴾",
+   "say": "Qul a'udhu bi rabbin-nas. Malikin-nas. Ilahin-nas. Min sharril-waswasil-khannas. Alladhi yuwaswisu fi sudurin-nas. Minal-jinnati wan-nas.",
+   "en": "Say: I seek protection with the Lord of people, the King of people, the God of people, from the harm of the whisperer who slips away, who whispers in people's hearts, whether jinn or people.",
+   "ms": "Katakanlah: Aku berlindung dengan Tuhan manusia, Raja manusia, Tuhan yang disembah manusia, daripada kejahatan pembisik yang bersembunyi, yang membisikkan ke dalam hati manusia, daripada jin dan manusia.",
+   "src": "Sunan Abi Dawud 5082, Jami' at-Tirmidhi 3575",
+   "link": "https://sunnah.com/abudawud:5082"
+  },
+  {
+   "id": "bism",
+   "title_en": "In the name of Allah",
+   "title_ms": "Dengan nama Allah",
+   "n": 3,
+   "ar": "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+   "say": "Bismillahil-ladhi la yadurru ma'asmihi shay'un fil-ardi wa la fis-sama', wa huwas-sami'ul-'alim.",
+   "en": "In the name of Allah. With His name, nothing on earth or in the sky can cause harm. He hears all and knows all.",
+   "ms": "Dengan nama Allah. Bersama nama-Nya, tiada sesuatu pun di bumi mahupun di langit yang dapat memberi mudarat. Dia Maha Mendengar lagi Maha Mengetahui.",
+   "src": "Jami' at-Tirmidhi 3388, Sunan Abi Dawud 5088",
+   "link": "https://sunnah.com/tirmidhi:3388"
+  },
+  {
+   "id": "subh",
+   "title_en": "Glory and praise",
+   "title_ms": "Tasbih dan tahmid",
+   "n": 100,
+   "ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+   "say": "Subhanallahi wa bihamdih.",
+   "en": "Glory be to Allah, and all praise is His.",
+   "ms": "Maha Suci Allah, dan segala puji bagi-Nya.",
+   "src": "Sahih Muslim 2692",
+   "link": "https://sunnah.com/muslim:2692",
+   "draft": false
+  },
+  {
+   "id": "worry",
+   "title_en": "A dua for worry and sadness",
+   "title_ms": "Doa ketika risau dan sedih",
+   "n": 1,
+   "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَالْعَجْزِ وَالْكَسَلِ وَالْجُبْنِ وَالْبُخْلِ وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
+   "say": "Allahumma inni a'udhu bika minal-hammi wal-hazan, wal-'ajzi wal-kasal, wal-jubni wal-bukhl, wa dala'id-dayni wa ghalabatir-rijal.",
+   "en": "O Allah, I seek Your protection from worry and grief, from feeling helpless and lazy, from cowardice and stinginess, from the weight of debt and from being overpowered by others.",
+   "ms": "Ya Allah, aku berlindung kepada-Mu daripada rasa risau dan sedih, daripada lemah dan malas, daripada penakut dan kedekut, daripada beban hutang dan daripada dikuasai orang lain.",
+   "src": "Sahih al-Bukhari 6369",
+   "link": "https://sunnah.com/bukhari:6369"
+  },
+  {
+   "id": "t1",
+   "title_en": "SubhanAllah",
+   "title_ms": "SubhanAllah",
+   "n": 33,
+   "ar": "سُبْحَانَ اللَّهِ",
+   "say": "Subhanallah.",
+   "en": "Glory be to Allah.",
+   "ms": "Maha Suci Allah.",
+   "src": "Sahih al-Bukhari 5362",
+   "link": "https://sunnah.com/bukhari:5362",
+   "draft": false
+  },
+  {
+   "id": "t2",
+   "title_en": "Alhamdulillah",
+   "title_ms": "Alhamdulillah",
+   "n": 33,
+   "ar": "الْحَمْدُ لِلَّهِ",
+   "say": "Alhamdulillah.",
+   "en": "All praise is for Allah.",
+   "ms": "Segala puji bagi Allah.",
+   "src": "Sahih al-Bukhari 5362",
+   "link": "https://sunnah.com/bukhari:5362",
+   "draft": false
+  },
+  {
+   "id": "t3",
+   "title_en": "Allahu Akbar",
+   "title_ms": "Allahu Akbar",
+   "n": 34,
+   "ar": "اللَّهُ أَكْبَرُ",
+   "say": "Allahu akbar.",
+   "en": "Allah is the Greatest.",
+   "ms": "Allah Maha Besar.",
+   "src": "Sahih al-Bukhari 5362",
+   "link": "https://sunnah.com/bukhari:5362",
+   "draft": false
+  }
+ ]
+}

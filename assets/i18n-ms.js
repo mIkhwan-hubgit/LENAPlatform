@@ -23,6 +23,12 @@ const b=x=>BAND[x]||x;
 const MOOD={Struggling:'Bergelut',Low:'Kurang baik',Okay:'Okey',Good:'Baik',Great:'Sangat baik',struggling:'bergelut',low:'kurang baik',okay:'okey',good:'baik',great:'sangat baik'};
 
 const dict={
+"Where you stopped in today's dhikr":"Tempat awak berhenti dalam zikir hari ini",
+"Morning, evening and before sleep":"Pagi, petang dan sebelum tidur",
+"SubhanAllah, Alhamdulillah, Allahu Akbar":"SubhanAllah, Alhamdulillah, Allahu Akbar",
+"Dhikr before sleep":"Zikir sebelum tidur",
+"Before Sleep":"Sebelum Tidur",
+"Tap along at your own pace. Stop whenever you like.":"Ikut rentak sendiri. Berhenti bila-bila masa awak mahu.",
 "Soft piano, with a chime when it is time to change. Rising: breathe in. One note: hold. Falling: breathe out.":"Piano lembut, dengan loceng bila tiba masa bertukar. Menaik: tarik nafas. Satu nada: tahan. Menurun: hembus nafas.",
 "Rising chime: breathe in. One note: hold. Falling chime: breathe out.":"Loceng menaik: tarik nafas. Satu nada: tahan. Loceng menurun: hembus nafas.",
 "Your Soundscapes sound is still playing, so the piano stays off.":"Bunyi Soundscapes awak masih dimainkan, jadi piano tidak dimainkan.",

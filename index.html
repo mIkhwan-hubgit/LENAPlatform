@@ -2068,6 +2068,49 @@ button.tb-avatar:focus-visible{outline:3px solid var(--primary);outline-offset:3
 .vp-bar i{display:block;height:100%;width:0;background:var(--primary);border-radius:3px}
 .vp-r{flex:none;font-family:var(--ff-b);font-size:12px;font-weight:700;color:var(--text2);border:1.5px solid var(--border2);border-radius:999px;padding:8px 12px;background:var(--card);cursor:pointer}
 .vp-r[aria-pressed=true]{color:var(--primary-t);border-color:var(--primary);background:rgba(43,184,154,.12)}
+.dk-c,.dk-sl{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font-family:var(--ff-b);color:var(--text);cursor:pointer}
+.dk-c{padding:18px}
+.dk-ci{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:color-mix(in srgb,var(--primary) 15%,var(--card));color:var(--primary-t)}
+.dk-ci .ic{width:25px;height:25px}
+.dk-m .dk-ci{background:rgba(244,164,56,.2);color:var(--amber-t)}
+.dk-s .dk-ci{background:color-mix(in srgb,var(--lav) 26%,var(--card));color:var(--text)}
+.dk-ct{flex:1;min-width:0}.dk-ct b{display:block;font-size:14.5px}.dk-ct small{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
+.dk-go .ic{width:17px;height:17px;color:var(--muted)}
+.dk-c.ok .dk-ct small{color:var(--primary-t);font-weight:700}
+.dk-c:focus-visible,.dk-sl:focus-visible,.dk button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.dk-sl{border:1px solid var(--border);background:var(--bg3);border-radius:16px;padding:12px 14px;margin-bottom:18px}
+.msheet.dk{width:560px;padding:0;display:flex;flex-direction:column;overflow:hidden;height:min(780px,88vh);height:min(780px,88dvh)}
+.dk-top{padding:22px 64px 12px 24px}
+.dk-tag{font-size:12.5px;font-weight:700;color:var(--primary-t);min-height:18px}
+.dk-bar{display:flex;gap:5px;margin-top:10px}.dk-bar i{height:5px;flex:1;border-radius:9px;background:var(--border2);opacity:.55}.dk-bar i.f,.dk-bar i.c{background:var(--primary);opacity:1}.dk-bar i.c{opacity:.6}
+.dk-body{flex:1;overflow-y:auto;padding:8px 24px 20px;text-align:center}
+.dk-h{font-family:var(--ff-d);font-size:23px;color:var(--text)}
+.dk-x{text-wrap:balance;font-size:12.5px;color:var(--muted);margin:3px 0 10px}
+.dk-ar{font-size:27px;line-height:2.15;margin:0 0 10px;text-wrap:balance}.dk-ar.big{font-size:40px;line-height:2}.dk-bis{font-size:20px;opacity:.8;margin:0}
+.dk-say{font-size:14.5px;font-weight:600;line-height:1.7;color:var(--primary-t);margin-bottom:8px}
+.dk-mean{font-size:14px;line-height:1.75;color:var(--text2);margin-bottom:16px;text-wrap:pretty}
+.dk-body .vp,.dk-body .vp-c{text-align:left}
+.dk-src{font-size:12px;color:var(--muted);margin-bottom:10px}.dk-src a{color:var(--primary-t);font-weight:600}
+.dk-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 18px 16px;border-top:1px solid var(--border);background:var(--card)}
+.dk-foot:empty{display:none}
+.dk-mid{text-align:center}
+.dk-tap{position:relative;width:118px;height:118px;border-radius:50%;border:none;background:color-mix(in srgb,var(--primary) 13%,var(--card));color:var(--text);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:transform .12s}
+.dk-tap:active{transform:scale(.95)}
+.dk-tap svg:not(.ic){position:absolute;inset:0;transform:rotate(-90deg)}
+.dk-tap circle{fill:none;stroke:var(--border2);stroke-width:7;opacity:.6}.dk-tap circle.p{stroke:var(--primary);opacity:1;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .25s}
+#dk-num{position:relative;display:block;font-family:var(--ff-b)}#dk-num b{display:block;font-size:34px;line-height:1.1;font-weight:700}#dk-num small{font-size:12px;color:var(--muted)}
+#dk-num .ic{width:46px;height:46px;color:var(--on-fill)}
+.dk-tap.ok{background:var(--fill)}
+.dk-hint{white-space:nowrap;font-size:12px;color:var(--muted);margin-top:8px;min-height:17px}
+.dk-nb{border:none;background:none;font-family:var(--ff-b);font-size:13px;font-weight:700;color:var(--text2);display:inline-flex;align-items:center;gap:4px;padding:12px 8px;cursor:pointer;min-width:84px;justify-content:center;border-radius:12px}
+.dk-nb .ic{width:15px;height:15px}
+.dk-fin{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:14.5px;line-height:1.7;color:var(--text2);max-width:380px;margin:0 auto}
+.dk-fin h3{font-family:var(--ff-d);font-size:26px;font-weight:600;color:var(--text);margin:0}.dk-fin p{margin:0}
+.dk-fi .ic{width:64px;height:64px;color:var(--primary)}
+.dk-care{font-size:13px;margin-top:14px!important;padding:14px 16px;border-radius:16px;background:var(--bg3)}.dk-care button{border:none;background:none;padding:0;font:inherit;font-weight:700;color:var(--primary-t);text-decoration:underline;cursor:pointer}
+.dk-end{display:flex;gap:10px;width:100%}.dk-end button{flex:1;padding:13px;justify-content:center}
+@media (max-width:360px){.dk-foot{padding:12px 8px}.dk-nb{min-width:66px;padding:12px 2px;font-size:12px}.dk-tap{width:100px;height:100px}}
+@media (prefers-reduced-motion:reduce){.dk-tap,.dk-tap circle.p{transition:none}}
 .vp-c{font-size:11.5px;color:var(--muted);line-height:1.5;margin:-8px 0 14px}
 /* points and badges */
 .pts{margin-bottom:20px;padding:18px 20px}
@@ -2742,6 +2785,14 @@ return {
 <div id="refl-m-foot" style="margin-top:18px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);line-height:1.6"></div>
 </div>
 </div>
+<div class="mover" id="dk-modal" onclick="if(event.target===this)dkClose()">
+<div class="msheet dk" role="dialog" aria-modal="true" aria-labelledby="dk-t" data-i18n-skip data-noico>
+<button class="mcls" aria-label="Close" onclick="dkClose()">✕</button>
+<div class="dk-top"><div class="dk-tag" id="dk-tag"></div><div class="dk-bar" id="dk-bar" aria-hidden="true"></div></div>
+<div class="dk-body" id="dk-body"></div>
+<div class="dk-foot" id="dk-foot"></div>
+</div>
+</div>
 <div class="busy-cover" id="busy-cover" hidden><div class="busy-card" tabindex="-1" role="status" aria-live="polite"><div class="busy-ring" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-check"/></svg></div><div class="busy-t" id="busy-t"></div><div class="busy-s" id="busy-s"></div></div></div>
 <div class="mover" id="setpw-modal" role="dialog" aria-modal="true" aria-labelledby="sp-title" onclick="if(event.target===this)closeSetPw()">
 <div class="msheet so-sheet">
@@ -3140,6 +3191,7 @@ return {
 <div class="sl-note" id="sl-note" aria-live="polite"></div>
 </section>
 <section class="card sl-tipsc" aria-labelledby="sl-tips-h">
+<button type="button" class="dk-sl isl-only" onclick="dkOpen('s')"><span class="dk-ci"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-hands-praying"/></svg></span><span class="dk-ct"><b>Dhikr before sleep</b><small>SubhanAllah, Alhamdulillah, Allahu Akbar</small></span><span class="dk-go"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-caret-right"/></svg></span></button>
 <h2 class="sl-h" id="sl-tips-h">💡 Habits that help</h2>
 <ul class="sl-tips">
 <li><span class="sl-ti">⏰</span><span><b>Wake up at the same time every day</b>, weekends too. A steady wake-up time sets your body clock.</span></li>
@@ -3394,7 +3446,7 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 <p style="font-size:12px;color:var(--muted)">The sunset loading scene uses photos by Pietro De Grandi and Margo Evardson on Unsplash.</p>
 <div class="about-acts"><button class="btn-g" onclick="go('team')" style="padding:10px 18px;font-size:13px">Meet the team</button></div>
 </div>
-<div class="about-ver">LENA v1.0 · build 72 · IIUM KICT</div>
+<div class="about-ver">LENA v1.0 · build 74 · IIUM KICT</div>
 </div>
 <div class="sp"></div>
 </div>
@@ -3512,10 +3564,11 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 <div id="refl-list" class="grid2"></div>
 </div>
 <div class="shd"><h2>Daily Dhikr</h2></div>
-<div class="grid3" style="margin-bottom:20px">
-<div class="card" onclick="audioPending('Morning Dhikr')" style="text-align:center;opacity:.72;cursor:pointer"><div style="font-size:32px;margin-bottom:8px">🤲</div><div style="font-size:14px;font-weight:700;color:var(--text)">Morning Dhikr</div><div style="font-size:11px;color:var(--text);margin-top:3px">Recitation not added yet</div></div>
-<div class="card" onclick="audioPending('Evening Dhikr')" style="text-align:center;opacity:.72;cursor:pointer"><div style="font-size:32px;margin-bottom:8px">🌙</div><div style="font-size:14px;font-weight:700;color:var(--text)">Evening Dhikr</div><div style="font-size:11px;color:var(--text);margin-top:3px">Recitation not added yet</div></div>
-<div class="card card-hover" onclick="openResModal('Quran &amp; Healing','How the Quran calms the mind and heart','📖','Islamic')" style="text-align:center"><div style="font-size:32px;margin-bottom:8px">📖</div><div style="font-size:14px;font-weight:700;color:var(--text)">Quran &amp; Healing</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Read</div></div>
+<div style="font-size:12px;color:var(--muted);margin:-6px 0 12px;line-height:1.6">Tap along at your own pace. Stop whenever you like.</div>
+<div class="grid3" id="dk-cards" style="margin-bottom:20px">
+<button type="button" class="card dk-c dk-m" onclick="dkOpen('m')"><span class="dk-ci"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-sun-horizon"/></svg></span><span class="dk-ct"><b>Morning Dhikr</b><small data-dk="m">5 parts</small></span><span class="dk-go"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-caret-right"/></svg></span></button>
+<button type="button" class="card dk-c dk-e" onclick="dkOpen('e')"><span class="dk-ci"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-moon-stars"/></svg></span><span class="dk-ct"><b>Evening Dhikr</b><small data-dk="e">6 parts</small></span><span class="dk-go"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-caret-right"/></svg></span></button>
+<button type="button" class="card dk-c dk-s" onclick="dkOpen('s')"><span class="dk-ci"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-bed"/></svg></span><span class="dk-ct"><b>Before Sleep</b><small data-dk="s">3 parts</small></span><span class="dk-go"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-caret-right"/></svg></span></button>
 </div>
 <div class="sp"></div>
 </div><!-- end islamic -->
@@ -5443,9 +5496,6 @@ function stRender(){
 setTimeout(function(){try{mmRender();stRender();}catch(e){}},0);
 
 // Audio we do not have. Saying so beats a player bar that pretends.
-function audioPending(label){
-  toast(label+' audio has not been recorded yet');
-}
 function refreshPlayerBar(){
   const n=Object.keys(aSounds).length;
   try{const pb=document.querySelector('#mm-layers .sm-play');if(pb)pb.textContent=mmIsPlaying()?'■ Stop my mix':'▶ Play my mix';}catch(e){}
@@ -5854,6 +5904,7 @@ const DATA_ITEMS=[
   {k:'lena_sound_volume', label:'Sound volume', count:v=>1},
   {k:'lena_thinkcheck', label:'Thinking check progress', count:v=>1},
   {k:'lena_points', label:'Points and badges', count:v=>1},
+  {k:'lena_dhikr', label:'Where you stopped in today\'s dhikr', count:v=>1},
   {k:'lena_pop_mode', label:'Game progress and scores', count:v=>1},
   {k:'lena_pop_muted', label:'Game progress and scores', count:v=>1},
   {k:'lena_pop_wrapsnd', label:'Game progress and scores', count:v=>1},
@@ -6824,6 +6875,7 @@ const SEARCH_INDEX=[
   {ico:'🫁',label:'Box Breathing',sub:'Focus & calm technique',screen:'breathe'},
   {ico:'📓',label:'Journal',sub:'Daily reflections',screen:'journal'},
   {ico:'🕌',label:'Kerohanian',sub:'Quran, dhikr and spiritual support',screen:'islamic'},
+  {ico:'🤲',label:'Daily Dhikr',sub:'Morning, evening and before sleep',screen:'islamic',isl:true,action:()=>setTimeout(()=>{const s=document.getElementById('dk-cards');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});},250)},
   {ico:'📖',label:'Quranic Reflections',sub:'Verses with tafsir, by theme',screen:'islamic',isl:true,action:()=>setTimeout(()=>{const s=document.getElementById('refl-section');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});},150)},
   {ico:'🎵',label:'Soundscapes',sub:'Ambient sounds for focus & sleep',screen:'discover'},
   {ico:'📚',label:'Understand your mind',sub:'Resources: short articles with pictures',screen:'edu'},
@@ -8097,12 +8149,22 @@ function normCrisis(t){
 }
 
 function isCrisis(t){
-  let s = normCrisis(t);
+  // v73: a comma or full stop splits an idiom, so "penat, nak mati" is
+  // two statements and must be caught.
+  let s = ' ' + String(t == null ? '' : t).split(/[,.;:!?\n\u2026]+/)
+    .map(p => normCrisis(p).trim()).filter(Boolean).join(' | ') + ' ';
+  // Short Malay spellings people type: nk, xnak, tknk, matiii.
+  s = s.replace(/\b(?:xnak|xnk|tknk|taknk|tknak|xmau|xmahu|takmau|tkmau)\b/g, 'tak nak')
+    .replace(/\b(?:nk|nakk+|mau)\b/g, 'nak').replace(/\b(?:x|tk|takk+)\b/g, 'tak')
+    .replace(/\bmatii+\b/g, 'mati').replace(/\bhidu+p+\b/g, 'hidup');
+  // "nak mati letih" can be a joke or can be meant, so it shows the helplines.
+  // "mati letih" on its own is still treated as only being tired.
+  if (/\b(?:nak|mahu|ingin|hendak)\s+mati\s+(?:je\s+|jer\s+|saja\s+)?(?:letih|penat|bosan|kebosanan)\b/.test(s)) return true;
   for (let i = 0; i < CRISIS_IGNORE.length; i++){
     CRISIS_IGNORE[i].lastIndex = 0;
     s = s.replace(CRISIS_IGNORE[i], ' ');
   }
-  s = ' ' + s.replace(/\s+/g, ' ').trim() + ' ';
+  s = ' ' + s.replace(/\|/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
   for (let i = 0; i < CRISIS_PATTERNS.length; i++){
     if (CRISIS_PATTERNS[i].test(s)) return true;
   }
@@ -11078,6 +11140,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     try{if(window.LENA_BACKEND&&LENA_BACKEND.renderGoogle)LENA_BACKEND.renderGoogle();}catch(e){}
     try{renderHomeStats();}catch(e){}
     try{faqPaint();sgStop();}catch(e){}
+    try{dkCards();}catch(e){}
   };
   document.querySelectorAll('[data-lang-btn]').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('data-lang-btn')===window.LENA_LANG?'true':'false'));
   mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});
@@ -11337,6 +11400,8 @@ const VP_T={en:{t:'Listen',one:'Mishary Rashid Alafasy',v:(a,b)=>'Verse '+a+' of
     off:'Listening needs a connection.',err:'The recitation did not load. Tap to try again.',src:'Streamed from Islamic Network (alquran.cloud).',full:'The reciter reads the full verse. '},
   ms:{t:'Dengar',one:'Mishary Rashid Alafasy',v:(a,b)=>'Ayat '+a+' daripada '+b,play:'Mainkan bacaan',pause:'Jeda bacaan',rep:'Ulang',load:'Memuatkan…',
     off:'Untuk mendengar, sambungan internet diperlukan.',err:'Bacaan tidak dimuatkan. Tekan untuk cuba lagi.',src:'Distrim dari Islamic Network (alquran.cloud).',full:'Qari membaca ayat penuh. '}};
+/* The dhikr screen uses the same player, in the app's own language. */
+const vpLang=()=>dkKey?dkL():reflLang;
 let vp={id:null,list:[],i:0,a:null,rep:false,st:'idle'};
 function vpList(ref){
   const m=/^(\d+):(\d+)(?:-(\d+))?/.exec(ref||'');if(!m)return [];
@@ -11346,7 +11411,7 @@ function vpList(ref){
 }
 function vpStop(){if(vp.a){try{vp.a.pause();vp.a.removeAttribute('src');vp.a.load();}catch(e){}}vp={id:null,list:[],i:0,a:null,rep:vp.rep,st:'idle'};}
 function vpBuild(e){
-  const L=VP_T[reflLang],list=vpList(e.ref);if(!list.length)return null;
+  const L=VP_T[vpLang()],list=vpList(e.ref);if(!list.length)return null;
   if(vp.id!==e.id){vpStop();vp.id=e.id;vp.list=list;}
   const w=document.createElement('div');w.id='vp-wrap';
   w.innerHTML='<div class="vp" role="group" aria-label="'+L.t+'"><button type="button" class="vp-b" onclick="vpToggle()"></button><div class="vp-m"><b></b><span></span><div class="vp-bar"><i></i></div></div>'+
@@ -11355,7 +11420,7 @@ function vpBuild(e){
 }
 function vpPaint(msg){
   const w=document.getElementById('vp-wrap');if(!w)return;
-  const L=VP_T[reflLang],b=w.querySelector('.vp-b'),on=vp.st==='play'||vp.st==='load';
+  const L=VP_T[vpLang()],b=w.querySelector('.vp-b'),on=vp.st==='play'||vp.st==='load';
   b.innerHTML=needsIc(on?'pause':'play');b.setAttribute('aria-label',on?L.pause:L.play);
   w.querySelector('.vp-m b').textContent=L.t;
   w.querySelector('.vp-m span').textContent=typeof msg==='string'?msg:vp.st==='load'?L.load:L.one+(vp.list.length>1?' · '+L.v(vp.i+1,vp.list.length):'');
@@ -11382,7 +11447,7 @@ function vpLoad(){
   vp.st='load';vp.a.src=VP_URL(vp.list[vp.i]);vpPaint();
   const p=vp.a.play();if(p&&p.catch)p.catch(function(e){if(vp.id===id&&e&&e.name!=='AbortError')vpFail();});
 }
-function vpFail(){vp.st='idle';if(vp.a)vp.a.removeAttribute('src');const L=VP_T[reflLang];vpPaint(navigator.onLine===false?L.off:L.err);}
+function vpFail(){vp.st='idle';if(vp.a)vp.a.removeAttribute('src');const L=VP_T[vpLang()];vpPaint(navigator.onLine===false?L.off:L.err);}
 function vpToggle(){
   if(vp.st==='play'||vp.st==='load'){vp.a.pause();vp.st='pause';vpPaint();return;}
   // no rain or piano under the recitation
@@ -11392,6 +11457,95 @@ function vpToggle(){
   vpLoad();
 }
 function vpRepeat(){vp.rep=!vp.rep;vpPaint();}
+
+/* ── DHIKR ────────────────────────────────────────────────────────────
+   Tap-along dhikr for morning, evening and before sleep. The words live in
+   assets/dhikr.json so the team and an ustaz can edit them.
+   On purpose: no points, no streak, no "you missed a day", and no promises
+   of reward or protection. It is worship, and the person reading may be
+   having a very hard day. Progress is kept for today only. */
+let dkData=null, dkKey=null, dkI=0, dkN=0;
+const dkL=()=>window.LENA_LANG==='ms'?'ms':'en';
+const DK_T={en:{of:(a,b)=>a+' of '+b,parts:n=>n+' parts',cont:(a,b)=>'Continue · part '+a+' of '+b,done:'Done today',tap:'Tap as you say it',tapped:'Tap for the next one',last:'Tap to finish',next:'Next',back:'Back',again:'Count again',
+    times:n=>n===1?'Once':n+' times',draft:'Draft. An ustaz has not checked this yet.',src:'Source: ',fin:'You have finished',finp:'May Allah accept it and put ease in your heart.',close:'Close',redo:'Start again',
+    any:'Any number is good. Stop whenever you like.',care:'Dhikr and getting help go together. If things feel heavy, you can also talk to someone.',help:'See who can help',err:'This did not load. Check your connection and try again.',retry:'Try again',cnt:(a,b)=>'Count. '+a+' of '+b},
+  ms:{of:(a,b)=>a+' daripada '+b,parts:n=>n+' bahagian',cont:(a,b)=>'Sambung · bahagian '+a+' daripada '+b,done:'Selesai hari ini',tap:'Tekan setiap kali sebut',tapped:'Tekan untuk yang seterusnya',last:'Tekan untuk selesai',next:'Seterusnya',back:'Kembali',again:'Kira semula',
+    times:n=>n===1?'Sekali':n+' kali',draft:'Draf. Belum disemak oleh ustaz.',src:'Sumber: ',fin:'Awak dah selesai',finp:'Semoga Allah terima dan lapangkan hati awak.',close:'Tutup',redo:'Mula semula',
+    any:'Berapa pun baik. Berhenti bila-bila masa awak mahu.',care:'Zikir dan mendapatkan bantuan boleh berjalan bersama. Kalau terasa berat, awak juga boleh bercakap dengan seseorang.',help:'Lihat siapa boleh bantu',err:'Tak dapat dimuatkan. Semak sambungan awak dan cuba lagi.',retry:'Cuba lagi',cnt:(a,b)=>'Kira. '+a+' daripada '+b}};
+const DK_LEN={m:5,e:6,s:3};
+function dkStore(){try{const o=JSON.parse(localStorage.getItem('lena_dhikr')||'null');if(o&&o.d===ptsDay(Date.now()))return o;}catch(e){}return {d:ptsDay(Date.now())};}
+function dkSave(){const o=dkStore();o[dkKey]=[dkI,dkN];try{localStorage.setItem('lena_dhikr',JSON.stringify(o));}catch(e){}dkCards();}
+function dkCards(){
+  const o=dkStore(),T=DK_T[dkL()];
+  document.querySelectorAll('[data-dk]').forEach(function(s){
+    const k=s.dataset.dk,p=o[k],n=DK_LEN[k];s.setAttribute('data-i18n-skip','');
+    s.textContent=p&&p[0]>=n?T.done:p&&(p[0]||p[1])?T.cont(p[0]+1,n):T.parts(n);
+    s.closest('.dk-c').classList.toggle('ok',!!p&&p[0]>=n);
+  });
+}
+function dkLoad(){
+  if(dkData)return Promise.resolve(dkData);
+  return fetch('/assets/dhikr.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){dkData=d;return d;});
+}
+function dkOpen(k){
+  const m=document.getElementById('dk-modal'),T=DK_T[dkL()];
+  vpStop();const rb=document.getElementById('refl-m-body');if(rb)rb.innerHTML='';   // one player on the page at a time
+  dkKey=k;const p=dkStore()[k]||[0,0];dkI=p[0];dkN=p[1];
+  m.classList.add('open');
+  dkLoad().then(function(){if(dkKey===k)dkPaint();}).catch(function(){
+    if(dkKey!==k)return;
+    document.getElementById('dk-tag').textContent='';document.getElementById('dk-bar').innerHTML='';document.getElementById('dk-foot').innerHTML='';
+    document.getElementById('dk-body').innerHTML='<div class="dk-fin"><p>'+T.err+'</p><button type="button" class="btn-p" onclick="dkOpen(\''+k+'\')">'+T.retry+'</button></div>';
+  });
+}
+function dkClose(){document.getElementById('dk-modal').classList.remove('open');vpStop();document.getElementById('dk-body').innerHTML='';dkKey=null;dkCards();}
+function dkItem(){const id=dkData.sets[dkKey].items[dkI];return dkData.items.find(function(x){return x.id===id;});}
+function dkPaint(){
+  const L=dkL(),T=DK_T[L],set=dkData.sets[dkKey],len=set.items.length,B=document.getElementById('dk-body'),F=document.getElementById('dk-foot');
+  document.getElementById('dk-tag').textContent=set[L]+(dkI<len?' · '+T.of(dkI+1,len):'');
+  document.getElementById('dk-bar').innerHTML=set.items.map(function(x,i){return '<i class="'+(i<dkI?'f':i===dkI?'c':'')+'"></i>';}).join('');
+  vpStop();B.innerHTML='';B.scrollTop=0;
+  if(dkI>=len){
+    B.innerHTML='<div class="dk-fin"><span class="dk-fi">'+needsIc('check-circle')+'</span><h3 id="dk-t">'+T.fin+'</h3><p>'+T.finp+'</p><p class="dk-care">'+T.care+' <button type="button" onclick="dkClose();go(\'crisis\')">'+T.help+'</button></p></div>';
+    F.innerHTML='<div class="dk-end"><button type="button" class="btn-g" onclick="dkI=0;dkN=0;dkSave();dkPaint()">'+T.redo+'</button><button type="button" class="btn-p" onclick="dkClose()">'+T.close+'</button></div>';
+    try{F.querySelector('.btn-p').focus({preventScroll:true});}catch(x){}
+    return;
+  }
+  const e=dkItem(),add=function(c,t,at){const d=reflEl('div',c,t);for(const k in at||{})d.setAttribute(k,at[k]);B.appendChild(d);return d;};
+  add('dk-h',e['title_'+L],{id:'dk-t'});
+  add('dk-x',T.times(e.n)+(e.n>=100?'. '+T.any:''));
+  if(e.bis)add('refl-ar dk-ar dk-bis',e.bis,{lang:'ar',dir:'rtl'});
+  add('refl-ar dk-ar'+(e.ar.length<60?' big':''),e.ar,{lang:'ar',dir:'rtl'});
+  add('dk-say',e.say);
+  add('dk-mean',e[L]);
+  if(e.quran){const pl=vpBuild({id:'dk-'+e.id,ref:e.quran});if(pl)B.appendChild(pl);}
+  const s=add('dk-src',T.src);const a=reflEl('a','',e.src+' ↗');a.href=e.link;a.target='_blank';a.rel='noopener';s.appendChild(a);
+  if(dkData.status!=='reviewed'&&e.draft!==false)add('refl-draft',T.draft);
+  F.innerHTML='<button type="button" class="dk-nb" onclick="dkStep(-1)"'+(dkI?'':' style="visibility:hidden"')+'>'+needsIc('caret-left')+'<span>'+T.back+'</span></button>'+
+    '<div class="dk-mid"><button type="button" class="dk-tap" id="dk-tap" onclick="dkTap()"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="54" class="p" id="dk-ring" pathLength="100"/></svg><span id="dk-num"></span></button><div class="dk-hint" id="dk-hint"></div></div>'+
+    '<button type="button" class="dk-nb" onclick="dkStep(1)"><span>'+T.next+'</span>'+needsIc('caret-right')+'</button>';
+  dkCount();
+  // Focus the counter, or the window helper would focus the link at the bottom and scroll past the verse.
+  try{document.getElementById('dk-tap').focus({preventScroll:true});}catch(x){}
+}
+function dkCount(){
+  const T=DK_T[dkL()],e=dkItem(),b=document.getElementById('dk-tap'),full=dkN>=e.n;
+  b.classList.toggle('ok',full);b.setAttribute('aria-label',T.cnt(dkN,e.n));
+  document.getElementById('dk-ring').style.opacity=dkN?1:0;
+  document.getElementById('dk-ring').style.strokeDashoffset=100-100*Math.min(1,dkN/e.n);
+  document.getElementById('dk-num').innerHTML=full?needsIc('check'):'<b>'+dkN+'</b><small>'+T.of('',e.n).trim()+'</small>';
+  document.getElementById('dk-hint').textContent=full?(dkI===dkData.sets[dkKey].items.length-1?T.last:T.tapped):T.tap;
+}
+function dkTap(){
+  const e=dkItem();if(dkN>=e.n){dkStep(1);return;}
+  dkN++;dkSave();dkCount();
+  try{if(navigator.vibrate)navigator.vibrate(dkN>=e.n?[30,60,30]:12);}catch(x){}
+}
+function dkStep(d){
+  const n=dkData.sets[dkKey].items.length;
+  dkI=Math.max(0,Math.min(n,dkI+d));dkN=0;dkSave();dkPaint();
+}
+dkCards();
 
 /* ── PTS ──────────────────────────────────────────────────────────────
    A pat on the back, not a target. Points only go up. There is no streak,
