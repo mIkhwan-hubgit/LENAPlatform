@@ -23,6 +23,20 @@ const b=x=>BAND[x]||x;
 const MOOD={Struggling:'Bergelut',Low:'Kurang baik',Okay:'Okey',Good:'Baik',Great:'Sangat baik',struggling:'bergelut',low:'kurang baik',okay:'okey',good:'baik',great:'sangat baik'};
 
 const dict={
+"Soft piano, with a chime when it is time to change. Rising: breathe in. One note: hold. Falling: breathe out.":"Piano lembut, dengan loceng bila tiba masa bertukar. Menaik: tarik nafas. Satu nada: tahan. Menurun: hembus nafas.",
+"Rising chime: breathe in. One note: hold. Falling chime: breathe out.":"Loceng menaik: tarik nafas. Satu nada: tahan. Loceng menurun: hembus nafas.",
+"Your Soundscapes sound is still playing, so the piano stays off.":"Bunyi Soundscapes awak masih dimainkan, jadi piano tidak dimainkan.",
+"A calm voice, with soft piano under it.":"Suara yang tenang, dengan piano lembut di belakang.",
+"Voice + music":"Suara + muzik",
+"Check-in":"Daftar masuk",
+"Guided tool":"Latihan berpandu",
+"Breathing":"Pernafasan",
+"You already have today's points for this. Do it as often as you like.":"Awak dah dapat mata hari ini untuk ini. Buatlah sekerap mana yang awak suka.",
+"Tool done":"Latihan selesai",
+"Breathing done":"Pernafasan selesai",
+// ── v72: DASS-21 levels, KKM standard ──
+"Three separate scores, each from 0 to 21 · Assessed today":"Tiga skor berasingan, setiap satu 0 hingga 21 · Dinilai hari ini",
+"Levels follow the KKM standard (Modul Minda Sihat). A screening result is not a diagnosis.":"Tahap mengikut piawaian KKM (Modul Minda Sihat). Keputusan saringan bukan diagnosis.",
 // ── v70: red flags, sound guide, points, cards ──
 "Get help now if you:":"Dapatkan bantuan sekarang jika awak:",
 "Feel you might hurt yourself or someone else, for example an urge to crash the car":"Rasa mungkin akan mencederakan diri atau orang lain, contohnya rasa nak langgarkan kereta",
@@ -78,7 +92,7 @@ const dict={
 "Tree":"Pokok",
 "You grew the whole tree":"Awak dah tumbuhkan sepohon pokok",
 "First check-in":"Daftar masuk pertama",
-"Breathed 5 times":"Bernafas 5 kali",
+"5 breathing sessions":"5 sesi pernafasan",
 "3 journal entries":"3 catatan jurnal",
 "First guided tool":"Latihan berpandu pertama",
 "10 check-ins":"10 daftar masuk",
@@ -88,7 +102,7 @@ const dict={
 ", earned":", diperoleh",
 ", not yet":", belum lagi",
 "Show fewer badges":"Tunjuk kurang lencana",
-"Check-in +5 · Journal +10 · Guided tool +10 · Breathing +5. Miss a day and nothing is lost.":"Daftar masuk +5 · Jurnal +10 · Latihan berpandu +10 · Pernafasan +5. Terlepas sehari pun tiada apa yang hilang.",
+"Check-in +5 · Journal +10 · Guided tool +10 · Breathing +5 (4 rounds). Breathing and guided tools count twice a day. Miss a day and nothing is lost.":"Daftar masuk +5 · Jurnal +10 · Latihan berpandu +10 · Pernafasan +5 (4 pusingan). Pernafasan dan latihan berpandu dikira dua kali sehari. Terlepas sehari pun tiada apa yang hilang.",
 "The questions above the message box, the guided tools and the crisis numbers still work while this is down.":"Soalan di atas kotak mesej, latihan berpandu dan nombor krisis masih berfungsi.",
 // ── menu and top bar ──
 'LENA':'LENA','Live Emotional Needs Assistant':'Live Emotional Needs Assistant',
@@ -835,6 +849,7 @@ const rules=[
   // v68 sleep result
   [/^(\d+h(?: \d+m)?|\d+m) (asleep|in bed)(\.?)$/,(m)=>m[1]+(m[2]==='asleep'?' tidur':' di katil')+m[3]],
   [/^Saved: (\d+h(?: \d+m)?|\d+m) (asleep|in bed), sleep rated (very poor|poor|okay|good|very good)$/,(m)=>'Disimpan: '+m[1]+(m[2]==='asleep'?' tidur':' di katil')+', tidur dinilai '+({'very poor':'sangat teruk','poor':'teruk','okay':'okey','good':'baik','very good':'sangat baik'})[m[3]]],
+  [/^Round (\d+) of 4$/,'Pusingan $1 daripada 4'],[/^(\d+) of (\d+) for today$/,'$1 daripada $2 untuk hari ini'],
   [/^\+(\d+) points$/,'+$1 mata'],[/^(\d+) to (Sprout|Sapling|Young tree|Tree)$/,(m,L)=>m[1]+' lagi ke '+(L(m[2])||m[2])],[/^New badge: (.+)$/,(m,L)=>'Lencana baharu: '+(L(m[1])||m[1])],
   [/^See all badges \((\d+) of (\d+)\)$/,'Lihat semua lencana ($1 daripada $2)'],[/^Card (\d+) of (\d+)$/,'Kad $1/$2'],
   [/^You have had (\d+) poor nights this week\.$/,'Awak ada $1 malam dengan tidur yang kurang baik minggu ini.'],
