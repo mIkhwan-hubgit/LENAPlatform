@@ -3446,7 +3446,7 @@ This is a screening result, not a diagnosis. Please discuss it with a qualified 
 <p style="font-size:12px;color:var(--muted)">The sunset loading scene uses photos by Pietro De Grandi and Margo Evardson on Unsplash.</p>
 <div class="about-acts"><button class="btn-g" onclick="go('team')" style="padding:10px 18px;font-size:13px">Meet the team</button></div>
 </div>
-<div class="about-ver">LENA v1.0 · build 75 · IIUM KICT</div>
+<div class="about-ver">LENA v1.0 · build 76 · IIUM KICT</div>
 </div>
 <div class="sp"></div>
 </div>
@@ -9761,7 +9761,7 @@ function tkAnswer(i){
   fb.innerHTML='<div class="tk-fb-h"></div><div class="tk-fb-p"></div><div class="tk-tip"></div>';
   fb.querySelector('.tk-fb-h').textContent=right?'Yes, that’s it.':'Close. It’s “'+q.o[q.a]+'”.';
   fb.querySelector('.tk-fb-p').textContent=q.why;
-  fb.querySelector('.tk-tip').textContent='Try this: '+q.tip;
+  const tp=fb.querySelector('.tk-tip');if(q.tip)tp.textContent='Try this: '+q.tip;else tp.remove();   // a few questions have no tip
   fb.style.display='block';
   document.getElementById('tk-done').style.display='';
   document.getElementById('tk-later').style.display='none';
