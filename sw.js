@@ -29,7 +29,7 @@
    previous build. This is the one way a service worker commonly goes wrong.
    ────────────────────────────────────────────────────────────────────── */
 
-const CACHE_VERSION = 'v74';
+const CACHE_VERSION = 'v75';
 const CACHE = 'lena-' + CACHE_VERSION;
 
 // Everything needed for a cold, offline start.
@@ -50,7 +50,7 @@ const PRECACHE = [
   // Malay words (v34). Always fetched fresh on update, it will grow.
   '/assets/i18n-ms.js',
   // Article cards and their pictures (v70). Same address as in index.html.
-  '/assets/learn-cards.js?v=70',
+  '/assets/learn-cards.js?v=75',
   '/assets/loading/mountain.webp',
   '/assets/loading/mountain-wide.webp',
   '/assets/loading/grass.webp',

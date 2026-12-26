@@ -254,6 +254,91 @@ const css=`
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const ico=n=>'<svg class="ic" aria-hidden="true" focusable="false"><use href="#ph-'+n+'"/></svg>';
+// v75: words inside the article pictures, in Malay
+const FIG_MS={"Everyday worry":"Risau biasa",
+  "Worth getting checked":"Elok diperiksa",
+  "How strong":"Sekuat mana",
+  "Fits the moment":"Sesuai dengan keadaan",
+  "Much bigger than the moment":"Jauh lebih besar",
+  "How long":"Berapa lama",
+  "Passes":"Berlalu",
+  "Keeps going for months":"Berterusan berbulan-bulan",
+  "Gets in the way?":"Mengganggu?",
+  "Life goes on":"Hidup berjalan biasa",
+  "School, family or friends suffer":"Sekolah, keluarga, kawan terjejas",
+  "Exams":"Exam",
+  "Family":"Keluarga",
+  "Health":"Kesihatan",
+  "Friends":"Kawan",
+  "The future":"Masa depan",
+  "What":"Apa jadi",
+  "if…?":"kalau…?",
+  "Most attacks: about 5 to 20 minutes":"Kebanyakan serangan: sekitar 5 hingga 20 minit",
+  "Peak":"Puncak",
+  "Sudden":"Naik",
+  "rise":"mendadak",
+  "It passes":"Ia berlalu",
+  "Before":"Sebelum",
+  "&quot;What if I say":"&quot;Kalau saya",
+  "something":"cakap benda",
+  "stupid?&quot;":"bodoh?&quot;",
+  "During":"Semasa",
+  "&quot;Everyone is":"&quot;Semua orang",
+  "looking at":"tengok",
+  "me.&quot;":"saya.&quot;",
+  "After":"Selepas",
+  "&quot;Why did I":"&quot;Kenapa saya",
+  "say that?&quot;":"cakap begitu?&quot;",
+  "The avoidance loop":"Kitaran mengelak",
+  "Fear":"Takut",
+  "Avoid it":"Mengelak",
+  "Quick relief":"Lega segera",
+  "Fear grows":"Makin takut",
+  "What usually helps: small steps":"Yang selalunya membantu: langkah kecil",
+  "Read about it":"Baca tentangnya",
+  "See a photo":"Tengok gambar",
+  "Watch a video":"Tonton video",
+  "Be near it, calmly":"Dekat, dengan tenang",
+  "A normal stage":"Peringkat biasa",
+  "Young children cry":"Anak kecil menangis",
+  "when a parent leaves":"bila ibu bapa pergi",
+  "They settle soon":"Mereka cepat tenang",
+  "after":"selepas itu",
+  "It eases as":"Ia berkurang bila",
+  "they grow":"mereka membesar",
+  "Worth getting help":"Elok dapatkan bantuan",
+  "Much stronger than":"Jauh lebih kuat",
+  "others the same age":"daripada rakan sebaya",
+  "Stops school, sleep-":"Halang sekolah, tidur",
+  "overs or going out":"di luar atau keluar",
+  "Lasts weeks and":"Berminggu-minggu dan",
+  "keeps coming back":"terus berulang",
+  "Thoughts":"Fikiran",
+  "Going blank":"Fikiran kosong",
+  "Hard to focus":"Susah fokus",
+  "&quot;I will fail&quot;":"&quot;Saya akan gagal&quot;",
+  "Feelings":"Perasaan",
+  "Tense":"Tegang",
+  "Panicky":"Panik",
+  "Out of control":"Hilang kawalan",
+  "Body":"Badan",
+  "Racing heart":"Jantung laju",
+  "Churning stomach":"Perut bergelora",
+  "Wobbly legs":"Kaki lemah",
+  "Self-help tools, like the ones in LENA":"Alat bantu diri, seperti dalam LENA",
+  "Talk to someone you trust":"Cakap dengan orang yang dipercayai",
+  "A school counsellor or a doctor":"Kaunselor sekolah atau doktor",
+  "Specialist care, if it is needed":"Rawatan pakar, kalau perlu",
+  "You can start at any step":"Boleh mula di mana-mana langkah",
+  "Two columns compare everyday worry with anxiety worth getting checked. Everyday worry fits the moment, passes, and life goes on. Anxiety worth getting checked is much bigger than the moment, keeps going for months, and gets in the way of school, family or friends.":"Dua lajur membandingkan risau biasa dengan kebimbangan yang elok diperiksa. Risau biasa sesuai dengan keadaan, berlalu, dan hidup berjalan seperti biasa. Kebimbangan yang elok diperiksa jauh lebih besar daripada keadaan, berterusan berbulan-bulan, dan mengganggu sekolah, keluarga atau kawan.",
+  "A worry web. In the middle is &quot;What if?&quot;. Arrows go out to exams, family, health, friends and the future, and a dotted line jumps from one topic to the next.":"Jaringan kerisauan. Di tengahnya &quot;Apa jadi kalau?&quot;. Anak panah menuju ke exam, keluarga, kesihatan, kawan dan masa depan, dan garisan bertitik melompat dari satu topik ke topik lain.",
+  "A panic attack drawn as a wave over 30 minutes. It rises suddenly, peaks within minutes, then falls and passes. A shaded band marks that most attacks last about 5 to 20 minutes.":"Serangan panik dilukis sebagai ombak selama 30 minit. Ia naik mendadak, sampai ke puncak dalam beberapa minit, kemudian turun dan berlalu. Jalur berwarna menunjukkan kebanyakan serangan berlangsung sekitar 5 hingga 20 minit.",
+  "Three panels show social anxiety before, during and after a situation. Before: what if I say something stupid. During: everyone is looking at me. After: why did I say that.":"Tiga panel menunjukkan kebimbangan sosial sebelum, semasa dan selepas sesuatu keadaan. Sebelum: kalau saya cakap benda bodoh. Semasa: semua orang tengok saya. Selepas: kenapa saya cakap begitu.",
+  "Top: the avoidance loop. Fear leads to avoiding it, which gives quick relief, which makes the fear grow, which leads back to fear. Bottom: four rising steps, read about it, see a photo, watch a video, be near it calmly. Small steps help the brain learn it is safe.":"Atas: kitaran mengelak. Rasa takut membawa kepada mengelak, yang memberi kelegaan segera, yang menambah rasa takut, dan kembali kepada rasa takut. Bawah: empat langkah menaik, baca tentangnya, tengok gambar, tonton video, berada dekat dengannya dengan tenang. Langkah kecil membantu otak belajar bahawa ia selamat.",
+  "Two panels. A normal stage: young children cry when a parent leaves, settle soon after, and it eases as they grow. Worth getting help: much stronger than others the same age, stops school, sleepovers or going out, and lasts weeks and keeps coming back.":"Dua panel. Peringkat biasa: anak kecil menangis bila ibu bapa pergi, cepat tenang selepas itu, dan ia berkurang bila mereka membesar. Elok dapatkan bantuan: jauh lebih kuat daripada rakan sebaya, menghalang sekolah, tidur di luar atau keluar, dan berlarutan berminggu-minggu serta terus berulang.",
+  "Exam anxiety shows up in three places. Thoughts: going blank, hard to focus, I will fail. Feelings: tense, panicky, out of control. Body: racing heart, churning stomach, wobbly legs.":"Kebimbangan peperiksaan muncul di tiga tempat. Fikiran: fikiran kosong, susah fokus, saya akan gagal. Perasaan: tegang, panik, hilang kawalan. Badan: jantung laju, perut bergelora, kaki lemah.",
+  "Four steps of help, from self-help tools like the ones in LENA, to talking to someone you trust, to a school counsellor or a doctor, to specialist care if it is needed. You can start at any step.":"Empat langkah bantuan, daripada alat bantu diri seperti dalam LENA, kepada bercakap dengan orang yang dipercayai, kaunselor sekolah atau doktor, dan rawatan pakar kalau perlu. Awak boleh mula di mana-mana langkah."};
+const figMs=f=>f.replace(/(>|aria-label=")([^<>"]+)(?=[<"])/g,(m,a,t)=>FIG_MS[t.trim()]?a+FIG_MS[t.trim()]:m);
 /* The card for page i of an article, or '' if that page has none (Sources). */
 window.LenaCards={
   has:t=>!!CARDS[t],
@@ -261,10 +346,12 @@ window.LenaCards={
     if(page&&page.h==='Sources'&&CARDS[title])return '<div class="lc-in"><div class="lc-pic">'+PIC.links()+'</div><h3 class="lc-h">'+page.h+'</h3><div class="lc-s" style="font-size:14px">'+page.p+'</div></div>';
     const k=CARDS[title]&&CARDS[title][i];if(!k||!page)return '';
     const ms=window.LENA_LANG==='ms';
-    const pic=k.pic&&PIC[k.pic]?'<div class="lc-pic">'+PIC[k.pic]()+'</div>':(page.fig?'<figure class="lc-fig">'+page.fig+'</figure>':'');
+    // v75: the full text in Malay, if assets/i18n-ms.js has it
+    const pm=ms&&window.LENA_MS&&LENA_MS.dict[page.p.replace(/\s+/g,' ').trim()];
+    const pic=k.pic&&PIC[k.pic]?'<div class="lc-pic">'+PIC[k.pic]()+'</div>':(page.fig?'<figure class="lc-fig">'+(ms?figMs(page.fig):page.fig)+'</figure>':'');
     return '<div class="lc-in" data-i18n-skip>'+pic+'<h3 class="lc-h">'+(ms?k.hm:k.h)+'</h3><p class="lc-s">'+(ms?k.sm:k.s)+'</p>'+
       '<div class="lc-k">'+ico('lightbulb')+'<span>'+(ms?k.km:k.k)+'</span></div>'+
-      '<details class="lc-more"><summary>'+ico('caret-right')+(ms?'Baca lagi (dalam bahasa Inggeris)':'Read more')+'</summary><p>'+page.p+'</p>'+
+      '<details class="lc-more"><summary>'+ico('caret-right')+(ms?(pm?'Baca lagi':'Baca lagi (dalam bahasa Inggeris)'):'Read more')+'</summary><p>'+(pm||page.p)+'</p>'+
       (page.src?'<div class="af-src-line">'+(ms?'Sumber: ':'Source: ')+page.src+'</div>':'')+'</details></div>';
   },
   pics:PIC, cards:CARDS

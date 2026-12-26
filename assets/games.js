@@ -965,6 +965,35 @@ const HUNT = [
   ['That A was [only] luck.', 'Discounting the positive', 'Try: "I worked for that A."'],
   ['[Everyone] else has their life sorted.', 'Comparing', 'Try: "Other people struggle too. I just don\'t see it."']
 ];
+// The same sentences in Malay (v75). The trap words sit in different
+// places, so these are written out instead of swapped word by word.
+const HUNT_MS = [
+  ['Saya [selalu] dipilih paling akhir. [Tiada siapa] nak saya dalam pasukan.', 'Terlalu menyamaratakan', 'Cuba: "Hari ini saya dipilih paling akhir."'],
+  ['Saya [tak pernah] buat apa-apa dengan betul.', 'Terlalu menyamaratakan', 'Cuba: "Yang ini tak jadi. Ada perkara lain yang jadi."'],
+  ['[Semua] yang saya buat hari ini [langsung] tak jadi.', 'Terlalu menyamaratakan', 'Cuba: "Ada beberapa perkara yang tak jadi hari ini."'],
+  ['[Tiada siapa] [pernah] dengar cakap saya.', 'Terlalu menyamaratakan', 'Cuba: "Kawan saya tak dengar kali ini."'],
+  ['[Semua orang] dalam kelas rasa saya pelik.', 'Membaca fikiran orang', 'Cuba: "Saya tak tahu apa yang mereka fikir."'],
+  ['Dia tak balas mesej. Dia [pasti] benci saya.', 'Membaca fikiran orang', 'Cuba: "Mungkin dia sibuk."'],
+  ['Mereka [semua] rasa saya menjengkelkan.', 'Membaca fikiran orang', 'Cuba: "Cuma seorang yang pernah nampak terganggu."'],
+  ['Saya [patut] dah lebih pandai sekarang.', 'Kenyataan "patut"', 'Cuba: "Saya masih belajar."'],
+  ['Saya [tak patut] rasa gementar.', 'Kenyataan "patut"', 'Cuba: "Rasa gementar sebelum ujian itu biasa."'],
+  ['Saya [mesti] gembira [sepanjang masa].', 'Kenyataan "patut"', 'Cuba: "Semua orang ada hari sedih, saya pun sama."'],
+  ['Saya [mesti] dapat markah penuh atau saya [tak bernilai].', 'Fikiran semua atau tiada', 'Cuba: "Markah penuh memang bagus. Kurang pun tak apa."'],
+  ['Kalau saya bukan yang terbaik, saya [gagal] [sepenuhnya].', 'Fikiran semua atau tiada', 'Cuba: "Saya tak perlu jadi yang terbaik untuk buat dengan baik."'],
+  ['Ujian ini satu [bencana]. Masa depan saya [musnah].', 'Membayangkan yang paling buruk', 'Cuba: "Ujian ini tak elok. Ia cuma satu ujian."'],
+  ['Satu markah teruk dan [semuanya] [musnah].', 'Membayangkan yang paling buruk', 'Cuba: "Satu markah teruk ialah satu markah teruk."'],
+  ['Saya memang [bodoh] sebab terlupa.', 'Melabel diri', 'Cuba: "Saya terlupa. Semua orang pernah terlupa."'],
+  ['Saya [tiada harapan] dalam Matematik.', 'Melabel diri', 'Cuba: "Matematik susah untuk saya sekarang."'],
+  ['Saya [memang] bukan orang matematik.', 'Melabel diri', 'Cuba: "Saya belum faham topik ini lagi."'],
+  ['Esok saya [pasti] gagal.', 'Meramal masa depan', 'Cuba: "Saya risau tentang esok. Saya boleh bersedia."'],
+  ['Saya [takkan] dapat kawan di sini.', 'Meramal masa depan', 'Cuba: "Buat kawan di sekolah baru ambil masa."'],
+  ['Saya cemas, jadi ia [mesti] akan jadi teruk.', 'Menganggap perasaan sebagai bukti', 'Cuba: "Rasa cemas tak menentukan apa yang akan berlaku."'],
+  ['[Semuanya] salah saya bila kumpulan dapat markah teruk.', 'Menyalahkan diri sendiri', 'Cuba: "Saya cuma sebahagian daripada kumpulan."'],
+  ['[Tak pernah] ada [apa-apa] yang baik berlaku pada saya.', 'Nampak yang negatif sahaja', 'Cuba: "Hari ini susah. Masih ada perkara baik minggu ini."'],
+  ['A itu [cuma] nasib.', 'Menolak perkara positif', 'Cuba: "Saya berusaha untuk A itu."'],
+  ['[Semua orang] lain hidupnya teratur.', 'Membandingkan diri', 'Cuba: "Orang lain pun bergelut. Saya cuma tak nampak."']
+];
+const isMs = () => window.LENA_LANG === 'ms';
 function parseHunt(s){
   const out = [], re = /\[([^\]]+)\]([^\s\[]*)|(\S+)/g; let m;
   while ((m = re.exec(s))) out.push(m[3] != null ? { t: m[3], k: false } : { t: m[1] + m[2], k: true });
@@ -976,7 +1005,7 @@ function wordHunt(stage, ui, level){
   const box = mk('div', 'lm'); stage.appendChild(box);
   let deck = [], idx = 0, done = 0, clean = 0, misses = 0, left = TIME, timer = 0, alive = true, busy = false;
   const best = () => +store('lena_hunt_best') || 0;
-  function draw(){ if (!deck.length) deck = shuffle(HUNT); return deck.pop(); }
+  function draw(){ if (!deck.length) deck = shuffle(isMs() ? HUNT_MS : HUNT); return deck.pop(); }
   function head(){
     return '<div class="lm-head"><span class="lm-pill">' + (timed ? '⏱ <span class="lm-t">' + fmt(left) + '</span>' : 'Sentence ' + Math.min(idx + 1, ROUND) + ' of ' + ROUND) +
       '</span><span class="lm-pill">Found <b class="lm-score">' + done + '</b></span></div>';
@@ -1102,7 +1131,7 @@ const COURT = [
 const BINS = [['f', '👍', 'Backs it up'], ['a', '👎', 'Goes against it'], ['n', '💭', 'Just a feeling']];
 function scaleSvg(f, a){
   const tilt = Math.max(-12, Math.min(12, (a - f) * 6));
-  return '<svg class="lm-scale" viewBox="0 0 300 76" role="img" aria-label="Scale: ' + f + ' backs it up, ' + a + ' goes against it">' +
+  return '<svg class="lm-scale" viewBox="0 0 300 76" role="img" aria-label="' + (isMs() ? 'Penimbang: ' + f + ' menyokong, ' + a + ' menentang' : 'Scale: ' + f + ' backs it up, ' + a + ' goes against it') + '">' +
     '<line x1="150" y1="22" x2="150" y2="68" stroke="var(--lp-text2)" stroke-width="3" stroke-linecap="round"/>' +
     '<line x1="122" y1="70" x2="178" y2="70" stroke="var(--lp-text2)" stroke-width="3" stroke-linecap="round"/>' +
     '<g class="beam" style="transform:rotate(' + tilt + 'deg)"><line x1="48" y1="22" x2="252" y2="22" stroke="var(--lp-text2)" stroke-width="3" stroke-linecap="round"/>' +
@@ -1240,12 +1269,45 @@ const REFRAME = [
     tru: [['She\'s good at this. I\'m good at other things.', 'Both can be true.'], ['I\'m the worst in class.', 'That\'s another comparison. Try the other one.']],
     step: [['I can ask her how she studies.', 'Learning from someone, not competing.'], ['I\'ll stop trying in this subject.', 'That won\'t help. Pick the other one.']] }
 ];
+// The same thoughts in Malay (v75). trap counts the Malay words.
+const REFRAME_MS = [
+  { t: 'Saya selalu gagal Matematik.', trap: [1], why: '"Selalu" menukar satu ujian yang teruk jadi semua ujian.',
+    tru: [['Saya gagal ujian ini.', 'Tepat. Ia tentang satu ujian, bukan seluruh hidup awak.'], ['Saya gagal dalam semua benda.', 'Itu jadikan ia lebih besar. Cuba yang tepat.']],
+    step: [['Saya boleh minta bantuan untuk satu topik.', 'Kecil dan boleh dibuat.'], ['Saya patut berputus asa sahaja.', 'Itu takkan membantu. Pilih langkah yang awak betul-betul boleh buat.']] },
+  { t: 'Semua orang rasa saya pelik.', trap: [0, 1], why: '"Semua orang" ialah tekaan tentang ramai orang.',
+    tru: [['Saya tak tahu apa yang semua orang fikir.', 'Betul. Awak tak boleh baca fikiran orang.'], ['Semua orang memang rasa begitu.', 'Itu masih tekaan. Cuba yang satu lagi.']],
+    step: [['Saya boleh berbual dengan orang yang saya selesa.', 'Langkah yang baik ke arah orang yang suka awak.'], ['Saya akan diam selama-lamanya.', 'Itu buat awak terus tersekat. Pilih yang satu lagi.']] },
+  { t: 'Saya gagal sepenuhnya.', trap: [1, 2], why: '"Gagal sepenuhnya" melabel seluruh diri awak daripada satu keputusan.',
+    tru: [['Kali ini saya tak buat dengan baik.', 'Tepat. Ia menerangkan apa yang berlaku, bukan siapa awak.'], ['Saya gagal dalam semua yang saya cuba.', 'Itu jadikan ia lebih besar. Cuba yang tepat.']],
+    step: [['Saya boleh fikirkan cara lain untuk dicuba.', 'Langkah yang awak memang boleh ambil.'], ['Saya akan berhenti mencuba.', 'Itu takkan membantu. Pilih yang satu lagi.']] },
+  { t: 'Pembentangan ini akan jadi bencana.', trap: [2, 4], why: '"Akan jadi bencana" meramal yang paling buruk sebelum ia berlaku.',
+    tru: [['Saya gementar tentang pembentangan itu.', 'Betul, dan rasa gementar itu biasa.'], ['Ia akan jadi teruk sangat.', 'Masih meramal yang paling buruk. Cuba yang satu lagi.']],
+    step: [['Saya boleh berlatih sekali lagi malam ini.', 'Langkah kecil yang betul-betul membantu.'], ['Saya akan ponteng sekolah hari itu.', 'Mengelak buat rasa takut lebih besar lain kali.']] },
+  { t: 'Dia tak balas. Mesti dia benci saya.', trap: [3, 5], why: '"Mesti dia benci saya" meneka perasaannya daripada satu chat yang senyap.',
+    tru: [['Dia belum balas lagi.', 'Fakta sahaja.'], ['Dia sengaja abaikan saya.', 'Masih tekaan. Cuba yang satu lagi.']],
+    step: [['Saya boleh tunggu, atau tanya kalau dia okey.', 'Baik dan mudah.'], ['Saya akan berhenti bercakap dengannya.', 'Itu boleh merosakkan persahabatan sebab satu tekaan.']] },
+  { t: 'Saya tak patut buat silap langsung.', trap: [1, 2, 5], why: '"Tak patut" dan "langsung" ialah peraturan yang tiada siapa boleh ikut.',
+    tru: [['Semua orang buat silap, saya pun sama.', 'Betul untuk semua orang.'], ['Buat silap maksudnya saya teruk.', 'Itu perangkap yang sama lagi. Cuba yang satu lagi.']],
+    step: [['Saya boleh belajar daripada yang ini.', 'Itu menukar kesilapan jadi sesuatu yang berguna.'], ['Saya akan sorokkan kesilapan saya.', 'Menyoroknya buat ia lebih berat.']] },
+  { t: 'Kalau tak sempurna, ia tak bernilai.', trap: [2, 4, 5], why: '"Tak bernilai" kata apa-apa yang kurang sempurna langsung tak dikira.',
+    tru: [['Ia tak sempurna, tapi masih kerja yang baik.', 'Adil. Kerja yang baik tetap dikira.'], ['Ia sampah.', 'Itu fikiran semua atau tiada lagi.']],
+    step: [['Saya boleh hantar dan minta maklum balas.', 'Siap, dan awak akan belajar daripadanya.'], ['Saya akan buat semula sepanjang malam.', 'Awak lebih perlukan rehat daripada membuatnya semula.']] },
+  { t: 'Mood mereka teruk sebab salah saya.', trap: [4, 5], why: '"Salah saya" mengambil semua kesalahan untuk mood orang lain.',
+    tru: [['Mood mereka mungkin ada banyak sebab.', 'Betul. Banyak perkara mempengaruhi mood.'], ['Saya selalu rosakkan keadaan.', 'Itu lebih besar lagi. Cuba yang satu lagi.']],
+    step: [['Saya boleh tanya kalau mereka okey.', 'Baik, dan awak akan tahu lebih lanjut.'], ['Saya akan terus minta maaf.', 'Awak tak perlu minta maaf untuk mood mereka.']] },
+  { t: 'A itu tak dikira. Soalannya senang.', trap: [2, 3, 5], why: '"Tak dikira" membuang sesuatu yang awak usahakan.',
+    tru: [['Saya dapat A sebab saya berusaha.', 'Ya. Beri diri awak pujian.'], ['Itu cuma nasib.', 'Itu membuang usaha awak lagi.']],
+    step: [['Saya boleh benarkan diri rasa bangga.', 'Awak memang layak.'], ['Saya akan buat-buat ia tak berlaku.', 'Kejayaan awak patut dihargai.']] },
+  { t: 'Dia lebih pandai, jadi saya bodoh.', trap: [2, 5], why: '"Jadi saya bodoh" menukar satu perbandingan jadi satu label.',
+    tru: [['Dia pandai dalam ini. Saya pandai dalam perkara lain.', 'Kedua-duanya boleh benar.'], ['Saya paling teruk dalam kelas.', 'Itu satu lagi perbandingan. Cuba yang satu lagi.']],
+    step: [['Saya boleh tanya cara dia belajar.', 'Belajar daripada seseorang, bukan bersaing.'], ['Saya akan berhenti mencuba dalam subjek ini.', 'Itu takkan membantu. Pilih yang satu lagi.']] }
+];
 function reframe(stage, ui){
   stage.classList.add('lm-stage');
   const box = mk('div', 'lm'); stage.appendChild(box);
   let solved = 0, timer = 0;
   function open(k){
-    const P = REFRAME[k], words = P.t.split(' '), got = { tru: '', step: '' };
+    const P = (isMs() ? REFRAME_MS : REFRAME)[k], words = P.t.split(' '), got = { tru: '', step: '' };
     let st = 0;
     function head(){
       const slot = (key, label, now) => '<div class="lm-slot' + (got[key] ? ' f' : now ? ' now' : '') + '"><small>' + label + '</small>' + (got[key] ? esc(got[key]) : '&nbsp;') + '</div>';
@@ -1359,7 +1421,7 @@ const FINGER = '<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M15 6.5a3.6
 const INTRO = {
   free: { h: ['A rest for your mind', 'Rehat untuk minda'],
     p: ['When you feel tense, doing something small with your hands can help you calm down. Here you just pop bubbles. No thinking needed.', 'Bila rasa tegang, buat sesuatu yang kecil dengan tangan boleh membantu awak bertenang. Di sini, awak cuma pecahkan buih. Tak perlu berfikir.'],
-    end: [['Pick Pop-it, Bubble wrap or Soap bubbles at the top.', 'Pop-it has three levels. On Medium and Hard, the bubbles fill back up.', 'There is no score. Stop any time.'], ['Pilih Pop-it, Bubble wrap atau Soap bubbles di bahagian atas.', 'Pop-it ada tiga tahap. Pada Medium dan Hard, buih akan terisi semula.', 'Tiada skor. Berhenti bila-bila masa.']],
+    end: [['Pick Pop-it, Bubble wrap or Soap bubbles at the top.', 'Pop-it has three levels. On Medium and Hard, the bubbles fill back up.', 'There is no score. Stop any time.'], ['Pilih Pop-it, Bubble wrap atau Soap bubbles di bahagian atas.', 'Pop-it ada tiga tahap. Pada Sederhana dan Susah, buih akan terisi semula.', 'Tiada skor. Berhenti bila-bila masa.']],
     why: ['Still tense afterwards? Try Breathe or a Guided Tool.', 'Masih tegang selepas itu? Cuba Bernafas atau Latihan Berpandu.'] },
   thought: { h: ['What is a thinking trap?', 'Apa itu perangkap fikiran?'],
     p: ['Sometimes our mind says things that are much harsher than what really happened. That is a <b>thinking trap</b>. Everyone has them.', 'Kadang-kadang fikiran kita berkata sesuatu yang jauh lebih teruk daripada apa yang sebenarnya berlaku. Itulah <b>perangkap fikiran</b>. Semua orang mengalaminya.'],
@@ -1654,6 +1716,10 @@ function mount(root, opts){
   });
   mute.onclick = () => { muted = !muted; try { localStorage.setItem('lena_pop_muted', muted ? '1' : '0'); } catch (e) {} paintMute(); };
   paintMute(); start();
+  // v75: these two keep their own Malay sentences, so begin again if the
+  // language is changed while one of them is open
+  new MutationObserver(() => { if (stage.isConnected && ['words', 'reframe'].includes(mode)) start(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   return { stop(){ if (stop) stop(); stop = null; } };
 }
 
